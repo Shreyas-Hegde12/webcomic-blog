@@ -895,6 +895,7 @@ function vanishAfterSnap() {
   let datums, width, height, ctx, idata;
   const number = 32;
 
+  const isMobile = window.innerWidth <= 650;
   const thanosSnapContainer = isMobile
     ? ".thanos.snap-container"
     : ".thanos.d-snap-container";
@@ -904,6 +905,9 @@ function vanishAfterSnap() {
 
   const area = document.querySelector(thanosSnapContainer);
   const content = document.querySelector(thanosSnapContent);
+
+  area.style.position = "relative";
+  area.style.overflowX = "hidden";
 
   // make a screenshot
   domtoimage.toPng(area).then((dataUrl) => {
@@ -943,6 +947,12 @@ function vanishAfterSnap() {
 
       datums.forEach((imagedata, i) => {
         let cloned = canvas.cloneNode();
+
+        cloned.style.position = "absolute";
+        cloned.style.top = "0";
+        cloned.style.left = "0";
+        cloned.style.pointerEvents = "none";
+
         area.style.transition = "all .1s ease-out ";
         cloned.style.transition = "all 1.5s ease-out " + i / number + "s";
 
@@ -969,15 +979,55 @@ function vanishAfterSnap() {
     };
   });
 
-  // easter egg collectible
-  const txtHTML = `<div style="width: 100%; opacity: 0;" class="txt"> <p style="width: 80%; font-family: acme; font-size: min(5.4vw, 26px);">"Hope you liked the easter egg." - Shreyas</p> <br> <p style="width: 80%; font-family: sedan; font-style: italic; font-size: min(5.4vw, 24px); margin: min(8%, 30px) 0 min(10%, 50px) 0;">Collectible Easter Card</p><img src="https://res.cloudinary.com/dzss5ged8/image/upload/f_auto,q_auto/c4_klzsa9"
- style="width: min(75vw, 300px); filter: drop-shadow(0 0 10px var(--gray-bg)); height: auto; aspect-ratio: 16/22.3; animation: map_float 5s infinite; cursor: pointer;" alt="easter egg card preview" onclick="window.location.href='/extras/#reward-reveal';"/></a><p class="none" style="width: 80%; font-family: sedan; font-style: italic; font-size: min(4.5vw, 20px); margin: min(8%, 40px) 0 min(2%, 20px) 0">Easter Collector Card</p></div>`;
-  const areaOGHeight = area.getBoundingClientRect().height;
-  const easterCardHeight = Math.min(window.innerWidth * 0.6, 430);
+  const txtHTML = `
+  <div style="width: 100%; display: flex; flex-direction: column; align-items: center; opacity: 0;" class="txt">
+    
+    <!-- 1. The Quote (Prominent, at the top) -->
+    <p style="width: 85%; max-width: 500px; font-family: acme; font-size: min(5.5vw, 26px); text-align: center; margin-top: clamp(10px, 5%, 60px);">
+      "Hope you liked the easter egg."<br>
+      <span style="font-size: 0.8em; opacity: 0.8;">— Shreyas</span>
+    </p>
+
+    <!-- Container for the Card to keep the label, image, and hint visually grouped together -->
+    <div style="margin-top: min(10%, 50px); display: flex; flex-direction: column; align-items: center;">
+      
+      <!-- 2. The Context Label (Directly above the card) -->
+      <p style="width: 100%; text-align: center; font-family: sedan; font-style: italic; font-size: min(5vw, 22px); margin: 0 0 min(15%, 70px) 0; opacity: 0.9;">
+        Collectible Easter Card
+      </p>
+
+      <!-- 3. The Card (Monochrome shadows to match theme) -->
+      <a href="/extras/#reward-reveal" aria-label="View Easter Egg Reward" style="display: block; outline: none; cursor: pointer;">
+        <img 
+          src="https://res.cloudinary.com/dzss5ged8/image/upload/f_auto,q_auto/c4_klzsa9"
+          style="
+            width: min(75vw, 300px); 
+            height: auto; 
+            aspect-ratio: 16/22.3; 
+            border-radius: 6px;
+            filter: drop-shadow(0 10px 15px rgba(0,0,0,0.3)) drop-shadow(0 0 10px var(--gray-bg)); 
+            animation: map_float 5s ease-in-out infinite; 
+          " 
+          alt="easter egg card preview" 
+        />
+      </a>
+
+      <!-- 4. Subtle Hint (Below the card) -->
+      <p class="retro-cursor" onclick="window.location.href='/extras/#reward-reveal';" style="font-family: sedan; font-style: italic; font-size: min(4vw, 18px); margin: min(10%, 40px) 0 min(10%, 60px) 0; text-align: center; opacity: 0.7; cursor: pointer;">
+        (Tap to reveal)
+      </p>
+
+    </div>
+  </div>
+  `;
+
+  area.style.height = "auto";
+
   setTimeout(() => {
     area.classList.add("flex-centered");
     area.innerHTML = txtHTML;
-    area.style.height = areaOGHeight + easterCardHeight + "px";
+    area.style.overflow = "visible";
+
     setTimeout(() => {
       document.querySelector(".txt").classList.add("fade-in");
       setDiscoveredEgg(
