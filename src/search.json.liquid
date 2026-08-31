@@ -6,9 +6,9 @@ eleventyExcludeFromCollections: true
 [
 {% for comic in published-comics %}
 {
-  "title": "{{ comic.comic_name | escape }}",
-  "url": "/comic/{{ comic.comic_name | slugify }}/",
-  "thumbnail": "assets/thumbnails/{{ comic.comic_no }}.webp",
+  "title": "{{ comic.title | escape }}",
+  "url": "/comic/{{ comic.title | slugify }}/",
+  "thumbnail": "assets/thumbnails/{{ comic | seoImageName }}.webp",
   "tags": {{ comic.tags | jsonify }},
   "type": "comic"
 }{% unless forloop.last %},{% endunless %}
