@@ -1,0 +1,17 @@
+---
+permalink: /search.json
+eleventyExcludeFromCollections: true
+---
+
+[
+{% for comic in published-comics %}
+{
+  "title": "{{ comic.comic_name | escape }}",
+  "url": "/comic/{{ comic.comic_name | slugify }}/",
+  "thumbnail": "assets/thumbnails/{{ comic.comic_no }}.webp",
+  "tags": {{ comic.tags | jsonify }},
+  "type": "comic"
+}{% unless forloop.last %},{% endunless %}
+{% endfor %}
+
+]

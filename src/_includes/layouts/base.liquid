@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G3EPS9W6MS"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('js', new Date());
+      gtag('config', 'G-G3EPS9W6MS');
+    </script>
+
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <title>
+      {% if page.url == '/' %}
+        {{ title }}
+      {% else %}
+        {{ title }} : Short Comix
+      {% endif %}
+    </title>
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="shortcut icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
+
+    <link
+      rel="preload"
+      href="/assets/fonts/gloria-hallelujah.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/indie-flower.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+
+    <meta
+      content="ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and 2 hands. This makes the comics very cute and presentable."
+      name="description"
+    />
+    <meta content="Shreyas Hegde" name="author" />
+
+    <meta content="website" property="og:type" />
+    <meta content="https://shortcomix.vercel.app/" property="og:url" />
+    <meta content="Short Comix : Cute Webcomics that are short and silly" property="og:title" />
+    <meta
+      content="ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable."
+      property="og:description"
+    />
+    <meta content="https://shortcomix.vercel.app/assets/images/wow.webp" property="og:image" />
+    <meta content="ShortComix" property="og:site_name" />
+
+    <meta content="summary_large_image" name="twitter:card" />
+    <meta content="@short_comix" name="twitter:site" />
+    <meta content="@short_comix" name="twitter:creator" />
+    <meta content="Short Comix : Cute Webcomics that are short and sillys" name="twitter:title" />
+    <meta
+      content="ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable."
+      name="twitter:description"
+    />
+    <meta content="https://shortcomix.vercel.app/assets/images/wow.webp" name="twitter:image" />
+
+    <meta content="#ffffff" name="theme-color" />
+    <meta content="#ffffff" name="msapplication-navbutton-color" />
+    <meta content="default" name="apple-mobile-web-app-status-bar-style" />
+
+    <style>
+      {% renderFile "./src/css/site.css" "" "liquid" %}
+    </style>
+  </head>
+
+  <body>
+    <div class="mobile-header" style="width:100%; height:60px;">
+      <div style="width:100%; height:60px; position: absolute; top:5px; left:0px; z-index: 900; display: flex; justify-content: space-between; align-items: center;">
+        <div
+          onclick='window.location="/#comics";'
+          style="height: 100%; display: flex; justify-content: center; align-items:center; gap: 15px; padding:0 5%;"
+        >
+          <img src="/assets/images/profile-pic.webp" alt="shortcomix logo" style="height: 65%; aspect-ratio:1/1;" />
+          <p style="user-select:none; font-family: indie flower; font-weight: bold; font-size: min(6vw, 28px); color: var(--primary-text);">
+            ShortComix
+          </p>
+        </div>
+        <div style="height: 100%; padding: 0 3%; display: flex; justify-content: center; align-items:center; gap: 5px;">
+          <div class="flex-centered" onclick="openSearch()" style="aspect-ratio:1/1; height: 92%; width: auto;">
+            <svg
+              fill="none"
+              height="24"
+              stroke="var(--primary-text)"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              style="height: 45%; width: auto; aspect-ratio:1/1;"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <circle cx='11' cy='11' r='8'/><line x1='21' x2='16.65' y1='21' y2='16.65'/>
+            </svg>
+          </div>
+
+          <div class="flex-centered" onclick="mobileMenu(1)" style="aspect-ratio:1/1; height: 92%; width: auto;">
+            <svg
+              fill="none"
+              height="24"
+              style="height: 45%; width: auto; aspect-ratio:1/1;"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path d='M4 6H20M4 12H20M4 18H20' stroke="var(--primary-text)" stroke-linecap='round' stroke-linejoin='round' stroke-width='2'/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- search input -->
+        <div
+          id="comic-search-bar"
+          style="box-sizing: border-box; width:100%; height: 100%; max-height: 60px; position: absolute; top:-5px; left:0; display: none; overflow: hidden; padding: 2% 2%; background: var(--primary-bg); border-bottom: 2px solid var(--gray-bg-element);"
+        >
+          <input
+            id="comic-search-input"
+            oninput="searchComics()"
+            placeholder="Search Comics..."
+            style="flex: 1; color: var(--primary-text); font-size: min(4.5vw, 20px); padding: 0 5%; background: var(--primary-bg);"
+            type="text"
+            value=""
+          />
+          <div
+            onclick="closeSearch()"
+            style="position: absolute; top: 0; right: 0; aspect-ratio: 1.25/1; height: 100%; color: white; display:flex; justify-content: right; font-size: min(3vw, 30px)!important;"
+          >
+            <div style="background: black; border-radius: 500px; clip-path: circle(25%);aspect-ratio: 1/1; height: 100%; display: grid; place-items:center;">
+              <p style="transform: translateY(-5%);">&#10006;</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Results -->
+    <div
+      class="search-results"
+      style="display:none; flex-direction: row; overflow-x: scroll; align-items: center; position: fixed; width: 0%; height: min(45vw,200px); max-height: min(80vh, 600px); top:60px; left:0; z-index: 1500; background: var(--primary-bg);"
+    ></div>
+    <div
+      class="search-background-blurred"
+      style="display:none; backdrop-filter: blur(0px); transition: backdrop-filter linear 0.4s; width:100%; height: 100%; z-index: 1200; position: fixed; font-size: 0px;"
+    >
+      .
+    </div>
+    <!--  -->
+    
+    <!-- Mobile Menu Button -->
+    <div
+      id="open-mobile-menu"
+      onclick="mobileMenu(1);"
+      style="box-sizing: content-box; display: none; width: 16.5vw; max-width: 90px; height: auto; aspect-ratio: 1/0.98; position: fixed; left: 50vw; transform:translateX(-50%); bottom: min(4.5vh, 50px); z-index: 1100; border-radius: 100%; transition: transform ease-in-out 0.6s;"
+    >
+      <img
+        alt="ShortComix Logo"
+        src="/assets/images/menu-icon.webp"
+        style="position: relative; z-index: 5; width: 100%; max-width: 100px; height: auto; aspect-ratio: 1/0.98;"
+      />
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+      <div
+        class="menu-background"
+        onclick="mobileMenu(0);"
+        style="width: 100vw; height: 100vh; background-color: black; overflow: hidden; position: fixed; bottom: 0px; left: 0px; display: flex; justify-content:center; place-items:center;"
+      ></div>
+
+      <div
+        class="for-mobile home-tag"
+        onclick='if(document.querySelector("#this-is-home-page")){ mobileMenu(0); } else{ window.location.href = "/#comics";} '
+        style="display: block; width: 35vw; height: 38vw; position: fixed; top: 2%; left: 3%; color:white; font-family: gloria hallelujah; font-weight: 400; font-size: min(14.8vw,70px); text-align: center;"
+      >
+        <p class="tag-tick-tick" style="position: absolute; top: 4%; left:  13%;">#</p>
+      </div>
+      <ul>
+        <li>
+          <a href="/comics/"><p>Comic List !egg</p></a>
+        </li>
+        <li>
+          <a href="/games/"><p>Fun Game !stars</p></a>
+        </li>
+        <li>
+          <a href="/stories/"><p>Story Time !wow</p></a>
+        </li>
+      </ul>
+      <!-- a. menu social icons -->
+      <div
+        class="menu-social-icons"
+        style="width: 48%; height: auto; display: flex; flex-direction: row; justify-content: space-between; place-items: center; position: absolute; bottom: 10%;"
+      >
+        <a
+          aria-label="Instagram"
+          class="bubbly-touch flex-centered"
+          href="https://instagram.com/{{socials.instagram.handle}}"
+          onclick="event.preventDefault(); delayLink('https://instagram.com/{{socials.instagram.handle}}', 600, 'blank');"
+          style="width:100%; padding: 0%;"
+        >
+          <svg style=" width: 9vw;" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d='M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z' fill='' stroke=''/>
+          </svg>
+        </a>
+
+        <a
+          aria-label="Twitter"
+          class="tweet bubbly-touch flex-centered"
+          href="https://twitter.com/{{socials.twitter.handle}}"
+          onclick="event.preventDefault(); delayLink('https://twitter.com/{{socials.twitter.handle}}', 600, 'blank');"
+          style="width: 100%; padding:0%;"
+        >
+          <svg style="width: 9vw; " viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+            <path d='M5.026 15c6.038 0 9.341-5.003 9.341-9.334 0-.14 0-.282-.006-.422A6.685 6.685 0 0 0 16 3.542a6.658 6.658 0 0 1-1.889.518 3.301 3.301 0 0 0 1.447-1.817 6.533 6.533 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.325 9.325 0 0 1-6.767-3.429 3.289 3.289 0 0 0 1.018 4.382A3.323 3.323 0 0 1 .64 6.575v.045a3.288 3.288 0 0 0 2.632 3.218 3.203 3.203 0 0 1-.865.115 3.23 3.23 0 0 1-.614-.057 3.283 3.283 0 0 0 3.067 2.277A6.588 6.588 0 0 1 .78 13.58a6.32 6.32 0 0 1-.78-.045A9.344 9.344 0 0 0 5.026 15z'/>
+          </svg>
+        </a>
+      </div>
+      <!--  -->
+    </div>
+    <!--  -->
+
+    <!-- Spill Menu -->
+    <div class="spill">
+      <ul>
+        <li>
+          <a href="/comics/">Comic List !egg</a>
+        </li>
+
+        <li>
+          <a href="/games/">Fun Game !stars</a>
+        </li>
+
+        <li>
+          <a href="/stories/">Story Time !wow</a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Desktop Menu -->
+    <div class="desktop-menu-container">
+      <div class="desktop-menu">
+        <a href="/#comics"
+          ><img
+            alt="go to home page"
+            loading="lazy"
+            src="/assets/images/profile-pic.webp"
+            style="position:fixed; top: 20px; left: 15%; z-index: 100; aspect-ratio:1/1; width: auto; height: 7vw; max-height: 200px; border-radius:100px;"
+            id="desktop-menu-home-link"
+        /></a>
+        <ul>
+          <li><a href="/comics/">Comics</a></li>
+          <li><a href="/sketches/">Sketches</a></li>
+          <li><a href="/stories/">Stories</a></li>
+          <li><a href="/news/">News</a></li>
+        </ul>
+      </div>
+      <div class="desktop-menu-spacer"></div>
+    </div>
+
+    <img
+      src="/assets/images/dark-sky.webp"
+      alt="dark sky with stars"
+      class="dark-sky for-dark for-mobile"
+      style="width: 100%; height: auto; position: absolute; top:0; left: 0; filter: saturate(0) contrast(1.05); z-index: -1;"
+    />
+
+    <div id="main-container" align="center">
+      <main>
+        {{ content }}
+      </main>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script type="application/json" id="comic-links-data">
+      [
+        {% for comic in collections.comics %}
+          "{{ comic.url }}"{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ]
+    </script>
+
+    <script defer type="text/javascript" src="/js/site.js"></script>
+  </body>
+</html>

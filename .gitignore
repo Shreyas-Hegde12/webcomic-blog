@@ -1,0 +1,7 @@
+.vscode/
+node_modules/
+_site/
+npm-debug.log*
+.vercel
+.env*
+dev-scripts

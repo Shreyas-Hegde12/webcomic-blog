@@ -1,0 +1,577 @@
+---
+title: "Story Book"
+type: page
+permalink: "/stories/"
+layout: layouts/base.liquid
+---
+
+<div id="this-is-story-page"></div>
+
+<!-- back button -->
+<button
+  class="back-btn flex-centered gray-bg tooltip"
+  data-tool-desc="back"
+  data-position="bottom"
+  onclick="backBtnClick(this)"
+  style="font-size: min(5.5vw, 25px)"
+  aria-label="Go back"
+>
+  <svg
+    viewBox="0 0 25 25"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    transform="rotate(0 0 0)"
+    style="width: 35%; height: auto; aspect-ratio: 1/1"
+  >
+    <path
+      d="M3.57813 12.4981C3.5777 12.6905 3.65086 12.8831 3.79761 13.0299L9.7936 19.0301C10.0864 19.3231 10.5613 19.3233 10.8543 19.0305C11.1473 18.7377 11.1474 18.2629 10.8546 17.9699L6.13418 13.2461L20.3295 13.2461C20.7437 13.2461 21.0795 12.9103 21.0795 12.4961C21.0795 12.0819 20.7437 11.7461 20.3295 11.7461L6.14168 11.7461L10.8546 7.03016C11.1474 6.73718 11.1473 6.2623 10.8543 5.9695C10.5613 5.6767 10.0864 5.67685 9.79362 5.96984L3.84392 11.9233C3.68134 12.0609 3.57812 12.2664 3.57812 12.4961L3.57813 12.4981Z"
+      style="fill: var(--primary-text); opacity: 0.65"
+    />
+  </svg>
+  <p class="none for-light for-mobile">Back</p>
+</button>
+
+<div class="for-mobile"><br /><br /><br /><br /></div>
+
+<div class="container">
+  <!-- Book -->
+  <div class="book-wrap">
+    <!--pdf-->
+    <iframe class="book-pdf" src=""></iframe>
+    <img
+      src="/assets/images/book-first-page.webp"
+      style="
+        width: 100%;
+        height: auto;
+        z-index: 5;
+        position: absolute;
+        aspect-ratio: 16/24;
+      "
+      class="back first-page"
+    />
+    <!-- lock screen -->
+    <div onclick="openMap()" class="lock">
+      <div class="lock-thumbnail flex-centered">
+        <img src="/assets/images/treasure-map.webp" alt="Open the Book!" />
+      </div>
+      <span
+        style="
+          font-size: min(6.5vw, 34px);
+          font-family: indie flower;
+          color: #888;
+          font-weight: bold;
+        "
+      >
+        Start Reading
+      </span>
+    </div>
+    <!-- map -->
+    <div class="the-map">
+      <div class="map-content">
+        <!-- zoom feature -->
+        <div class="zoom-container">
+          <img
+            src="/assets/images/map1.webp"
+            data-src="/assets/images/map2.webp"
+            style="filter: saturate(0.9)"
+          />
+
+          <div class="lens"></div>
+        </div>
+        <!-- password box -->
+        <section
+          style="
+            margin-top: 8%;
+            width: 100%;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            gap: min(5%, 10px);
+          "
+        >
+          <input
+            id="try-pass-input"
+            type="text"
+            style="
+              background: var(--primary-bg);
+              color: var(--primary-text);
+              width: 70%;
+              height: calc(100% - 4px);
+              font-size: min(5vw, 22px);
+              font-family: open sans;
+              text-align: center;
+              padding: 0% 5%;
+              border: 2px solid black;
+              outline: none;
+              border-radius: 40px;
+            "
+            placeholder="Password"
+          /><button
+            id="try-pass-submit"
+            style="
+              cursor: pointer;
+              background: var(--submit-password-btn-color);
+              color: var(--primary-text);
+              border-radius: 40px;
+              width: auto;
+              height: 100%;
+              aspect-ratio: 1/0.7;
+              border: none;
+              font-family: open sans;
+              font-size: min(5vw, 20px);
+              font-weight: bold;
+              padding: 0 5%;
+              outline: none;
+            "
+            onclick="
+              event.preventDefault();
+              tryPassword();
+            "
+          >
+            Try
+          </button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Text Info -->
+
+  <div>
+    <div id="field-description" style="display: block">
+      <h2
+        class="for-mobile"
+        style="
+          font-size: min(8vw, 50px);
+          margin-top: min(14%, 100px);
+          width: 100%;
+          font-family: indie flower;
+          font-weight: norma;
+        "
+      >
+        Short Stories
+      </h2>
+      <h2
+        class="for-laptop"
+        style="
+          font-size: min(7.5vw, 50px);
+          margin-top: min(20%, 50px);
+          width: 100%;
+          font-family: indie flower;
+          font-weight: bold;
+        "
+      >
+        Story Book
+      </h2>
+      <p
+        class="for-mobile"
+        style="
+          width: 65%;
+          max-width: 400px;
+          font-size: min(4.5vw, 22px);
+          margin: min(5%, 100px) 0 0% 0;
+          font-family: sedan;
+          text-align: justify-center;
+          line-height: 1.2;
+        "
+      >
+        I was an idiot when I wrote them.
+        <br /><br />
+        Bear with me.
+      </p>
+
+      <p
+        class="for-laptop"
+        style="
+          width: 78%;
+          max-width: 400px;
+          font-size: min(5vw, 22px);
+          margin: min(15%, 50px) 0 0% 0;
+          font-family: sedan;
+          text-align: justify-center;
+        "
+      >
+        I was an idiot when I wrote them.
+        <br /><br />
+        Bear with me.
+      </p>
+    </div>
+
+    <!-- Footer -->
+    <div class="foot-links">
+      <a
+        target="blank"
+        href="https://images.immediate.co.uk/production/volatile/sites/3/2016/03/103720.jpg"
+        class="plain-link"
+      >
+        FAQ
+      </a>
+      <a
+        target="blank"
+        href="https://i.imgflip.com/a9kcpf.jpg"
+        class="plain-link"
+      >
+        Contact
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Root */
+  :root {
+    --locked-background: rgba(255, 255, 255, 0.8);
+    --locked-background-focus: rgba(22, 22, 22, 0.2);
+    --submit-password-btn-color: #f8f8f8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --locked-background: #202020;
+      --locked-background-focus: #000;
+      --submit-password-btn-color: #555;
+    }
+    .first-page {
+      filter: invert(0.95) !important;
+    }
+  }
+
+  #open-mobile-menu,
+  .mobile-header,
+  .desktop-menu-container {
+    display: none !important;
+  }
+  .container {
+    min-height: 100vh;
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Book Wrap and Pdf */
+  .book-wrap {
+    margin-top: 12%;
+    width: 80%;
+    height: auto;
+    max-width: 400px;
+    max-height: 580vh;
+    aspect-ratio: 4/5.9;
+    overflow: hidden;
+    position: relative;
+    user-select: none;
+    filter: contrast(0.95);
+    transition: all 0.4s ease;
+    display: grid;
+    place-items: center;
+    border-radius: 40px;
+  }
+  .book-pdf {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/6.8;
+  }
+
+  /* Book Lock */
+  .lock {
+    display: flex;
+    flex-direction: column;
+    gap: 15%;
+    opacity: 0.001;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: 100;
+    top: 0px;
+    left: 0px;
+    cursor: pointer;
+    justify-content: center;
+    place-items: center;
+    transition: 1s linear;
+    backdrop-filter: blur(3px);
+    background: var(--locked-background);
+  }
+  .lock-thumbnail {
+    width: 45%;
+    height: auto;
+    max-width: 400px;
+    aspect-ratio: 1/1;
+    filter: hue-rotate(100deg);
+    transition: opacity 0.5s linear;
+  }
+
+  .lock-thumbnail img {
+    width: 100%;
+    height: auto;
+    box-shadow: 0 0 70px 2px black;
+    background: var(--primary-bg);
+  }
+  .see-saw-anim {
+    animation: 5s map_steer infinite;
+  }
+  .closing-image {
+    transition: transform 1s ease !important;
+    transform: scale(0) rotate(80deg) !important;
+  }
+
+  /* Secret Map */
+  .the-map {
+    width: 100%;
+    height: 100%;
+    z-index: 200;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    place-items: center;
+    cursor: grab;
+  }
+  .map-content {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/6;
+    opacity: 0;
+    transform: scale(0.2);
+    filter: saturate(0.8);
+    transition: transform 2s ease;
+  }
+
+  /* Zoom into map */
+  .zoom-container {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/6;
+    position: relative;
+    background: var(--gray-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .zoom-container img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/6;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .lens {
+    position: absolute;
+    height: auto;
+    aspect-ratio: 1/1;
+    border: 5px solid black;
+    border-radius: 100%;
+    background-repeat: no-repeat;
+    z-index: 500;
+  }
+  .opening-map {
+    animation: opening_map 2s 1;
+    animation-fill-mode: forwards;
+    transition: 2s ease-in-out 1;
+  }
+
+  /* Foot Links */
+  .foot-links {
+    display: flex;
+    flex-direction: row;
+    gap: 15%;
+    place-items: center;
+    justify-content: center;
+    margin: 15% 0 10% 0;
+  }
+  .foot-links a {
+    cursor: pointer;
+    font-family: sedan;
+    font-size: min(4vw, 22px);
+    opacity: 0.8;
+  }
+
+  /* Keyframes */
+  @keyframes portal_spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes opening_map {
+    to {
+      transform: scale(0.75);
+      opacity: 1;
+    }
+  }
+  /* Media Queries */
+  @media (max-width: 650px) {
+    .lens {
+      width: 40%;
+      top: 55%;
+      left: 70%;
+      background-position: 92% 67%;
+    }
+  }
+  @media (min-width: 650px) {
+    .book-wrap {
+      margin-top: 5% !important;
+      margin-bottom: 5% !important;
+    }
+    .lens {
+      width: 40%;
+      top: 55%;
+      left: 70%;
+      background-position: 92% 67%;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .d-spinning-prtal {
+      display: block !important;
+    }
+    .container {
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 5%;
+    }
+    .book-wrap {
+      margin: 0 !important;
+    }
+  }
+
+  /* Color Theme */
+  @media (prefers-color-scheme: dark) {
+    .links a {
+      color: white !important;
+    }
+    .links svg {
+      fill: white !important;
+    }
+  }
+
+  /* Pseudo Elements */
+  .lens::after {
+    content: "";
+    width: 20%;
+    height: 65%;
+    position: absolute;
+    transform: rotate(-8deg);
+    bottom: -65%;
+    right: 25%;
+    border-radius: 0 0 30px 30px;
+    background: black;
+  }
+
+  .back-btn {
+    width: 18vw;
+    height: auto;
+    max-width: 90px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    border: none;
+    color: var(--primary-text);
+    font-size: min(8vw, 28px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 1s ease;
+    position: absolute;
+    z-index: 1001;
+    top: 5%;
+    left: 5%;
+  }
+
+  .back-btn:hover {
+    opacity: 0.8;
+    background: var(--gray-bg-element);
+  }
+
+  @media (max-width: 650px) {
+    /* and (prefers-color-scheme: light) */
+    .back-btn {
+      aspect-ratio: 16/9;
+      border-radius: 40px;
+      width: 30vw;
+      gap: 8%;
+      max-width: 400px;
+      opacity: 0.85;
+    }
+    .back-btn svg {
+      height: 100%;
+      margin-left: -5%;
+    }
+    .back-btn p {
+      font-size: clamp(10px, 4.5vw, 200px);
+    }
+  }
+</style>
+
+<script>
+  function lock() {
+    document.querySelector(".lock").style.opacity = "1";
+    document.querySelector(".lock").style.pointerEvents = "auto";
+    document.querySelector(".lock-thumbnail").style.animation =
+      "8s map_float infinite";
+  }
+
+  setTimeout(() => {
+    lock();
+  }, 1500);
+
+  function openMap() {
+    const lockImg = document.querySelector(".lock-thumbnail img");
+    document.querySelector(".lock-thumbnail").style.opacity = "0";
+    lockImg.style.transition = "transform 1s ease";
+    lockImg.style.transform = "scale(0) rotate(80deg)";
+    document.querySelector(".the-map").style.display = "flex";
+    document.querySelector(".map-content").classList.add("opening-map");
+    magnifyLens();
+    const color = getComputedStyle(
+      document.querySelector(".the-map"),
+    ).getPropertyValue("--locked-background-focus");
+    document.querySelector(".lock").style.background = color;
+  }
+
+  function tryPassword() {
+    const btn = document.querySelector("#try-pass-submit");
+    btn.classList.add("bubbly-touch-btn");
+    setTimeout(() => {
+      btn.classList.remove("bubbly-touch-btn");
+    }, 1100);
+    const password = document.querySelector("#try-pass-input").value;
+    const value = password.replace(/\s+/g, "").toLowerCase();
+    if (value === "brownie") {
+      btn.style.background = "green";
+      btn.innerHTML = "Right";
+      btn.style.color = "white";
+      setTimeout(() => {
+        document.querySelector(".first-page").style.display = "none";
+        document.querySelector(".the-map").style.display = "none";
+        document.querySelector(".lock").style.display = "none";
+        document.querySelector(".lock-thumbnail").style.display = "none";
+        document.querySelector(".book-wrap").style.borderRadius = "0px";
+
+        document.querySelector(".book-pdf").src =
+          "https://drive.google.com/file/d/1LMooWz65glAE3JpyYkunb3kZwE5iQZFk/preview";
+      }, 500);
+    } else {
+      btn.style.background = "red";
+      btn.innerHTML = "Wrong";
+      btn.style.color = "white";
+      setTimeout(() => {
+        btn.style.background = "var(--gray-bg)";
+        btn.style.color = "var(--primary-text)";
+        btn.innerHTML = "Try";
+      }, 500);
+    }
+  }
+
+  function hiddenTextToggler(id) {
+    lettextElement = document.getElementById(id);
+    if (textElement.style.display === "block") {
+      textElement.style.display = "none";
+    } else {
+      textElement.style.display = "block";
+    }
+  }
+</script>

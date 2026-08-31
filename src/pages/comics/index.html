@@ -1,0 +1,46 @@
+---
+title: Comic List
+type: page
+permalink: "/comics/"
+layout: layouts/base.liquid
+---
+
+<div id="this-is-archives-page"></div>
+
+<div class="container">
+  {% for post in collections.comics reversed %}
+  <a
+    href="{{post.url}}"
+    onclick="event.preventDefault(); animateWithClass(this.querySelector('img'), 'soft-touch-btn'); delayLink('{{ post.url }}', 600);"
+  >
+    <img
+      class="back comic-thumb"
+      src="/assets/thumbnails/{{ post.data.comic | seoImageName }}.webp"
+      alt="{{ post.data.title }}"
+      title="{{ post.data.title }}"
+    />
+  </a>
+  {% endfor %}
+</div>
+
+<style>
+  .container {
+    width: 95%;
+    margin: min(5%, 70px) 0;
+    max-width: 900px;
+  }
+  .comic-thumb {
+    aspect-ratio: 16/16.5;
+    width: calc(45%);
+    max-width: 210px;
+    border-radius: 35px;
+    height: auto;
+    margin: 6px;
+    filter: saturate(0.8);
+    -webkit-filter: saturate(0.7);
+    -moz-filter: saturate(0.8);
+  }
+  .comic-thumb:hover {
+    opacity: 0.75;
+  }
+</style>

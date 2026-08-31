@@ -1,0 +1,38 @@
+{
+  "twitter": {
+    "name": "Twitter",
+    "handle": "short_comix",
+    "url": "https://x.com",
+    "icon": "twitter"
+  },
+  "instagram": {
+    "name": "Instagram",
+    "handle": "richkidpoorpaint",
+    "url": "https://instagram.com",
+    "icon": "instagram"
+  },
+  "pinterest": {
+    "name": "Pinterest",
+    "handle": "shreyas_has_time",
+    "url": "https://pinterest.com",
+    "icon": "pinterest"
+  },
+  "youtube": {
+    "name": "YouTube",
+    "handle": "short_comix",
+    "url": "https://youtube.com",
+    "icon": "youtube"
+  },
+  "email": {
+    "name": "Email",
+    "handle": "hello.shortcomix@gmail.com",
+    "url": "mailto:",
+    "icon": "envelope"
+  },
+    "github": {
+    "name": "GitHub",
+    "handle": "Shreyas-Hegde12",
+    "url": "https://github.com",
+    "icon": "github"
+  }
+}

@@ -1,0 +1,797 @@
+---
+title: About Me
+type: page
+permalink: "/about-me/"
+layout: layouts/base.liquid
+---
+
+<div id="this-is-about-page"></div>
+
+<br /><br /><br />
+
+<!-- Welcome Card -->
+<div
+  class="opening-card swipe-out none"
+  style="
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    justify-content: center;
+    place-items: center;
+    backdrop-filter: blur(20px);
+    position: fixed;
+    left: 0px;
+    top: 0px;
+    z-index: 1000;
+    pointer-events: all;
+    cursor: default;
+  "
+>
+  <img
+    class="back switch-on-reveal none"
+    src="https://media.tenor.com/WXqqrqOKbqUAAAAM/remi-gaillard-twitter.gif"
+    style="
+      width: 75%;
+      max-width: 480px;
+      height: auto;
+      aspect-ratio: 220/123;
+      clip-path: polygon(0% 50%, 100% 50%, 100% 50%, 0% 50%);
+    "
+    alt="following somebody"
+  />
+  <p
+    class="fade-i"
+    style="
+      width: 88%;
+      font-size: min(9.4vw, 50px);
+      font-family: acme;
+      color: white;
+      opacity: 1;
+      transition: opacity 0.5s linear;
+      line-height: 1.8;
+    "
+  >
+    Before following<br />
+    know the person properly!
+  </p>
+</div>
+
+<!-- back button -->
+<button
+  class="back-btn flex-centered gray-bg tooltip"
+  data-tool-desc="back"
+  data-position="bottom"
+  onclick="backBtnClick(this)"
+  style="font-size: min(5.5vw, 25px)"
+  aria-label="Go back"
+>
+  <svg
+    viewBox="0 0 25 25"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    transform="rotate(0 0 0)"
+    style="width: 27%; height: auto; aspect-ratio: 1/1"
+  >
+    <path
+      d="M3.57813 12.4981C3.5777 12.6905 3.65086 12.8831 3.79761 13.0299L9.7936 19.0301C10.0864 19.3231 10.5613 19.3233 10.8543 19.0305C11.1473 18.7377 11.1474 18.2629 10.8546 17.9699L6.13418 13.2461L20.3295 13.2461C20.7437 13.2461 21.0795 12.9103 21.0795 12.4961C21.0795 12.0819 20.7437 11.7461 20.3295 11.7461L6.14168 11.7461L10.8546 7.03016C11.1474 6.73718 11.1473 6.2623 10.8543 5.9695C10.5613 5.6767 10.0864 5.67685 9.79362 5.96984L3.84392 11.9233C3.68134 12.0609 3.57812 12.2664 3.57812 12.4961L3.57813 12.4981Z"
+      style="fill: var(--primary-text); opacity: 0.65"
+    />
+  </svg>
+  <p class="for-light for-mobile">Back</p>
+</button>
+
+<div class="container" style="max-width: 700px">
+  <div
+    style="
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    "
+  >
+    <div style="width: 100%; height: auto">
+      <!-- Page Name -->
+      <p
+        class="for-laptop strict"
+        style="
+          font-style: italic;
+          text-decoration: underline;
+          font-size: min(8vw, 45px);
+          font-family: sedan;
+          margin-top: min(10%, 20px);
+        "
+      >
+        About
+      </p>
+
+      <!-- I, the creator of -->
+      <div
+        class="i-the-creator"
+        style="
+          margin-top: 12vh;
+          width: 100%;
+          height: auto;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          place-items: center;
+        "
+      >
+        <div class="for-laptop" style="margin-top: -10vh"></div>
+        <div class="for-mobile">
+          <p
+            style="
+              font-family: sedan;
+              font-size: min(13vw, 75px);
+              text-align: center;
+              line-height: 1.5;
+              font-style: italic;
+            "
+          >
+            I,
+          </p>
+          <p
+            style="
+              margin-bottom: 8%;
+              font-family: sedan;
+              font-size: min(7.8vw, 40px);
+              text-align: center;
+              line-height: 1.5;
+              font-style: italic;
+            "
+          >
+            The creator of<br />ShortComix
+          </p>
+        </div>
+        <!-- a. Broken soul Gif -->
+        <div
+          style="
+            width: 85%;
+            height: auto;
+            aspect-ratio: 16/9.5;
+            margin-bottom: 5%;
+            position: relative;
+          "
+        >
+          <img
+            class="back"
+            src="https://i.pinimg.com/originals/bf/ab/e1/bfabe1d75f91c37a452de53733ea6f6a.gif"
+            style="
+              width: 100%;
+              height: auto;
+              aspect-ratio: 498/278;
+              position: relative;
+            "
+          />
+          <div
+            style="
+              position: absolute;
+              bottom: 0%;
+              left: 0px;
+              width: 100%;
+              height: 60%;
+              transform: rotate(0deg);
+              background: rgba(0, 0, 0, 0);
+              backdrop-filter: grayscale(1);
+            "
+          ></div>
+        </div>
+        <!-- b. sub title -->
+        <p style="font-size: min(4.8vw, 25px); width: 85%; font-family: sedan">
+          I am a broken soul searching for peace and happiness.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Pad -->
+  <ul style="margin-top: 10vh; margin-bottom: 10vh">
+    <li onclick="hiddenTextToggler('field-name')" class="none">
+      They call me ---
+    </li>
+    <div id="field-name" class="hidden-text" style="font-style: italic">
+      Shreyas <br />
+    </div>
+
+    <li onclick="hiddenTextToggler('field-cartoon-shows')">
+      Childhood Watchlist
+    </li>
+    <div
+      id="field-cartoon-shows"
+      class="hidden-text"
+      style="font-style: italic"
+    >
+      <ol>
+        <li>Ben 10</li>
+        <li>Tom and jerry</li>
+        <li>Courage and the cowardly dog</li>
+        <li>Three bare bears</li>
+      </ol>
+    </div>
+
+    <li onclick="hiddenTextToggler('field-comics')">Must Read WebComics</li>
+    <div id="field-comics" class="hidden-text">
+      <ol>
+        <li>Loading Artist</li>
+        <li>Jenkins Comics</li>
+        <li>Sarah Scribbles</li>
+        <li>WhatsUp Beanie</li>
+        <li>PhD comics</li>
+      </ol>
+    </div>
+
+    <li onclick="hiddenTextToggler('field-zodiac')" class="none">
+      I am a penguin
+    </li>
+    <div id="field-zodiac" class="hidden-text" style="text-align: center">
+      <img
+        src="https://media.tenor.com/lEPCz_3tD_oAAAAj/penguin-pudgy.gif"
+        style="width: 60%; height: auto; aspect-ratio: 1/1"
+      /><br />
+      <br />My zodiac sign is Aquarius. An astrologer told me that I would go to
+      hell.<br />
+    </div>
+
+    <li onclick="hiddenTextToggler('field-movies')" class="">Watch Again</li>
+    <div id="field-movies" class="hidden-text">
+      <ol>
+        <li>My Neighbour Totoro (1988)</li>
+        <li>Matrix (1999)</li>
+        <li>Harry Potter (2001-2011)</li>
+        <li>Inception (2010)</li>
+        <li>Interstellar (2014)</li>
+        <li>Ulidavaru Kandante (2014)</li>
+        <li>SpiderMan: Across the spiderverse</li>
+        <li>Aachar & Co (2023)</li>
+        <li class="none">
+          Do doo wa do (I saw this in a dream, nice movie, don't ask the plot)
+        </li>
+        <li><i>Dune (2021)</i></li>
+      </ol>
+    </div>
+    <!-- e. Signature -->
+    <li onclick="hiddenTextToggler('field-signature')" class="">
+      Take my autograph
+    </li>
+    <div id="field-signature" class="hidden-text">
+      My signature resembles picasso's last painting.<br />
+      <img
+        class="back"
+        alt="signature"
+        src="/assets/images/signature2.webp"
+        style="
+          width: 50%;
+          height: auto;
+          aspect-ratio: 16/7;
+          margin-top: 5%;
+          position: relative;
+          left: 50%;
+          transform: translateX(-50%);
+        "
+      /><br />
+    </div>
+  </ul>
+
+  <!-- Fun Sentences -->
+  <div class="image-container">
+    <h2>I am</h2>
+    <img
+      class="back"
+      src="https://www.icegif.com/wp-content/uploads/icegif-5535.gif"
+      style="aspect-ratio: 300/180"
+      alt="Image 1"
+    />
+    <p>
+      <!-- I love balancing stuff. So -->
+      I go to weddings to juggle plates.
+    </p>
+  </div>
+
+  <div class="image-container">
+    <h2>a</h2>
+    <img
+      class="back"
+      src="https://www.tomandjerryonline.com/animgifs/000d9q9g.gif"
+      style="aspect-ratio: 300/180"
+      alt="Image 2"
+    />
+    <p id="heheboy">
+      <!-- Beaches or Hill stations ? <br> east or west, home is the best. -->
+      <!--My fav travel destination? <br> Balcony. -->
+      Dessert, I luv Dessert !heheBoy
+    </p>
+  </div>
+
+  <div class="image-container">
+    <h2>very</h2>
+    <img
+      src="https://media1.tenor.com/m/xK6aYOWclHYAAAAC/tom-and-jerry-nibbles.gif"
+      alt="Image 3"
+    />
+    <p>
+      <!-- I go to college to sit in the last bench and laugh. -->
+      I spent my college laughing in the last bench.
+    </p>
+  </div>
+
+  <div class="image-container">
+    <h2>very</h2>
+    <img
+      class="back"
+      src="https://i.makeagif.com/media/9-02-2019/4QohA7.gif"
+      style="aspect-ratio: 320/218"
+      alt="Image 4"
+    />
+    <p id="heheboy">My sofa is the best.</p>
+  </div>
+
+  <div class="image-container">
+    <h2>good guy</h2>
+    <img
+      class="back"
+      src="https://i.pinimg.com/originals/e2/73/c3/e273c32f7e463115f853600cc435d59e.gif"
+      style="aspect-ratio: 498/368"
+      alt="Image 5"
+    />
+    <p>
+      I am an early bird.
+      <!-- I go to bed very early. -->
+      <br />
+      Glad you believed.
+    </p>
+  </div>
+  <!-- f. popcorn lunch -->
+  <div class="image-container none">
+    <h2>And</h2>
+    <img
+      class="back"
+      src="https://media.tenor.com/4kKTxLbtzy8AAAAM/pop-corn-movie.gif"
+      style="aspect-ratio: 220/228"
+      alt="Image 6"
+    />
+    <p>
+      Popcorn is a healthy snack. <br />
+      I eat it for Lunch.
+    </p>
+  </div>
+  <!-- g. fun fact -->
+  <div class="image-container">
+    <h2>🌟 <u>Fun Fact</u></h2>
+    <img
+      class="back"
+      src="/assets/images/tom-drinks-water.webp"
+      style="aspect-ratio: 16/15"
+      alt="Image 7"
+    />
+    <p>
+      <!-- I drink too much water sometimes. <br><br><span class="tap-to-show-text none" onclick="classList.add('show-secret')"> And my sister says it's my only talent.</span> -->
+      I drank too much water today.
+    </p>
+  </div>
+  <br /><br />
+
+  <!-- Now You Qualify -->
+  <p
+    style="
+      font-family: sedan;
+      font-size: min(10vw, 60px);
+      margin-top: min(5vw, 60px);
+    "
+  >
+    Now you qualify !
+  </p>
+  <div class="now-you-qualify">
+    <a href="https://randomstreetview.com/" class="plain-link" style="flex: 1">
+      <img
+        loading="lazy"
+        src="https://static.vecteezy.com/system/resources/thumbnails/022/659/648/small/3d-rendering-3d-illustration-location-pin-on-folded-city-map-isolated-on-transparent-background-minimal-map-pins-gps-pin-checking-points-png.png"
+        style="aspect-ratio: 16/8; transform: translateY(-20%)"
+      />
+      <p>GPS Track Me!</p>
+    </a>
+    <a
+      href="https://instagram.com/{{socials.instagram.handle}}"
+      class="plain-link"
+      style="flex: 1"
+    >
+      <img
+        loading="lazy"
+        src="/assets/images/instagram-icon.webp"
+        style="
+          transform: rotate(20deg);
+          width: 30% !important;
+          height: auto;
+          aspect-ratio: 1/1;
+          margin-bottom: 12%;
+        "
+      />
+      <p>Insta Follow Me!</p>
+    </a>
+  </div>
+
+  <!-- Foot Links -->
+  <div
+    class="foot-links"
+    style="
+      width: 100%;
+      justify-content: center;
+      display: flex;
+      flex-direction: row;
+      place-items: center;
+      margin-top: min(15%, 100px);
+      margin-bottom: 7%;
+    "
+  >
+    <a
+      onclick="
+        clipboard('copylink');
+        signalCopy('.foot-links a', 'Copied!');
+      "
+      style="
+        cursor: pointer;
+        font-size: min(5vw, 22px);
+        transform: translateY(8%);
+      "
+      class="tooltip"
+      data-tool-desc="copy link"
+      data-position="top"
+    >
+      <svg
+        style="fill: var(--primary-text)"
+        xmlns="http://www.w3.org/2000/svg"
+        width="24"
+        height="24"
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M21.921 2.081c2.771 2.772 2.771 7.269 0 10.042l-3.84 3.839-2.121-2.122 3.839-3.84c1.599-1.598 1.599-4.199-.001-5.797-1.598-1.599-4.199-1.599-5.797-.001l-3.84 3.839-2.121-2.121 3.84-3.839c2.771-2.773 7.267-2.773 10.041 0zm-8.082 13.879l-3.84 3.839c-1.598 1.6-4.199 1.599-5.799 0-1.598-1.598-1.598-4.2 0-5.797l3.84-3.84-2.121-2.121-3.84 3.84c-2.771 2.772-2.772 7.268 0 10.041 2.773 2.772 7.27 2.773 10.041 0l3.84-3.84-2.121-2.122z"
+        />
+      </svg>
+    </a>
+    <a href="{{ socials.email.url }}{{ socials.email.handle }}" target="_blank"
+      >Email</a
+    >
+    <a
+      href="https://twitter.com/{{ socials.twitter.handle }}"
+      target="_blank"
+      data-tool-desc="I call it twitter.."
+      data-position="top"
+      class="tooltip"
+      >Twitter</a
+    >
+    <a href="https://github.com/{{ socials.github.handle }}" target="_blank"
+      >GitHub</a
+    >
+  </div>
+</div>
+
+<style>
+  #open-mobile-menu,
+  .mobile-header,
+  .desktop-menu-container {
+    display: none !important;
+  }
+  body {
+    line-height: 1.6;
+  }
+  ul li {
+    user-select: none;
+  }
+
+  /* Swipe Card */
+  .switch-on-reveal {
+    animation: switch_on_reveal 1s 1;
+    animation-fill-mode: forwards;
+  }
+
+  .swipe-out {
+    pointer-events: none;
+    animation: swipe_out 1.5s 1;
+    animation-fill-mode: forwards;
+    animation-delay: 1s;
+  }
+
+  .darkness-wave {
+    animation: wavey 5s infinite;
+  }
+
+  /* Info Pad */
+  ul {
+    margin-left: 0%;
+  }
+  ul li {
+    width: 80%;
+    font-size: min(4.8vw, 22px);
+    list-style-type: none;
+    text-align: left;
+    line-height: 2.2;
+    font-style: oblique;
+    font-family: sedan;
+  }
+  ul > li {
+    cursor: pointer;
+  }
+  ul > li::before {
+    content: "|";
+    display: inline-block;
+    font-size: min(6vw, 35px);
+    width: 1.1em;
+    font-style: normal;
+    margin-left: 0em;
+    margin-right: 0em;
+    transform: translateY(5%);
+    font-family: sedan;
+  }
+  .no-italic-emoji {
+    display: none;
+    font-style: normal !important;
+  }
+  .hidden-text {
+    display: none;
+    width: 75%;
+    overflow: hidden;
+    font-size: min(4vw, 22px);
+    margin-left: 10%;
+    padding: 20px 0;
+    text-align: left;
+  }
+  ol li {
+    width: 80%;
+    font-size: min(3.8vw, 20px);
+    list-style-type: numbered;
+    text-align: left;
+    line-height: 2;
+    text-decoration: none !important;
+    font-style: normal !important;
+    margin-left: 3%;
+  }
+
+  /* Gif + Funny Me */
+  .image-container {
+    width: 85%;
+    margin-top: min(12%, 50px);
+    border-bottom: 1px solid #c0c0c0;
+    padding-bottom: min(8%, 50px);
+  }
+  .image-container img {
+    width: 95%;
+    overflow: hidden;
+    margin: 8px 0px 15px 0px;
+    user-select: none;
+  }
+  .image-container h2 {
+    display: none;
+    font-family: "sedan";
+    font-size: min(10vw, 55px);
+    margin-bottom: min(8%, 30px);
+    margin-top: min(10%, 30px);
+    font-weight: ormal;
+  }
+  .image-container p {
+    font-family: "sedan";
+    font-size: min(5vw, 25px);
+    padding: min(5%, 10px) 0px;
+    line-height: 1.5;
+    width: 90%;
+  }
+
+  .tap-to-show-text {
+    background: var(--gray-bg);
+    color: transparent;
+    transition:
+      background 0.5s ease,
+      color 0.5s ease;
+    cursor: pointer;
+  }
+  .show-secret {
+    background: transparent !important;
+    color: currentcolor !important;
+  }
+  /* Now U Qualify */
+  .now-you-qualify {
+    display: flex;
+    width: 90%;
+    max-width: 600px;
+    flex-direction: row;
+    justify-content: center;
+    place-items: center;
+    margin-top: min(15%, 700px);
+  }
+  .now-you-qualify div {
+    justify-content: center;
+    place-items: center;
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+    flex-direction: column;
+  }
+  .now-you-qualify img {
+    width: 90%;
+    height: auto;
+    transition: 0.5s linear;
+  }
+  .now-you-qualify a:hover img {
+    transform: rotate(10deg) scale(1.1) !important;
+  }
+  .now-you-qualify a:nth-child(1):hover img {
+    transform: rotate(10deg) translateY(-20%) scale(1.1) !important;
+  }
+  .now-you-qualify p {
+    font-family: "sedan";
+    font-size: min(5vw, 28px);
+  }
+
+  /* Foot Links */
+  .foot-links a {
+    margin-right: 20px;
+    margin-bottom: 0px;
+    text-decoration: underline;
+    color: currentColor;
+    font-family: sedan;
+    font-size: min(4.4vw, 25px);
+  }
+  .twitter-link {
+    position: relative;
+  }
+
+  /* Keyframes */
+  @keyframes fade_in_text {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes switch_on_reveal {
+    to {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+  @keyframes swipe_out {
+    to {
+      transform: translateX(-100%);
+      display: none;
+    }
+  }
+
+  /* Media Queries */
+  @media (min-width: 650px) {
+    .back-btn {
+      position: fixed !important;
+      top: 5% !important;
+    }
+    .i-the-creator {
+      margin-top: 20vh !important;
+    }
+  }
+
+  /* Color Theme Settings */
+  @media (prefers-color-scheme: light) {
+    .opening-card {
+      background: linear-gradient(to left, rgba(0, 0, 0, 0.8) 0%, black 20%);
+    }
+  }
+  @media (prefers-color-scheme: dark) {
+    .opening-card {
+      background: linear-gradient(to left, rgba(0, 0, 0, 0) 0%, black 20%);
+    }
+    .foot-links a {
+      color: white !important;
+    }
+    .foot-links svg {
+      fill: white !important;
+    }
+    .sticky-header {
+      background: rgba(38, 38, 38, 0.8) !important;
+    }
+    .sticky-header p:nth-child(1) {
+      background: rgba(145, 145, 145, 0.4) !important;
+    }
+    .sticky-header p:nth-child(2) {
+      color: white !important;
+    }
+  }
+
+  /* Pseudo Elements */
+  #logo-replace::before {
+    content: "";
+    background: url("/assets/images/profile-pic.webp") no-repeat;
+    background-size: cover;
+    width: auto;
+    height: 110%;
+    aspect-ratio: 1/1;
+    position: absolute;
+    transform: translate(-10%, -14%) scale(1.04);
+    left: 0px;
+    display: inline-block;
+    border-radius: 50px;
+    border: 2px solid white;
+    transition: 0.2s ease;
+  }
+  .sticky-header:hover #logo-replace::before {
+    transform: translate(78%, -14%) scale(1.04);
+    transition: 0.4s ease;
+  }
+  .dont-strike::before {
+    content: "";
+    width: 30%;
+    height: 5px;
+    background: red;
+    transform: rotate(-10deg) translateY(-50%);
+    position: absolute;
+    top: 52%;
+    left: 4%;
+    opacity: var(--strike);
+    transition: opacity 0.4s ease;
+  }
+
+  .back-btn {
+    width: 18vw;
+    height: auto;
+    max-width: 90px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    border: none;
+    color: var(--primary-text);
+    font-size: min(8vw, 28px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 1s ease;
+    position: absolute;
+    z-index: 1001;
+    top: 5%;
+    left: 5%;
+  }
+
+  .back-btn:hover {
+    opacity: 0.8;
+    background: var(--gray-bg-element);
+  }
+
+  @media (max-width: 650px) {
+    /* and (prefers-color-scheme: light) */
+    .back-btn {
+      aspect-ratio: 16/9;
+      border-radius: 40px;
+      width: 30vw;
+      gap: 8%;
+      max-width: 400px;
+      opacity: 0.9;
+    }
+    .back-btn svg {
+      height: 100%;
+      margin-left: -5%;
+    }
+    .back-btn p {
+      font-size: clamp(10px, 4.5vw, 200px);
+    }
+  }
+</style>
+
+<script>
+  function hiddenTextToggler(id) {
+    let textElement = document.getElementById(id);
+    if (textElement.style.display === "block") {
+      textElement.style.display = "none";
+    } else {
+      textElement.style.display = "block";
+    }
+  }
+
+  function replaceText() {
+    let ele = document.querySelector("#heheboy");
+    let text = ele.innerHTML;
+    text = text.replace(
+      /!heheBoy/gi,
+      '<img  class="back" src="https://i.pinimg.com/200x150/4f/05/09/4f05099c42398b0966565f780086fa83.jpg" style="width: 14vw; max-width: 100px; height: auto; aspect-ratio: 24/16; border-radius: 10px; margin: 5% 2%; vertical-align: middle; display: inline-block; transform: rotate(-8deg) translateY(-10%);" alt="hehe boy"/>',
+    );
+    ele.innerHTML = text;
+  }
+
+  replaceText();
+</script>

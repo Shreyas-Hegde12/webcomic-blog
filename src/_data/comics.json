@@ -1,0 +1,185 @@
+[
+{
+"title": "Life with cats",
+"tags": ["cats", "kitchen", "fridge", "watermelon", "cat", "pet", "chaos", "home", "mishap"],
+"number": "1",
+"search_index": "A cute cat creates chaos in a kitchen and gets its owner frustrated.",
+"aspect_ratio": "16 / 48"
+},
+{
+"title": "Alien Time",
+"tags": ["spaceship", "desert", "crash", "landing", "alien", "earth", "sci fi"],
+"number": "2",
+"search_index": "An alien crash lands in a desert on Earth and asks a human for his location.",
+"aspect_ratio": "16 / 27"
+},
+{
+"title": "Gold Digger",
+"tags": ["gold", "treasure", "box", "boy", "golden", "opportunity", "greedy", "kid", "escaping", "greed", "precious"],
+"number": "3",
+"search_index": "Some precious items are kept in a box. And the box gets greedy and runs away with all of it.",
+"aspect_ratio": "16 / 71"
+},
+{
+"title": "Anybody Coffee?",
+"tags": ["office", "desk", "coffee", "mug", "calendar", "work", "pressure", "burnout", "stress", "frustration"],
+"number": "4",
+"search_index": "An office desk with a coffee mug and calendar reflects work pressure, burnout, stress, and frustration.",
+"aspect_ratio": "16 / 14",
+"props": "sq"
+},
+{
+"title": "Cappuchino",
+"tags": ["coffee", "shop", "cup", "cafe", "starbucks", "morning"],
+"number": "5",
+"search_index": "A coffee cup talks about a morning coffee. Starbucks keeps getting rich.",
+"aspect_ratio": "16 / 14",
+"props": "sq"
+},
+{
+"title": "Once upon a time",
+"tags": ["bedtime story", "kid", "memory", "family", "story", "cute"],
+"number": "6",
+"search_index": "Do you like to hear an interesting story? If yes read this comic.",
+"aspect_ratio": "16 / 18",
+"props": "sq"
+},
+{
+"title": "Rust in peace",
+"tags": ["crystal", "ball", "astrologer", "dust", "dusty", "day", "fortune", "telling", "future", "prediction"],
+"number": "7",
+"search_index": "A dusty astrologer uses a crystal ball to tell people's future and the ball complains.",
+"aspect_ratio": "16 / 48"
+},
+{
+"title": "Prince of Athens",
+"tags": ["king", "baby", "crown", "eternal", "youth", "curse", "royal", "cute", "athens", "prince"],
+"number": "8",
+"search_index": "A royal baby and king are connected to a crown, eternal youth, and a curse.",
+"aspect_ratio": "16 / 63"
+},
+{
+"title": "Die a dish",
+"tags": ["fried", "egg", "pan", "kitchen", "baking", "cooking", "thug", "life", "food", "dish"],
+"number": "9",
+"search_index": "An egg gets cooked while thinking about its purpose of life. thug life theme.",
+"aspect_ratio": "16 / 46"
+},
+{
+"title": "Doomed",
+"tags": ["grandpa", "kid", "speech", "life", "lesson", "smile", "motivational", "motivation"],
+"number": "10",
+"search_index": "A cute motivational speaker gives a life lesson.",
+"aspect_ratio": "16 / 17",
+"props": "sq"
+},
+{
+"title": "Blame Me",
+"tags": ["food", "tummy", "eating", "weight", "gain", "overeating", "overeat", "blame"],
+"number": "11",
+"search_index": "Comic about getting fat and fatter. A silly culprit is found.",
+"aspect_ratio": "16 / 17",
+"props": "sq"
+},
+{
+"title": "Birthday toast",
+"tags": ["birthday", "cake", "candles", "fire", "boy", "kid", "accident", "celebration", "toast"],
+"number": "12",
+"search_index": "A little boy celebrates with a birthday cake and candles.",
+"aspect_ratio": "16 / 55"
+},
+{
+"title": "Game Over",
+"tags": ["computer", "monitor", "dinosaur", "game", "kid", "dino", "retro", "chrome", "gaming"],
+"number": "13",
+"search_index": "A kid plays the dinosaur game on a computer in a retro Chrome gaming scene.",
+"aspect_ratio": "16 / 47"
+},
+{
+"title": "Downloading Milkshake",
+"tags": ["chocolate", "milkshake", "kitchen", "counter", "recipe", "cooking", "show", "live", "food", "downloading"],
+"number": "14",
+"search_index": "Making a chocolate milkshake during a live cooking show.",
+"aspect_ratio": "16 / 75"
+},
+{
+"title": "Back to Earth",
+"tags": ["clouds", "angels", "god", "heaven", "karma", "afterlife", "emotional", "meeting", "earth"],
+"number": "15",
+"search_index": "Angel meet in an afterlife scene involving karma and sending back to Earth.",
+"aspect_ratio": "16 / 48"
+},
+{
+"title": "Couch Potato",
+"tags": ["television", "mug", "couch", "movie", "time", "tv", "movies", "binge", "watching", "home", "relaxing"],
+"number": "16",
+"search_index": "Mr. Potato on a couch at home with a mug while watching TV and binge watching movies.",
+"aspect_ratio": "16 / 47"
+},
+{
+"title": "Draw My Nose",
+"tags": ["shop", "counter", "customer", "store", "draw", "nose"],
+"number": "17",
+"search_index": "A customer talks with a store worker at a shop asking for hand drawn cartoon noses.",
+"aspect_ratio": "16 / 75"
+},
+{
+"title": "Last Bite",
+"tags": ["toothpaste", "tooth", "kid", "morning", "routine", "cute", "teeth", "brushing", "toothbrush"],
+"number": "18",
+"search_index": "A kid talks a lot and brushes its teeth. A big loss is about to hit.",
+"aspect_ratio": "16 / 60"
+},
+{
+"title": "Santa Maniac",
+"tags": ["christmas", "tree", "santa", "gifts", "fairy", "lights", "december", "holiday", "winter", "maniac"],
+"number": "19",
+"search_index": "Santa stands beside a Christmas tree and gets delulu",
+"aspect_ratio": "16 / 47"
+},
+{
+"title": "Mamma just kidding",
+"tags": ["mamma", "wine", "shop", "alcohol", "bottles", "kid", "store", "high", "kidding"],
+"number": "20",
+"search_index": "A kid visits a shop for alcohol bottles.",
+"aspect_ratio": "16 / 63"
+},
+{
+"title": "Puppy Tale",
+"tags": ["puppy", "dog", "police", "uniform", "arrest", "cute", "animal"],
+"number": "21",
+"search_index": "A dog talks with a police officer and irritates him.",
+"aspect_ratio": "16 / 81"
+},
+{
+"title": "Shooting Stars",
+"tags": ["shooting", "star", "night", "sky", "kid", "wish", "greedy", "make"],
+"number": "22",
+"search_index": "A kid sees a shooting star in the night sky and makes a wish.",
+"aspect_ratio": "16 / 89"
+},
+{
+"title": "Secret Student",
+"tags": ["blackboard", "teacher", "computer", "screen", "secret", "student", "maths", "online", "class", "school"],
+"number": "23",
+"search_index": "A secret student attends an online maths class with a teacher, blackboard, and computer screen.",
+"aspect_ratio": "16 / 54"
+},
+{
+"title": "The Last Leaf",
+"tags": ["trees", "jungle", "leaves", "leaf", "cut", "deforestation", "forest", "environment"],
+"number": "24",
+"search_index": "Dont cut trees. Also there is a guy sitting on it.",
+"aspect_ratio": "16 / 54",
+"published": false
+},
+{
+"title": "Forever Nights",
+"tags": ["trees", "jungle", "leaves", "bees", "friends", "stay", "moon", "night", "dark", "witch", "themed", "forest", "forever", "nights"],
+"number": "25",
+"search_index": "Two Friends plan to stay in a dark forest at night among witch like trees, leaves, magical bees, and moonlight.",
+"aspect_ratio": "16 / 54",
+"published": true
+}
+
+]

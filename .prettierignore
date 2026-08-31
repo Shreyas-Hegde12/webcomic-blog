@@ -1,0 +1,7 @@
+_site/
+dist/
+node_modules/
+
+src/robots.txt.liquid
+src/search.json.liquid
+sitemap.liquid

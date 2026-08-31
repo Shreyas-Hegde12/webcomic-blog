@@ -1,0 +1,27 @@
+{
+  "name": "website",
+  "version": "1.0.0",
+  "main": ".eleventy.js",
+  "scripts": {
+    "start": "eleventy --serve",
+    "build": "eleventy",
+    "sync-assets": "node dev-scripts/sync-assets-to-repo.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "@11ty/eleventy": "^3.1.0",
+    "@11ty/eleventy-img": "^7.0.0",
+    "eleventy-plugin-images-responsiver": "^3.0.0",
+    "jsdom": "^27.1.0",
+    "sharp": "^0.35.1",
+    "uninstall": "^0.0.0"
+  },
+  "devDependencies": {
+    "@quasibit/eleventy-plugin-sitemap": "^2.2.0",
+    "@shopify/prettier-plugin-liquid": "^1.11.0",
+    "prettier": "^3.9.6"
+  }
+}
