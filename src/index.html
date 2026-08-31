@@ -499,11 +499,13 @@ layout: layouts/base.liquid
           "
         >
           <!--frog part-->
-          <div onclick="frogClick()" style="position: relative; width: 38%">
+          <div style="position: relative; width: 38%">
             <div
               class="frog-like-btn mobile"
+              onclick="frogClick()"
               style="
                 aspect-ratio: 16 / 16;
+                width: 100%;
                 max-width: 350px;
                 position: relative;
                 margin: 6% 0 5% 0;
@@ -541,12 +543,13 @@ layout: layouts/base.liquid
               id="frog-text-section"
               style="
                 font-family: open sans;
-                line-height: 1.7;
+                line-height: 2;
                 padding-left: 4px;
               "
             >
               <!-- Thanks for visiting !<br>  -->
-              If you enjoyed,<br />Tap the frog to like
+              <!-- If you enjoyed,<br />Tap the frog to like -->
+               Tap to leave a like!
               <!-- How dare you visit this website !  -->
             </p>
           </div>
@@ -1289,12 +1292,13 @@ layout: layouts/base.liquid
               class="d-frog-text"
               style="
                 font-family: open sans;
-                font-size: min(3.4vw, 27px);
-                line-height: 1.5;
+                font-size: min(3.4vw, 25px);
+                line-height: 1.8;
               "
             >
               <!-- Hey, thanks for visiting.<br /> Tap the frog to like ! -->
-              How dare you visit this website !
+              Enjoyed the site? <br> Tap the frog to leave a like!
+              <!-- How dare you visit this website ! -->
             </p>
             <!--easter egg-->
             <div class="d-easter" style="display: none">

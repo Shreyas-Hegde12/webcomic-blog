@@ -191,6 +191,10 @@ div,
   animation: fade_in_text 1s 1;
   animation-fill-mode: forwards;
 }
+.fade-out {
+  animation: fade_out_text 1s 1;
+  animation-fill-mode: forwards;
+}
 
 .soft-touch:hover {
   animation: soft_touch 1.2s 1;
@@ -498,9 +502,7 @@ div,
   opacity: 1;
 }
 
-/**/
-
-/*Media Screen Size*/
+/* Media Screens */
 @media (max-width: 470px) {
   .mobile-menu ul li {
     aspect-ratio: 30/7.8;
@@ -930,6 +932,59 @@ div,
   to {
     opacity: 1;
   }
+}
+@keyframes fade_out_text {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 800px) {
+  @keyframes cartoon_death {
+    /* The Squish */
+    15% {
+      transform: scale(1.4, 0.8) translateY(30px);
+      filter: saturate(0.8) brightness(0.7);
+    }
+    /* The Pop-back as a Ghost */
+    30% {
+      transform: scale(0.9, 1.1) translateY(0px);
+      filter: grayscale(1) opacity(0.8) brightness(1.2);
+    }
+    /* Floating up to Froggy Heaven */
+    100% {
+      transform: translateY(-100px) rotate(15deg) scale(0.8);
+      filter: grayscale(1) opacity(0);
+    }
+  }
+}
+
+@media (min-width: 800px) {
+  @keyframes cartoon_death {
+    /* The Squish */
+    15% {
+      transform: scale(1.4, 0.8) translateY(50px);
+      filter: saturate(0.8) brightness(0.7);
+    }
+    /* The Pop-back as a Ghost */
+    30% {
+      transform: scale(0.9, 1.1) translateY(0px);
+      filter: grayscale(1) opacity(0.8) brightness(1.2);
+    }
+    /* Floating up to Froggy Heaven */
+    100% {
+      transform: translateY(-100px) rotate(15deg) scale(0.8);
+      filter: grayscale(1) opacity(0);
+    }
+  }
+}
+
+.frog-die {
+  animation: cartoon_death 1.5s forwards ease-in-out;
+  pointer-events: none;
 }
 
 /* Pseudo Elements */

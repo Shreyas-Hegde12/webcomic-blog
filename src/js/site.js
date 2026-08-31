@@ -765,35 +765,6 @@ async function download(resource) {
   URL.revokeObjectURL(url);
 }
 
-// Easter Message Map
-const tapCount = isMobile ? "#tap-count" : "#d-tap-count";
-
-const journeyText = isMobile ? "#journey-text" : "#d-journey-text";
-const journeyEle = document.querySelector(journeyText);
-
-const music = isMobile ? "#music" : "#d-music";
-const musicEmbed = isMobile ? "#music iframe" : "#d-music iframe";
-
-const unscrambler = isMobile ? "#unscrambler" : "#d-unscrambler";
-const thanosSnapBtn = isMobile ? "#thanos-snap-btn" : "#d-thanos-snap-btn";
-
-const messageMap = {
-  1: () => {
-    journeyEle.innerHTML = "Welcome to easter egg. Keep Tapping.";
-  },
-  2: "Frog died when you tapped it. Oh shit.",
-  3: () => {
-    journeyEle.innerHTML = "Welcome to our killers gang..";
-    document.querySelector(musicEmbed).src =
-      "https://res.cloudinary.com/dzss5ged8/video/upload/v1768154087/kgf_chapter_1_rfwbxv.mp3";
-    document.querySelector(music).style.display = "block";
-  },
-  4: () => {
-    document.querySelector(music).style.display = "none";
-    bringThanosHandToView();
-  },
-};
-
 // Like Animation
 function likeAnimation() {
   const root = document.querySelector(":root");
@@ -823,42 +794,120 @@ function likeAnimation() {
   document.querySelector("#d-frog-pic").src = deadFrogUrl;
 }
 
-// Frog Click - What to do
 let count = 0;
-const frogClass = isMobile ? ".frog-like-btn.mobile" : ".frog-like-btn.laptop";
+let isFrogAnimating = false;
+
+const messageMap = {
+  1: () => {
+    document
+      .querySelectorAll("#journey-text, #d-journey-text")
+      .forEach((el) => {
+        el.innerHTML = "Welcome to easter egg. Keep Tapping.";
+      });
+    // document.querySelectorAll("#frog-pic, #d-frog-pic").forEach((img) => {
+    //   img.classList.add("frog-haunt");
+    //   img.classList.add("fade-in");
+    //   clearInterval(frogInterval);
+    //   const deadFrogUrl =
+    //     "https://res.cloudinary.com/dzss5ged8/image/upload/v1742934877/frog-dead---_teafct.png";
+    //   img.src = deadFrogUrl;
+    // });
+  },
+  2: () => {
+    document
+      .querySelectorAll("#journey-text, #d-journey-text")
+      .forEach((el) => {
+        el.innerHTML = "Frog died when you tapped it.";
+      });
+  },
+  3: () => {
+    document
+      .querySelectorAll("#journey-text, #d-journey-text")
+      .forEach((el) => {
+        el.innerHTML = "Welcome to our killers gang..";
+      });
+
+    document
+      .querySelectorAll("#music iframe, #d-music iframe")
+      .forEach((el) => {
+        el.src =
+          "https://res.cloudinary.com/dzss5ged8/video/upload/v1768154087/kgf_chapter_1_rfwbxv.mp3";
+      });
+
+    if (window.innerWidth <= 650) {
+      document.querySelector("#music").style.display = "block";
+    } else {
+      document.querySelector("#d-music").style.display = "block";
+    }
+  },
+  4: () => {
+    document.querySelectorAll("#music, #d-music").forEach((el) => {
+      el.style.display = "none";
+    });
+    bringThanosHandToView();
+  },
+};
 
 function frogClick() {
+  if (isFrogAnimating) return;
+
+  const isMobile = window.innerWidth <= 650;
+  const frogClass = isMobile
+    ? ".frog-like-btn.mobile"
+    : ".frog-like-btn.laptop";
+
+  const frogImgs = document.querySelectorAll("#frog-pic, #d-frog-pic");
+  const textSections = document.querySelectorAll(
+    "#frog-text-section, .d-frog-text",
+  );
+  const tapCounts = document.querySelectorAll("#tap-count, #d-tap-count");
+
   if (count === 0) {
-    // The Splat Vibration
-    navigator.vibrate([40, 30, 15, 20, 10]);
+    isFrogAnimating = true;
+    navigator.vibrate([10, 80, 15, 100, 10]);
 
-    // Page Like Animation
-    sleep(80).then(likeAnimation);
+    frogImgs.forEach((img) => img.classList.add("frog-die"));
+    textSections.forEach(
+      (txt) => (txt.innerHTML = "Oh no... you killed him."),
+    );
+
+    setTimeout(() => {
+      frogImgs.forEach((img) => {
+        img.classList.remove("frog-die");
+        img.classList.add("fade-in");
+        img.style.filter = 'contrast(2) saturate(0) opacity(0.2)';
+        clearInterval(frogInterval);
+      });
+      textSections.forEach((txt) => {
+        txt.innerHTML = "Thank you for liking the site!";
+        // txt.innerHTML = "Wait... He's back?";
+        txt.classList.add("fade-in");
+      });
+      isFrogAnimating = false;
+    }, 3000);
   } else {
-    // a. Show Easter Egg Stab Count
-    const easter = isMobile ? ".easter" : ".d-easter";
+    animateWithClass(frogClass, "soft-touch-btn");
 
-    document.querySelector(easter).style.display = "block";
-    document.querySelector(tapCount).innerHTML = "Tap : " + count;
+    tapCounts.forEach((tc) => (tc.innerHTML = "Tap : " + count));
 
-    // erase old text
-    if (count == 1) {
-      if (!isMobile) {
+    if (isMobile) {
+      document.querySelector(".easter").style.display = "block";
+    } else {
+      document.querySelector(".d-easter").style.display = "block";
+      if (count === 1) {
         document.querySelector(".d-frog-text").style.display = "none";
       }
     }
 
-    // b. Show Easter egg message
+    if (count === 4) {
+      isFrogAnimating = true;
+    }
+
     if (messageMap[count]) {
-      if (typeof messageMap[count] === "function") {
-        messageMap[count]();
-      } else {
-        journeyEle.innerHTML = messageMap[count];
-      }
+      messageMap[count]();
     }
   }
 
-  // Increment count
   if (count < 4) count++;
 }
 
@@ -870,6 +919,8 @@ function thanosSnap() {
   const thanosHand = ".thanos-hand";
   const thanosHandEle = document.querySelector(thanosHand);
 
+  if (thanosHandEle.style.pointerEvents === "none") return;
+
   const thanosSnapAudio = new Audio(
     "https://elgoog.im/assets/p/thanos/mp3/thanos_snap_sound.mp3",
   );
@@ -880,12 +931,13 @@ function thanosSnap() {
   sleep(2000).then(() => {
     vanishAfterSnap();
   });
+
+  thanosHandEle.style.pointerEvents = "none";
 }
 
 function clamp(m, a, b) {
   return Math.max(a, Math.min(b, m));
 }
-
 function vanishAfterSnap() {
   const thanosDustAudio = new Audio(
     "https://elgoog.im/assets/p/thanos/mp3/thanos_dust_2.mp3",
