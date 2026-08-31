@@ -9,7 +9,6 @@ const isMobile = screen.width < 650;
 
 // Random Comic
 function LuckyLink() {
-
   let destination, lucky;
   do {
     lucky = Math.floor(Math.random() * comicLinks.length);
@@ -19,7 +18,7 @@ function LuckyLink() {
     window.location.pathname
   );
 
-  animateWithClass(".nav-random-btn", 'shake-btn', 900);
+  animateWithClass(".nav-random-btn", "shake-btn", 900);
   delayLink(destination, 1000);
 }
 
@@ -196,7 +195,9 @@ function polishComicPage() {
   if (document.querySelector(".sq") !== null) {
     const mobmenu = document.querySelector("#open-mobile-menu");
     mobmenu.style.position = "absolute";
-    mobmenu.style.top = document.querySelector('.social-icons').getBoundingClientRect().top + 'px';
+    mobmenu.style.top =
+      document.querySelector(".social-icons").getBoundingClientRect().top +
+      "px";
   }
 
   // e. Keyboard Comic Navigation
@@ -728,7 +729,7 @@ function navBack() {
 
 // nav to previous page -  button on click
 function backBtnClick(targetBtn) {
-  navigator.vibrate(50);
+  navigator.vibrate(15);
   targetBtn.classList.remove("tooltip");
   animateWithClass(".back-btn", "soft-touch-btn");
   navBack();
@@ -827,12 +828,12 @@ let count = 0;
 const frogClass = isMobile ? ".frog-like-btn.mobile" : ".frog-like-btn.laptop";
 
 function frogClick() {
-  navigator.vibrate(15);
-
   if (count === 0) {
+    // The Splat Vibration
+    navigator.vibrate([40, 30, 15, 20, 10]);
+
     // Page Like Animation
     sleep(80).then(likeAnimation);
-    animateWithClass(frogClass, "bubbly-touch-weak");
   } else {
     // a. Show Easter Egg Stab Count
     const easter = isMobile ? ".easter" : ".d-easter";
@@ -857,6 +858,7 @@ function frogClick() {
     }
   }
 
+  // Increment count
   if (count < 4) count++;
 }
 
@@ -874,6 +876,7 @@ function thanosSnap() {
   thanosSnapAudio.play();
 
   thanosHandEle.classList.add("animate-thanos-hand");
+  navigator.vibrate([15, 150, 10, 10, 15, 40, 10]);
   sleep(2000).then(() => {
     vanishAfterSnap();
   });
