@@ -267,6 +267,12 @@ layout: layouts/base.liquid
     place-items: center;
     border-radius: 40px;
   }
+
+  .book-wrap.book-opened{
+     width: 90%;
+    max-width: 450px;
+  }
+
   .book-pdf {
     width: 100%;
     height: auto;
@@ -549,10 +555,9 @@ layout: layouts/base.liquid
         document.querySelector(".the-map").style.display = "none";
         document.querySelector(".lock").style.display = "none";
         document.querySelector(".lock-thumbnail").style.display = "none";
-        document.querySelector(".book-wrap").style.borderRadius = "0px";
-
+        document.querySelector(".book-wrap").classList.add('book-opened');
         document.querySelector(".book-pdf").src =
-          "https://drive.google.com/file/d/1LMooWz65glAE3JpyYkunb3kZwE5iQZFk/preview";
+          "/assets/files/book.pdf";
       }, 500);
     } else {
       btn.style.background = "red";
