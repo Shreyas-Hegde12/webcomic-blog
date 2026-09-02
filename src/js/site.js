@@ -337,7 +337,6 @@ function polishHomePage() {
   const target = isMobile ? "#change" : "#d-change";
   const targetElem = document.querySelector(target);
   if (1 && targetElem) observer.observe(targetElem);
-
 }
 
 // Configure Disqus
@@ -382,16 +381,201 @@ function commentsSection() {
   }
 }
 
-// Mobile Menu open and close
-function mobileMenu(status) {
-  const mobilemenu = document.querySelector(".mobile-menu");
+(function () {
+  const mobileMenuElement = document.querySelector(".mobile-menu");
 
-  if (!mobilemenu) return;
+  if (!mobileMenuElement) return;
 
-  mobilemenu.classList.toggle("open", Boolean(status));
+  let animationFrame = null;
+  let animationId = 0;
 
-  document.body.style.overflow = status ? "hidden" : "";
-}
+  let currentRadius = 0;
+  let isOpen = false;
+
+  // ---------------------------------------------------------
+  // Get the radius required to completely cover the viewport
+  //
+  // Reveal origin = 50% 90%
+  // ---------------------------------------------------------
+
+  function getMaximumRadius() {
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    const centerX = width * 0.5;
+    const centerY = height * 0.9;
+
+    return Math.max(
+      Math.hypot(centerX, centerY),
+      Math.hypot(width - centerX, centerY),
+      Math.hypot(centerX, height - centerY),
+      Math.hypot(width - centerX, height - centerY),
+    );
+  }
+
+  // ---------------------------------------------------------
+  // Apply the liquid boundary
+  // ---------------------------------------------------------
+
+  function setRadius(radius) {
+    currentRadius = radius;
+
+    mobileMenuElement.style.setProperty("--reveal-radius", `${radius}px`);
+  }
+
+  // ---------------------------------------------------------
+  // Easing
+  // ---------------------------------------------------------
+
+  function ease(t) {
+    /*
+     * Smooth acceleration and deceleration.
+     *
+     * The menu itself does NOT move or scale.
+     * Only the visibility boundary moves.
+     */
+
+    return t * t * (3 - 2 * t);
+  }
+
+  // ---------------------------------------------------------
+  // Animate the liquid
+  // ---------------------------------------------------------
+
+  function animateLiquid(opening) {
+    cancelAnimationFrame(animationFrame);
+
+    const thisAnimation = ++animationId;
+
+    const startRadius = currentRadius;
+
+    const targetRadius = opening ? getMaximumRadius() : 0;
+
+    const distance = Math.abs(targetRadius - startRadius);
+
+    /*
+     * Keep the animation around the same visual speed
+     * regardless of screen size.
+     */
+    const duration = Math.max(500, Math.min(850, distance * 1.35));
+
+    const startTime = performance.now();
+
+    function frame(now) {
+      if (thisAnimation !== animationId) {
+        return;
+      }
+
+      const elapsed = now - startTime;
+
+      let progress = Math.min(elapsed / duration, 1);
+
+      progress = ease(progress);
+
+      const radius = startRadius + (targetRadius - startRadius) * progress;
+
+      setRadius(radius);
+
+      if (progress < 1) {
+        animationFrame = requestAnimationFrame(frame);
+      } else {
+        setRadius(targetRadius);
+
+        if (!opening) {
+          /*
+           * Fully closed.
+           * Remove the open state only AFTER the
+           * liquid has completely disappeared.
+           */
+          mobileMenuElement.classList.remove("open");
+
+          document.body.style.overflow = "";
+        }
+      }
+    }
+
+    animationFrame = requestAnimationFrame(frame);
+  }
+
+  // ---------------------------------------------------------
+  // Open / close
+  // ---------------------------------------------------------
+
+  window.mobileMenu = function (status) {
+    status = Boolean(status);
+
+    // -------------------------------------------------------
+    // OPEN
+    // -------------------------------------------------------
+
+    if (status) {
+      isOpen = true;
+
+      /*
+       * Make the full-screen menu exist FIRST.
+       *
+       * Its contents are already at their final positions.
+       */
+      mobileMenuElement.classList.add("open");
+
+      document.body.style.overflow = "hidden";
+
+      /*
+       * Start exactly from wherever the liquid currently is.
+       * This also makes interrupted animations behave naturally.
+       */
+      animateLiquid(true);
+    }
+
+    // -------------------------------------------------------
+    // CLOSE
+    // -------------------------------------------------------
+    else {
+      isOpen = false;
+
+      /*
+       * Keep the menu open while the liquid flows back out.
+       */
+      mobileMenuElement.classList.add("open");
+
+      document.body.style.overflow = "hidden";
+
+      animateLiquid(false);
+    }
+  };
+
+  // ---------------------------------------------------------
+  // Initial state
+  // ---------------------------------------------------------
+
+  setRadius(0);
+
+  mobileMenuElement.classList.remove("open");
+
+  // ---------------------------------------------------------
+  // Recalculate correctly when viewport changes
+  // ---------------------------------------------------------
+
+  window.addEventListener(
+    "resize",
+    function () {
+      if (!isOpen) {
+        return;
+      }
+
+      /*
+       * If the menu is currently open and the device rotates,
+       * preserve the current visual progress.
+       */
+      const maximumRadius = getMaximumRadius();
+
+      if (currentRadius > maximumRadius) {
+        setRadius(maximumRadius);
+      }
+    },
+    { passive: true },
+  );
+})();
 
 function openSearch() {
   const searchBar = document.querySelector("#comic-search-bar");
@@ -841,15 +1025,13 @@ function frogClick() {
     navigator.vibrate([10, 80, 15, 100, 10]);
 
     frogImgs.forEach((img) => img.classList.add("frog-die"));
-    textSections.forEach(
-      (txt) => (txt.innerHTML = "Oh no... you killed him."),
-    );
+    textSections.forEach((txt) => (txt.innerHTML = "Oh no... you killed him."));
 
     setTimeout(() => {
       frogImgs.forEach((img) => {
         img.classList.remove("frog-die");
         img.classList.add("fade-in");
-        img.style.filter = 'contrast(2) saturate(0) opacity(0.2)';
+        img.style.filter = "contrast(2) saturate(0) opacity(0.2)";
         clearInterval(frogInterval);
       });
       textSections.forEach((txt) => {

@@ -304,57 +304,198 @@ div,
 }
 
 .mobile-menu {
-  display: flex;
+  position: fixed;
+  inset: 0;
+
   width: 100vw;
   height: 100%;
-  clip-path: circle(0% at 50% 90%);
-  -webkit-clip-path: circle(0% at 50% 90%);
-  will-change: clip-path;
-  transition:
-    clip-path 0.8s ease-in,
-    -webkit-clip-path 0.8s ease-in;
-  position: fixed;
-  bottom: 0;
-  left: 0;
+
   z-index: 6000;
+
+  display: flex;
   justify-content: center;
   place-items: center;
+
+  /*
+   * The menu itself stays at its final size.
+   * NOTHING inside this container is scaled.
+   */
   pointer-events: none;
+
+  /*
+   * The liquid reveal is controlled by --reveal-radius.
+   *
+   * The radial mask makes everything outside the circle
+   * transparent while leaving everything inside untouched.
+   */
+  --reveal-radius: 0px;
+
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 90%,
+    #000 0,
+    #000 var(--reveal-radius),
+    transparent calc(var(--reveal-radius) + 1px)
+  );
+
+  mask-image: radial-gradient(
+    circle at 50% 90%,
+    #000 0,
+    #000 var(--reveal-radius),
+    transparent calc(var(--reveal-radius) + 1px)
+  );
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
 }
 
+/* =========================================================
+   OPEN STATE
+   ========================================================= */
+
 .mobile-menu.open {
-  clip-path: circle(150% at 50% 90%);
-  -webkit-clip-path: circle(150% at 50% 90%);
   pointer-events: auto;
 }
 
-.mobile-menu ul {
-  position: relative;
-  width: 95%;
-  height: auto;
+/* =========================================================
+   MENU BACKGROUND
+   ========================================================= */
+
+.mobile-menu .menu-background {
+  position: fixed;
+  inset: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  background-color: black;
+
+  overflow: hidden;
+
   display: flex;
-  flex-direction: column;
   justify-content: center;
   place-items: center;
+
+  /*
+   * Background is part of the menu and therefore gets
+   * revealed by the same circular mask.
+   */
+  z-index: 0;
+}
+
+/* =========================================================
+   LIQUID CANVAS
+   ========================================================= */
+
+.mobile-menu-liquid {
+  /*
+   * The canvas is NOT the visual mask.
+   * It is reserved for the animation system / future
+   * organic liquid edge.
+   */
+  position: fixed;
+  inset: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  pointer-events: none;
+
+  z-index: 10;
+
+  display: none;
+}
+
+/* =========================================================
+   HOME TAG
+   ========================================================= */
+
+.mobile-menu .home-tag {
+  display: block;
+
+  width: 35vw;
+  height: 38vw;
+
+  position: fixed;
+
+  top: 2%;
+  left: 3%;
+
+  color: white;
+
+  font-family: Gloria Hallelujah;
+  font-weight: 400;
+
+  font-size: min(14.8vw, 70px);
+
+  text-align: center;
+
+  z-index: 2;
+}
+
+.mobile-menu .tag-tick-tick {
+  position: absolute;
+
+  top: 4%;
+  left: 13%;
+
+  animation: hashtag_tick_tick steps(2) 1s infinite;
+
+  transition: 1s linear infinite;
+}
+
+.mobile-menu .home-tag:hover {
+  color: yellow !important;
+}
+
+/* =========================================================
+   MENU LIST
+   ========================================================= */
+
+.mobile-menu ul {
+  position: relative;
+
+  width: 95%;
+  height: auto;
+
+  display: flex;
+  flex-direction: column;
+
+  justify-content: center;
+  place-items: center;
+
   gap: 0vw;
+
+  z-index: 2;
 }
 
 .mobile-menu ul li {
   width: 100%;
   height: auto;
+
   max-width: 650px;
+
   list-style: none;
+
   font-family: Gloria Hallelujah;
+
   font-size: min(9.7vw, 56px);
 }
 
 .mobile-menu li a {
   width: 100%;
+
   color: white !important;
+
   display: flex;
+
   justify-content: center;
   place-items: center;
+
   gap: min(6vw, 15px);
+
   padding-bottom: 8vw;
 }
 
@@ -362,18 +503,32 @@ div,
   color: yellow !important;
 }
 
-.tag-tick-tick {
-  animation: hashtag_tick_tick steps(2) 1s infinite;
-  transition: 1s linear infinite;
-}
-.home-tag:hover {
-  color: yellow !important;
+/* =========================================================
+   SOCIAL ICONS
+   ========================================================= */
+
+.mobile-menu .menu-social-icons {
+  width: 48%;
+  height: auto;
+
+  display: flex;
+  flex-direction: row;
+
+  justify-content: space-between;
+  place-items: center;
+
+  position: absolute;
+
+  bottom: 10%;
+
+  z-index: 2;
 }
 
 .stop-scrolling {
   height: 100vh;
   overflow: hidden;
 }
+
 .spill {
   display: grid;
   width: 100vw;
