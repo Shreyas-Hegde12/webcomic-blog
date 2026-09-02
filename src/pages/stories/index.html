@@ -3,6 +3,7 @@ title: "Story Book"
 type: page
 permalink: "/stories/"
 layout: layouts/base.liquid
+has_pdf: true
 ---
 
 <div id="this-is-story-page"></div>
@@ -37,7 +38,7 @@ layout: layouts/base.liquid
   <!-- Book -->
   <div class="book-wrap">
     <!--pdf-->
-    <iframe class="book-pdf" src=""></iframe>
+    <pdf-viewer src=""></pdf-viewer>
     <img
       src="/assets/images/book-first-page.webp"
       style="
@@ -228,11 +229,14 @@ layout: layouts/base.liquid
     :root {
       --locked-background: #202020;
       --locked-background-focus: #000;
-      --submit-password-btn-color: #555;
+      --submit-password-btn-color: #333;
     }
     .first-page {
       filter: invert(0.95) !important;
     }
+  }
+  ::-webkit-scrollbar {
+    display: none !important;
   }
 
   #open-mobile-menu,
@@ -268,15 +272,14 @@ layout: layouts/base.liquid
     border-radius: 40px;
   }
 
-  .book-wrap.book-opened{
-     width: 90%;
-    max-width: 450px;
+  .book-wrap.book-opened {
+    width: 85%;
+    max-width: 400px;
   }
 
-  .book-pdf {
+  pdf-viewer {
     width: 100%;
-    height: auto;
-    aspect-ratio: 4/6.8;
+    height: 100%;
   }
 
   /* Book Lock */
@@ -513,70 +516,153 @@ layout: layouts/base.liquid
 </style>
 
 <script>
-  function lock() {
-    document.querySelector(".lock").style.opacity = "1";
-    document.querySelector(".lock").style.pointerEvents = "auto";
-    document.querySelector(".lock-thumbnail").style.animation =
-      "8s map_float infinite";
-  }
+  /**
+   * Secret Map Module
+   */
+  const SecretMapApp = (function () {
+    // 1. Data Configuration only
+    const CONFIG = {
+      password: "brownie",
+      pdfUrl: "/assets/files/book.pdf",
+    };
 
-  setTimeout(() => {
-    lock();
-  }, 1500);
+    // 2. Cached DOM Elements (Populated on load)
+    const DOM = {};
 
-  function openMap() {
-    const lockImg = document.querySelector(".lock-thumbnail img");
-    document.querySelector(".lock-thumbnail").style.opacity = "0";
-    lockImg.style.transition = "transform 1s ease";
-    lockImg.style.transform = "scale(0) rotate(80deg)";
-    document.querySelector(".the-map").style.display = "flex";
-    document.querySelector(".map-content").classList.add("opening-map");
-    magnifyLens();
-    const color = getComputedStyle(
-      document.querySelector(".the-map"),
-    ).getPropertyValue("--locked-background-focus");
-    document.querySelector(".lock").style.background = color;
-  }
+    function init() {
+      // Cache elements once to save performance
+      DOM.lock = document.querySelector(".lock");
+      DOM.lockThumbnail = document.querySelector(".lock-thumbnail");
+      DOM.lockImg = document.querySelector(".lock-thumbnail img");
+      DOM.map = document.querySelector(".the-map");
+      DOM.mapContent = document.querySelector(".map-content");
+      DOM.passInput = document.querySelector("#try-pass-input");
+      DOM.passSubmitBtn = document.querySelector("#try-pass-submit");
+      DOM.firstPage = document.querySelector(".first-page");
+      DOM.bookWrap = document.querySelector(".book-wrap");
+      DOM.pdfViewer = document.querySelector("pdf-viewer");
 
-  function tryPassword() {
-    const btn = document.querySelector("#try-pass-submit");
-    btn.classList.add("bubbly-touch-btn");
-    setTimeout(() => {
-      btn.classList.remove("bubbly-touch-btn");
-    }, 1100);
-    const password = document.querySelector("#try-pass-input").value;
-    const value = password.replace(/\s+/g, "").toLowerCase();
-    if (value === "brownie") {
+      // Trigger initial lock appearance
+      setTimeout(showLock, 1500);
+    }
+
+    function showLock() {
+      if (!DOM.lock) return;
+      DOM.lock.style.opacity = "1";
+      DOM.lock.style.pointerEvents = "auto";
+
+      if (DOM.lockThumbnail) {
+        DOM.lockThumbnail.style.animation = "8s map_float infinite";
+      }
+    }
+
+    function openMap() {
+      if (!DOM.lockThumbnail || !DOM.map) return;
+
+      // Animate lock away
+      DOM.lockThumbnail.style.opacity = "0";
+      if (DOM.lockImg) {
+        DOM.lockImg.style.transition = "transform 1s ease";
+        DOM.lockImg.style.transform = "scale(0) rotate(80deg)";
+      }
+
+      // Show map
+      DOM.map.style.display = "flex";
+      if (DOM.mapContent) {
+        DOM.mapContent.classList.add("opening-map");
+      }
+
+      // Safe call to external magnifyLens function if it exists
+      if (typeof magnifyLens === "function") {
+        magnifyLens();
+      }
+
+      // Sync lock background color with map CSS variable
+      const mapColor = getComputedStyle(DOM.map).getPropertyValue(
+        "--locked-background-focus",
+      );
+      if (DOM.lock) {
+        DOM.lock.style.background = mapColor;
+      }
+    }
+
+    function tryPassword() {
+      const btn = DOM.passSubmitBtn;
+      const input = DOM.passInput;
+      if (!btn || !input) return;
+
+      // Button interaction effect
+      btn.classList.add("bubbly-touch-btn");
+      setTimeout(() => {
+        btn.classList.remove("bubbly-touch-btn");
+      }, 1100);
+
+      // Sanitize and check password
+      const cleanPassword = input.value.replace(/\s+/g, "").toLowerCase();
+
+      if (cleanPassword === CONFIG.password) {
+        _handlePasswordSuccess(btn);
+      } else {
+        _handlePasswordError(btn);
+      }
+    }
+
+    function _handlePasswordSuccess(btn) {
       btn.style.background = "green";
+      btn.style.color = "white";
       btn.innerHTML = "Right";
-      btn.style.color = "white";
+
       setTimeout(() => {
-        document.querySelector(".first-page").style.display = "none";
-        document.querySelector(".the-map").style.display = "none";
-        document.querySelector(".lock").style.display = "none";
-        document.querySelector(".lock-thumbnail").style.display = "none";
-        document.querySelector(".book-wrap").classList.add('book-opened');
-        document.querySelector(".book-pdf").src =
-          "/assets/files/book.pdf";
+        // Hide UI elements safely
+        if (DOM.firstPage) DOM.firstPage.style.display = "none";
+        if (DOM.map) DOM.map.style.display = "none";
+        if (DOM.lock) DOM.lock.style.display = "none";
+        if (DOM.lockThumbnail) DOM.lockThumbnail.style.display = "none";
+
+        // Reveal PDF
+        if (DOM.bookWrap) DOM.bookWrap.classList.add("book-opened");
+        if (DOM.pdfViewer) DOM.pdfViewer.setAttribute("src", CONFIG.pdfUrl);
       }, 500);
-    } else {
+    }
+
+    function _handlePasswordError(btn) {
       btn.style.background = "red";
-      btn.innerHTML = "Wrong";
       btn.style.color = "white";
+      btn.innerHTML = "Wrong";
+
       setTimeout(() => {
+        // Reset button styles via CSS variables
         btn.style.background = "var(--gray-bg)";
         btn.style.color = "var(--primary-text)";
         btn.innerHTML = "Try";
       }, 500);
     }
-  }
 
-  function hiddenTextToggler(id) {
-    lettextElement = document.getElementById(id);
-    if (textElement.style.display === "block") {
-      textElement.style.display = "none";
-    } else {
-      textElement.style.display = "block";
+    function hiddenTextToggler(id) {
+      const textElement = document.getElementById(id);
+      if (!textElement) return;
+
+      // Toggle logic
+      const isHidden =
+        textElement.style.display === "none" ||
+        textElement.style.display === "";
+      textElement.style.display = isHidden ? "block" : "none";
     }
-  }
+
+    // Expose public methods
+    return {
+      init,
+      openMap,
+      tryPassword,
+      hiddenTextToggler,
+    };
+  })();
+
+  // Initialize once the HTML is fully parsed
+  document.addEventListener("DOMContentLoaded", SecretMapApp.init);
+
+  // 3. Expose strictly necessary methods to the window for HTML inline `onclick` attributes
+  window.openMap = SecretMapApp.openMap;
+  window.tryPassword = SecretMapApp.tryPassword;
+  window.hiddenTextToggler = SecretMapApp.hiddenTextToggler;
 </script>

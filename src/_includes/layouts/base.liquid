@@ -74,6 +74,10 @@
     <style>
       {% renderFile "./src/css/site.css" "" "liquid" %}
     </style>
+    {% if has_pdf %}
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+      <script src="/js/pdf-viewer.js"></script>
+    {% endif %}
   </head>
 
   <body>
@@ -157,7 +161,7 @@
       .
     </div>
     <!--  -->
-    
+
     <!-- Mobile Menu Button -->
     <div
       id="open-mobile-menu"

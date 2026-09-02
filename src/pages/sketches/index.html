@@ -3,6 +3,7 @@ title: "Sketches"
 type: page
 permalink: "/sketches/"
 layout: layouts/base.liquid
+has_pdf: true
 ---
 
 <!-- Page Id -->
@@ -46,7 +47,7 @@ layout: layouts/base.liquid
       src="/assets/images/monalisa-painting.webp"
       style="transition: transform 2s ease"
     />
-    <iframe src="" class=""></iframe>
+    <pdf-viewer></pdf-viewer>
 
     <!-- Rotate Handle -->
     <div class="rotate-handl">
@@ -188,14 +189,14 @@ layout: layouts/base.liquid
   .painting-container.no-transition {
     transition: none !important;
   }
-  .iframe-opened {
+  .sketch-opened {
     width: 80% !important;
     height: min(35vw, 200px);
     max-width: 420px !important;
     border-radius: 30px;
   }
 
-  iframe {
+  pdf-viewer {
     width: 100%;
     height: 100%;
     position: absolute;
@@ -452,104 +453,112 @@ layout: layouts/base.liquid
 </style>
 
 <script>
-  let showcard = window.location.hash === "#shop";
-  if (showcard) document.querySelector(".notice-slide").style.display = "flex";
+  document.addEventListener("DOMContentLoaded", () => {
+    const CONFIG = {
+      tags: [
+        { name: "🎈 My College Notebook", url: "/assets/files/notebook.pdf" },
+        { name: "🖼️ Just sketches", url: "/assets/files/scratch-pad.pdf" },
+        {
+          name: "🗿 Notebook (raw)",
+          url: "/assets/files/notebook-scan-raw.pdf",
+        },
+      ],
+      isMobile: window.innerWidth <= 768,
+    };
 
-  let isFirstClick = true;
+    const STATE = { isFirstClick: true };
 
-  let paintingContainer = document.querySelector(".painting-container");
-  let painting = document.querySelector(".painting-container img");
-  let sketchPDF = document.querySelector(".painting-container iframe");
-  let availableTags = document.querySelector(".available-tags");
-  let tags = [
-    {
-      name: "🎈 My College Notebook",
-      url: "/assets/files/notebook.pdf",
-    },
-    {
-      name: "🖼️ Just sketches",
-      url: "/assets/files/scratch-pad.pdf",
-    },
-    {
-      name: "🗿 Notebook (raw)",
-      url: "/assets/files/notebook-scan-raw.pdf",
-    },
-  ];
+    const DOM = {
+      noticeSlide: document.querySelector(".notice-slide"),
+      paintingContainer: document.querySelector(".painting-container"),
+      paintingImg: document.querySelector(".painting-container img"),
+      pdfContainer: document.querySelector("pdf-viewer"),
+      availableTags: document.querySelector(".available-tags"),
+    };
 
-  setTimeout(() => {
-    const monalisaPainting = document.querySelector(".painting-container");
-    monalisaPainting.style.transform = "rotate(0deg)";
-  }, 1500);
+    const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-  function sketchTags() {
-    tags.forEach(function (tag, index) {
-      const html = `
-      <div
-        class="available-tag flex-centered"
-        onclick="openSketch(${index}); setActiveTag(this)"
-      >
-        <div class="flex-centered none">${index + 1}</div>
-        ${tag.name}
-      </div>
-    `;
+    function init() {
+      if (window.location.hash === "#shop" && DOM.noticeSlide) {
+        DOM.noticeSlide.style.display = "flex";
+      }
 
-      availableTags.insertAdjacentHTML("beforeend", html);
-    });
-  }
+      setTimeout(() => {
+        if (DOM.paintingContainer)
+          DOM.paintingContainer.style.transform = "rotate(0deg)";
+      }, 1500);
 
-  function setActiveTag(element) {
-    document.querySelectorAll(".available-tag").forEach((tag) => {
-      tag.classList.remove("active");
-    });
-
-    element.classList.add("active");
-    animateWithClass(element, "soft-touch-btn", 1200);
-    navigator.vibrate(10);
-  }
-
-  sketchTags();
-
-  function monalisaEffect() {
-    let paintingContainer = document.querySelector(".painting-container");
-    let painting = document.querySelector(".painting-container img");
-    paintingContainer.classList.add("iframe-opened");
-    const delay = isMobile ? 0 : 500;
-    setTimeout(() => {
-      painting.style.transform = "translateY(25%)";
-    }, delay);
-  }
-
-  function openPdf(idx) {
-    let sketchPDF = document.querySelector(".painting-container iframe");
-    sketchPDF.src = tags[idx]["url"];
-  }
-
-  function openSketch(idx) {
-    let paintingContainer = document.querySelector(".painting-container");
-    let sketchPDF = document.querySelector(".painting-container iframe");
-    if (isFirstClick) {
-      monalisaEffect();
-      sleep(2000).then(() => {
-        const PDFHeight =
-          (paintingContainer.getBoundingClientRect().width * 6.6) / 5 + "px";
-        paintingContainer.style.height = PDFHeight;
-        sketchPDF.style.background = "#222";
-
-        setTimeout(() => {
-          openPdf(idx);
-        }, 1010);
-      });
-      isFirstClick = false;
-    } else {
-      openPdf(idx);
+      renderTags();
     }
-  }
 
-  function launchPage() {
-    animateWithClass("button", "soft-touch");
-    setTimeout(() => {
-      document.querySelector(".notice-slide").style.transform =
-        "translateY(-100vh)";
-    }, 500);
-  }
+    function renderTags() {
+      DOM.availableTags.innerHTML = "";
+
+      CONFIG.tags.forEach((tag, index) => {
+        const tagEl = document.createElement("div");
+        tagEl.className = "available-tag flex-centered";
+        tagEl.innerHTML = `
+                <div class="flex-centered none">${index + 1}</div>
+                ${tag.name}
+            `;
+
+        tagEl.addEventListener("click", () => handleTagClick(index, tagEl));
+        DOM.availableTags.appendChild(tagEl);
+      });
+    }
+
+    async function handleTagClick(index, element) {
+      document
+        .querySelectorAll(".available-tag")
+        .forEach((t) => t.classList.remove("active"));
+      element.classList.add("active");
+
+      if (typeof animateWithClass === "function") {
+        animateWithClass(element, "soft-touch-btn", 1200);
+      }
+      if (navigator.vibrate) navigator.vibrate(10);
+
+      if (STATE.isFirstClick) {
+        STATE.isFirstClick = false;
+        await triggerMonalisaEffect();
+      }
+
+      // The PDF now only renders here, right after the click/animation
+      DOM.pdfContainer.setAttribute("src", CONFIG.tags[index].url);
+    }
+
+    async function triggerMonalisaEffect() {
+      DOM.paintingContainer.classList.add("sketch-opened");
+
+      const slideDelay = CONFIG.isMobile ? 0 : 500;
+
+      setTimeout(() => {
+        DOM.paintingImg.style.transform = "translateY(25%)";
+      }, slideDelay);
+
+      await wait(2000);
+
+      const containerWidth =
+        DOM.paintingContainer.getBoundingClientRect().width;
+      DOM.paintingContainer.style.height = `${(containerWidth * 6.6) / 5}px`;
+
+      if (DOM.pdfContainer) {
+        DOM.pdfContainer.style.background = "#222";
+      }
+
+      await wait(1010);
+    }
+
+    window.launchPage = function () {
+      if (typeof animateWithClass === "function") {
+        animateWithClass("button", "soft-touch");
+      }
+      setTimeout(() => {
+        if (DOM.noticeSlide)
+          DOM.noticeSlide.style.transform = "translateY(-100vh)";
+      }, 500);
+    };
+
+    init();
+  });
 </script>
