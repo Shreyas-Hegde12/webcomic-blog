@@ -380,11 +380,17 @@ function commentsSection() {
     document.getElementById("disqus_thread").style.display = "none";
   }
 }
+function createLiquidReveal({
+  element,
+  originX = 50,
+  originY = 90,
+  speed = 1,
+  easing = (t) => t * t * (3 - 2 * t),
+} = {}) {
+  const revealElement =
+    typeof element === "string" ? document.querySelector(element) : element;
 
-(function () {
-  const mobileMenuElement = document.querySelector(".mobile-menu");
-
-  if (!mobileMenuElement) return;
+  if (!revealElement) return null;
 
   let animationFrame = null;
   let animationId = 0;
@@ -394,16 +400,14 @@ function commentsSection() {
 
   // ---------------------------------------------------------
   // Get the radius required to completely cover the viewport
-  //
-  // Reveal origin = 50% 90%
   // ---------------------------------------------------------
 
   function getMaximumRadius() {
     const width = window.innerWidth;
     const height = window.innerHeight;
 
-    const centerX = width * 0.5;
-    const centerY = height * 0.9;
+    const centerX = width * (originX / 100);
+    const centerY = height * (originY / 100);
 
     return Math.max(
       Math.hypot(centerX, centerY),
@@ -420,22 +424,7 @@ function commentsSection() {
   function setRadius(radius) {
     currentRadius = radius;
 
-    mobileMenuElement.style.setProperty("--reveal-radius", `${radius}px`);
-  }
-
-  // ---------------------------------------------------------
-  // Easing
-  // ---------------------------------------------------------
-
-  function ease(t) {
-    /*
-     * Smooth acceleration and deceleration.
-     *
-     * The menu itself does NOT move or scale.
-     * Only the visibility boundary moves.
-     */
-
-    return t * t * (3 - 2 * t);
+    revealElement.style.setProperty("--reveal-radius", `${radius}px`);
   }
 
   // ---------------------------------------------------------
@@ -453,11 +442,7 @@ function commentsSection() {
 
     const distance = Math.abs(targetRadius - startRadius);
 
-    /*
-     * Keep the animation around the same visual speed
-     * regardless of screen size.
-     */
-    const duration = Math.max(500, Math.min(850, distance * 1.35));
+    const duration = Math.max(500, Math.min(850, (distance * 1.35) / speed));
 
     const startTime = performance.now();
 
@@ -470,7 +455,7 @@ function commentsSection() {
 
       let progress = Math.min(elapsed / duration, 1);
 
-      progress = ease(progress);
+      progress = easing(progress);
 
       const radius = startRadius + (targetRadius - startRadius) * progress;
 
@@ -487,7 +472,7 @@ function commentsSection() {
            * Remove the open state only AFTER the
            * liquid has completely disappeared.
            */
-          mobileMenuElement.classList.remove("open");
+          revealElement.classList.remove("open");
 
           document.body.style.overflow = "";
         }
@@ -501,48 +486,37 @@ function commentsSection() {
   // Open / close
   // ---------------------------------------------------------
 
-  window.mobileMenu = function (status) {
-    status = Boolean(status);
+  function open() {
+    isOpen = true;
 
-    // -------------------------------------------------------
-    // OPEN
-    // -------------------------------------------------------
+    /*
+     * Make the full-screen element exist FIRST.
+     *
+     * Its contents are already at their final positions.
+     */
+    revealElement.classList.add("open");
 
-    if (status) {
-      isOpen = true;
+    document.body.style.overflow = "hidden";
 
-      /*
-       * Make the full-screen menu exist FIRST.
-       *
-       * Its contents are already at their final positions.
-       */
-      mobileMenuElement.classList.add("open");
+    /*
+     * Start exactly from wherever the liquid currently is.
+     * This preserves interrupted-animation behavior.
+     */
+    animateLiquid(true);
+  }
 
-      document.body.style.overflow = "hidden";
+  function close() {
+    isOpen = false;
 
-      /*
-       * Start exactly from wherever the liquid currently is.
-       * This also makes interrupted animations behave naturally.
-       */
-      animateLiquid(true);
-    }
+    /*
+     * Keep the element open while the liquid flows back out.
+     */
+    revealElement.classList.add("open");
 
-    // -------------------------------------------------------
-    // CLOSE
-    // -------------------------------------------------------
-    else {
-      isOpen = false;
+    document.body.style.overflow = "hidden";
 
-      /*
-       * Keep the menu open while the liquid flows back out.
-       */
-      mobileMenuElement.classList.add("open");
-
-      document.body.style.overflow = "hidden";
-
-      animateLiquid(false);
-    }
-  };
+    animateLiquid(false);
+  }
 
   // ---------------------------------------------------------
   // Initial state
@@ -550,7 +524,7 @@ function commentsSection() {
 
   setRadius(0);
 
-  mobileMenuElement.classList.remove("open");
+  revealElement.classList.remove("open");
 
   // ---------------------------------------------------------
   // Recalculate correctly when viewport changes
@@ -575,7 +549,84 @@ function commentsSection() {
     },
     { passive: true },
   );
-})();
+
+  // ---------------------------------------------------------
+  // Public controls
+  // ---------------------------------------------------------
+
+  return {
+    open,
+    close,
+
+    toggle() {
+      if (isOpen) {
+        close();
+      } else {
+        open();
+      }
+    },
+
+    isOpen() {
+      return isOpen;
+    },
+  };
+}
+
+/* =========================================================
+   MOBILE MENU
+   ========================================================= */
+
+const mobileReveal = createLiquidReveal({
+  element: ".mobile-menu",
+
+  // EXACT same origin as the original
+  originX: 50,
+  originY: 90,
+});
+
+/* =========================================================
+   KEEP EXISTING MOBILE MENU API
+   ========================================================= */
+
+function mobileMenu(status) {
+  if (!mobileReveal) return;
+
+  status = Boolean(status);
+
+  if (status) {
+    mobileReveal.open();
+  } else {
+    mobileReveal.close();
+  }
+}
+
+// ---------------------------------------------------------
+// Open-Close Coffee Cup Menu for big screens
+// ---------------------------------------------------------
+
+let spillMenuOpen = false;
+
+const spillReveal = createLiquidReveal({
+  element: ".spill",
+  originX: 90,
+  originY: 85,
+
+  speed: 5,
+});
+
+function spillMenu() {
+  if (!spillReveal) return;
+
+  spillMenuOpen = !spillMenuOpen;
+
+  if (spillMenuOpen) {
+    spillReveal.open();
+  } else {
+    spillReveal.close();
+  }
+
+  animateWithClass("#coffee-cup-menu", "soft-touch-btn");
+}
 
 function openSearch() {
   const searchBar = document.querySelector("#comic-search-bar");

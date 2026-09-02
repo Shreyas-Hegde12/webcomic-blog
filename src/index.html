@@ -2323,23 +2323,6 @@ layout: layouts/base.liquid
     }
   }
 
-  // Open-Close Coffee Cup Menu for big screens
-  let spillMenuOpen = false;
-
-  function spillMenu() {
-    const spillElement = document.querySelector(".spill");
-
-    if (!spillElement) return;
-
-    spillMenuOpen = !spillMenuOpen;
-
-    spillElement.classList.toggle("open", spillMenuOpen);
-
-    document.body.style.overflow = spillMenuOpen ? "hidden" : "";
-
-    animateWithClass("#coffee-cup-menu", "soft-touch-btn");
-  }
-
   // Comic Thumbnail Click (animation)
   function comicClick(element) {
     delayLink(element.href, 1000);
