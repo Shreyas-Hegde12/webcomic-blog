@@ -338,32 +338,6 @@ function polishHomePage() {
   const targetElem = document.querySelector(target);
   if (1 && targetElem) observer.observe(targetElem);
 
-  // f. style choices
-}
-
-// When user clicks 'Play' under Tv section in Home Page, Autoplay the video without showing thumbnail
-function firstvideo(iframe) {
-  const watchBtn = isMobile ? "#watch" : "#d-watch";
-
-  // iframe may take time to load till then keep loading svg
-  document.querySelector(watchBtn).innerHTML =
-    `<svg width="35" height="35" fill="#aebddf" style="width: 35%; height: auto; min-width: 30px; aspect-ratio: 1/1;" data-old="aebddf" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><style>.spinner_P7sC{transform-origin:center;animation:spinner_svv2 .75s infinite linear}
-			@keyframes spinner_svv2{100%{transform:rotate(360deg)}}</style>
-			<path d="M10.14,1.16a11,11,0,0,0-9,8.92A1.59,1.59,0,0,0,2.46,12,1.52,1.52,0,0,0,4.11,10.7a8,8,0,0,1,6.66-6.61A1.42,1.42,0,0,0,12,2.69h0A1.57,1.57,0,0,0,10.14,1.16Z" class="spinner_P7sC"/>	
-		</svg>`;
-
-  // On iframe load
-  iframe.onload = () => {
-    // send command to the video to start playing immediately
-    const command = "playVideo";
-    iframe.contentWindow.postMessage(
-      JSON.stringify({ event: "command", func: command, args: [] }),
-      "*",
-    );
-    // Iframe has loaded so stop showing loading svg
-    document.querySelector(watchBtn).innerHTML =
-      `<svg xmlns="http://www.w3.org/2000/svg" fill="#aebddf" width="800px" height="800px" style="width: 35%; height: auto; min-width: 30px; aspect-ratio: 1/1;" viewBox="0 0 256 256" id="Flat"><path d="M216,48V208a16.01833,16.01833,0,0,1-16,16H164a16.01833,16.01833,0,0,1-16-16V48a16.01833,16.01833,0,0,1,16-16h36A16.01833,16.01833,0,0,1,216,48ZM92,32H56A16.01833,16.01833,0,0,0,40,48V208a16.01833,16.01833,0,0,0,16,16H92a16.01833,16.01833,0,0,0,16-16V48A16.01833,16.01833,0,0,0,92,32Z"/></svg>`;
-  };
 }
 
 // Configure Disqus
