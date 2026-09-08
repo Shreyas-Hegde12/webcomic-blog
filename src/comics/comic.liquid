@@ -9,6 +9,8 @@ layout: layouts/post.liquid
 
 eleventyComputed:
   title: "{{ comic.title }}"
+  image: "{{ site.url }}/assets/thumbnails/{{ comic | seoImageName }}.webp"
+  description: "{{ comic.search_index }}"
 tags:
   - comics
 permalink: "/comic/{{ comic.title | slugify }}/"

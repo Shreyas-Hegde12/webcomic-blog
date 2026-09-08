@@ -1,6 +1,54 @@
 <!doctype html>
 <html lang="en">
-  <head>
+ <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Title -->
+    <title>
+      {% if page.url == '/' %}
+        {{ title }}
+      {% else %}
+        {{ title }} : Short Comix
+      {% endif %}
+    </title>
+
+    <!-- Fonts Preload -->
+    <link rel="preload" href="/assets/fonts/gloria-hallelujah.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/assets/fonts/indie-flower.woff2" as="font" type="font/woff2" crossorigin />
+
+    <meta name="description" content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and 2 hands. This makes the comics very cute and presentable.' }}" />
+    <meta name="author" content="Shreyas Hegde" />
+  
+    <link rel="canonical" href="https://shortcomix.vercel.app{{ page.url }}" />
+    
+    <!-- OpenGraph -->
+    <meta property="og:site_name" content="ShortComix" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://shortcomix.vercel.app{{ page.url }}" />
+    <meta property="og:title" content="{{ title | default: 'Short Comix : Cute Webcomics that are short and silly' }}" />
+    <meta property="og:description" content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable.' }}" />
+    <meta property="og:image" content="{{ image | default: 'https://shortcomix.vercel.app/assets/images/wow.webp' }}" />
+
+    <!-- Twitter Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@short_comix" />
+    <meta name="twitter:creator" content="@short_comix" />
+    <meta name="twitter:title" content="{{ title | default: 'Short Comix : Cute Webcomics that are short and silly' }}" />
+    <meta name="twitter:description" content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable.' }}" />
+    <meta name="twitter:image" content="{{ image | default: 'https://shortcomix.vercel.app/assets/images/wow.webp' }}" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="shortcut icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="msapplication-navbutton-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+
+    <style>
+      {% renderFile "./src/css/site.css" "" "liquid" %}
+    </style>
+
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-G3EPS9W6MS"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -11,74 +59,11 @@
       gtag('config', 'G-G3EPS9W6MS');
     </script>
 
-    <meta charset="UTF-8" />
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-
-    <title>
-      {% if page.url == '/' %}
-        {{ title }}
-      {% else %}
-        {{ title }} : Short Comix
-      {% endif %}
-    </title>
-
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="shortcut icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
-
-    <link
-      rel="preload"
-      href="/assets/fonts/gloria-hallelujah.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="/assets/fonts/indie-flower.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-
-    <meta
-      content="ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and 2 hands. This makes the comics very cute and presentable."
-      name="description"
-    />
-    <meta content="Shreyas Hegde" name="author" />
-
-    <meta content="website" property="og:type" />
-    <meta content="https://shortcomix.vercel.app/" property="og:url" />
-    <meta content="Short Comix : Cute Webcomics that are short and silly" property="og:title" />
-    <meta
-      content="ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable."
-      property="og:description"
-    />
-    <meta content="https://shortcomix.vercel.app/assets/images/wow.webp" property="og:image" />
-    <meta content="ShortComix" property="og:site_name" />
-
-    <meta content="summary_large_image" name="twitter:card" />
-    <meta content="@short_comix" name="twitter:site" />
-    <meta content="@short_comix" name="twitter:creator" />
-    <meta content="Short Comix : Cute Webcomics that are short and sillys" name="twitter:title" />
-    <meta
-      content="ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable."
-      name="twitter:description"
-    />
-    <meta content="https://shortcomix.vercel.app/assets/images/wow.webp" name="twitter:image" />
-
-    <meta content="#ffffff" name="theme-color" />
-    <meta content="#ffffff" name="msapplication-navbutton-color" />
-    <meta content="default" name="apple-mobile-web-app-status-bar-style" />
-
-    <style>
-      {% renderFile "./src/css/site.css" "" "liquid" %}
-    </style>
     {% if has_pdf %}
       <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
       <script src="/js/pdf-viewer.js"></script>
     {% endif %}
-  </head>
+</head>
 
   <body>
     <div class="mobile-header" style="width:100%; height:60px;">
