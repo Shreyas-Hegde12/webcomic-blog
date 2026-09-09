@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
- <head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
@@ -17,26 +17,44 @@
     <link rel="preload" href="/assets/fonts/gloria-hallelujah.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/indie-flower.woff2" as="font" type="font/woff2" crossorigin />
 
-    <meta name="description" content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and 2 hands. This makes the comics very cute and presentable.' }}" />
+    <meta
+      name="description"
+      content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and 2 hands. This makes the comics very cute and presentable.' }}"
+    />
     <meta name="author" content="Shreyas Hegde" />
-  
-    <link rel="canonical" href="https://shortcomix.vercel.app{{ page.url }}" />
-    
+
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+
     <!-- OpenGraph -->
     <meta property="og:site_name" content="ShortComix" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://shortcomix.vercel.app{{ page.url }}" />
-    <meta property="og:title" content="{{ title | default: 'Short Comix : Cute Webcomics that are short and silly' }}" />
-    <meta property="og:description" content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable.' }}" />
-    <meta property="og:image" content="{{ image | default: 'https://shortcomix.vercel.app/assets/images/wow.webp' }}" />
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    <meta
+      property="og:title"
+      content="{{ title | default: 'Short Comix : Cute Webcomics that are short and silly' }}"
+    />
+    <meta
+      property="og:description"
+      content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable.' }}"
+    />
+    <meta property="og:image" content="{{ image | default: '{{ site.url }}/assets/images/wow.webp' }}" />
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@short_comix" />
     <meta name="twitter:creator" content="@short_comix" />
-    <meta name="twitter:title" content="{{ title | default: 'Short Comix : Cute Webcomics that are short and silly' }}" />
-    <meta name="twitter:description" content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable.' }}" />
-    <meta name="twitter:image" content="{{ image | default: 'https://shortcomix.vercel.app/assets/images/wow.webp' }}" />
+    <meta
+      name="twitter:title"
+      content="{{ title | default: 'Short Comix : Cute Webcomics that are short and silly' }}"
+    />
+    <meta
+      name="twitter:description"
+      content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable.' }}"
+    />
+    <meta
+      name="twitter:image"
+      content="{{ image | default: '{{ site.url }}/assets/images/wow.webp' }}"
+    />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="shortcut icon" type="image/png" href="/favicon.png" />
@@ -49,21 +67,11 @@
       {% renderFile "./src/css/site.css" "" "liquid" %}
     </style>
 
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-G3EPS9W6MS"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('js', new Date());
-      gtag('config', 'G-G3EPS9W6MS');
-    </script>
-
     {% if has_pdf %}
       <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
       <script src="/js/pdf-viewer.js"></script>
     {% endif %}
-</head>
+  </head>
 
   <body>
     <div class="mobile-header" style="width:100%; height:60px;">
@@ -72,10 +80,18 @@
           onclick='window.location="/#comics";'
           style="height: 100%; display: flex; justify-content: center; align-items:center; gap: 15px; padding:0 5%;"
         >
-          <img src="/assets/images/profile-pic.webp" alt="shortcomix logo" style="height: 65%; aspect-ratio:1/1;" />
-          <p style="user-select:none; font-family: indie flower; font-weight: bold; font-size: min(6vw, 28px); color: var(--primary-text);">
-            ShortComix
-          </p>
+          {% comment %}
+            <img src="/assets/images/profile-pic.webp" alt="shortcomix logo" style="height: 65%; aspect-ratio:1/1;" />
+            <p style="user-select:none; font-family: indie flower; font-weight: bold; font-size: min(5.8vw, 28px); color: var(--primary-text);">
+              ShortComix
+            </p>
+          {% endcomment %}
+          <img
+            class="name-img"
+            src="/assets/images/name.webp"
+            style="height: 75%; margin: 10% 0 0 15%;"
+            alt="website name"
+          />
         </div>
         <div style="height: 100%; padding: 0 3%; display: flex; justify-content: center; align-items:center; gap: 5px;">
           <div class="flex-centered" onclick="openSearch()" style="aspect-ratio:1/1; height: 92%; width: auto;">
@@ -112,12 +128,12 @@
         <!-- search input -->
         <div
           id="comic-search-bar"
-          style="box-sizing: border-box; width:100%; height: 100%; max-height: 60px; position: absolute; top:-5px; left:0; display: none; overflow: hidden; padding: 2% 2%; background: var(--primary-bg); border-bottom: 2px solid var(--gray-bg-element);"
+          style="box-sizing: border-box; width:100%; height: 100%; position: absolute; top:-5px; left:0; display: none; overflow: hidden; padding: 2% 2%; background: var(--primary-bg); border-bottom: 2px solid var(--gray-bg-element);"
         >
           <input
             id="comic-search-input"
             oninput="searchComics()"
-            placeholder="Search Comics..."
+            placeholder="Search comics.."
             style="flex: 1; color: var(--primary-text); font-size: min(4.5vw, 20px); padding: 0 5%; background: var(--primary-bg);"
             type="text"
             value=""
@@ -284,7 +300,7 @@
       src="/assets/images/dark-sky.webp"
       alt="dark sky with stars"
       class="dark-sky for-dark for-mobile"
-      style="width: 100%; height: auto; position: absolute; top:0; left: 0; filter: saturate(0) contrast(1.05); z-index: -1;"
+      style="width: 100%; height: auto; position: absolute; top:0; left: 0; filter: saturate(0) contrast(1.04); z-index: -1;"
     />
 
     <div id="main-container" align="center">

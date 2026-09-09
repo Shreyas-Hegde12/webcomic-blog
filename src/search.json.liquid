@@ -2,16 +2,24 @@
 permalink: /search.json
 eleventyExcludeFromCollections: true
 ---
-
 [
-{% for comic in published-comics %}
-{
-  "title": "{{ comic.title | escape }}",
-  "url": "/comic/{{ comic.title | slugify }}/",
-  "thumbnail": "assets/thumbnails/{{ comic | seoImageName }}.webp",
-  "tags": {{ comic.tags | jsonify }},
-  "type": "comic"
-}{% unless forloop.last %},{% endunless %}
-{% endfor %}
+  {% for comic in published-comics %}
+  {
+    "title": "{{ comic.title | escape }}",
+    "url": "/comic/{{ comic.title | slugify }}/",
+    "thumbnail": "/assets/thumbnails/{{ comic | seoImageName }}.webp",
+    "tags": {{ comic.tags | jsonify }},
+    "type": "comic"
+  },
+  {% endfor %}
 
+  {% assign pages = collections.all | where: "data.type", "page" %}
+  {% for item in pages %}
+  {
+    "title": "{{ item.data.title | escape }}",
+    "url": "{{ item.url }}",
+    "thumbnail": {{ item.data.image  | default: "/assets/images/wow.webp" | jsonify}} ,
+    "type": "page"
+  }{% unless forloop.last %},{% endunless %}
+  {% endfor %}
 ]

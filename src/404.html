@@ -2,11 +2,11 @@
 layout: layouts/base.liquid
 permalink: /404.html
 eleventyExcludeFromCollections: true
-title: You Drunkard | ShortComix
+title: Page Not Found
 ---
 
-<div class="error-container">
-  <div
+<div class="container">
+  <!-- <div
     style="
       width: 100%;
       max-width: 550px;
@@ -115,26 +115,46 @@ title: You Drunkard | ShortComix
     >
       Drop Home
     </button>
+  </div> -->
+
+  <div
+    style="
+      width: 82%;
+      height: auto;
+      max-width: 500px;
+      aspect-ratio: 16/10;
+      position: relative;
+      margin-bottom: 10px;
+    "
+  >
+    <img
+      alt="nothing to worry"
+      src="/assets/images/404.webp"
+      style="width: auto; height: 100%"
+    />
   </div>
+
+  <p
+    style="
+      width: 70%;
+      font-size: min(5.2vw, 25px);
+      font-family: &quot;Open Sans&quot;, sans-serif;
+      margin: 3vh 0 8vh 0;
+      text-align: center;
+    "
+  >
+    Page Not Found
+  </p>
 </div>
 
 <style>
-  .desktop-menu,
-  #open-mobile-menu,
-  .mobile-header,
-  .dark-sky {
-    display: none !important;
-  }
-
-  .error-container {
+  .container {
     display: flex;
     background: var(--primary-bg);
     flex-direction: column;
     justify-content: center;
     align-items: center;
     width: 100%;
-    height: 100vh;
-    max-height: 100vh;
     overflow: hidden;
     position: fixed;
     top: 0;
@@ -142,7 +162,7 @@ title: You Drunkard | ShortComix
     z-index: 10;
   }
 
-  :root {
+  /* :root {
     --accent-bg: #ffabc0;
     --accent-text: #e6174b;
     --btn: #e6174b;
@@ -155,12 +175,12 @@ title: You Drunkard | ShortComix
       --btn: #e6174b;
     }
 
-    .error-container p,
-    .error-container button {
+    .container p,
+    .container button {
       color: white !important;
     }
 
-    .error-container button {
+    .container button {
       background: #6b6b6b !important;
     }
   }
@@ -245,7 +265,7 @@ title: You Drunkard | ShortComix
     70% {
       transform: scale(1);
     }
-  }
+  } */
 </style>
 
 <script>

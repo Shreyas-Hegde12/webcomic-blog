@@ -1,18 +1,21 @@
 ---
 title: "Jokes"
-type: page
-permalink: "/jokes/"
+
 layout: layouts/base.liquid
+permalink: "/jokes/"
+
+type: page
+image: "/assets/images/meme-this-is-fine.webp"
 ---
 
 <!-- Page Id -->
 <div id="this-is-jokes-page"></div>
 
 <!-- Page Content -->
-<div class="content">
+<div class="container">
   <img
     class="back gif-img"
-    src="https://media3.giphy.com/media/QMHoU66sBXqqLqYvGO/giphy.gif?cid=6c09b952k7utvoznpedavf45fgo3grnajp049c1jlb24m95l&ep=v1_internal_gif_by_id&rid=giphy.gif&ct=gid=giphy.gif&ct=g" alt="its fine meme"
+    src="/assets/images/meme-this-is-fine.webp" alt="its fine meme"
   />
   <div id="bee" class="joke-card">
     <p>"Why do bees have sticky hair? Because they use a honeycomb."</p>
@@ -95,13 +98,6 @@ layout: layouts/base.liquid
 </div>
 
 <style>
-  .content {
-    margin-top: 12%;
-  }
-
-  .spacer {
-    margin-top: 8%;
-  }
 
   .gif-img {
     width: 80%;
@@ -154,7 +150,7 @@ layout: layouts/base.liquid
     width: min(45%, 180px);
     height: auto;
     aspect-ratio: 2 / 1;
-    background: url("https://png.pngtree.com/png-vector/20221111/ourmid/pngtree-bee-flight-path-dotted-line-png-image_6436902.png")
+    background: url("/assets/images/bee-path.webp")
       no-repeat center/cover;
     position: absolute;
     bottom: -10%;

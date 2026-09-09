@@ -1,8 +1,12 @@
 ---
 title: "Story Book"
-type: page
-permalink: "/stories/"
+
 layout: layouts/base.liquid
+permalink: "/stories/"
+
+type: page
+image: "/assets/images/book.webp"
+
 has_pdf: true
 ---
 
@@ -10,7 +14,7 @@ has_pdf: true
 
 <!-- back button -->
 <button
-  class="back-btn flex-centered gray-bg tooltip"
+  class="for-laptop back-btn flex-centered gray-bg tooltip"
   data-tool-desc="back"
   data-position="bottom"
   onclick="backBtnClick(this)"
@@ -32,8 +36,6 @@ has_pdf: true
   <p class="none for-light for-mobile">Back</p>
 </button>
 
-<div class="for-mobile"><br /><br /><br /><br /></div>
-
 <div class="container">
   <!-- Book -->
   <div class="book-wrap">
@@ -48,7 +50,7 @@ has_pdf: true
         position: absolute;
         aspect-ratio: 16/24;
       "
-      class="back first-page" alt="book first page"
+      class="back first-page none" alt="book first page"
     />
     <!-- lock screen -->
     <div onclick="openMap()" class="lock">
@@ -79,7 +81,7 @@ has_pdf: true
 
           <div class="lens"></div>
         </div>
-        <!-- password box -->
+        <!-- code box -->
         <section
           style="
             margin-top: 8%;
@@ -91,45 +93,45 @@ has_pdf: true
           "
         >
           <input
-            id="try-pass-input"
+            id="code-input"
             type="text"
             style="
               background: var(--primary-bg);
               color: var(--primary-text);
               width: 70%;
               height: calc(100% - 4px);
-              font-size: min(5vw, 22px);
+              font-size: min(5vw, 25px);
               font-family: open sans;
               text-align: center;
               padding: 0% 5%;
-              border: 2px solid black;
+              border: 2px solid var(--dull-text);
               outline: none;
               border-radius: 40px;
             "
-            placeholder="Password"
+            placeholder="Code"
           /><button
-            id="try-pass-submit"
+            id="code-submit"
             style="
               cursor: pointer;
-              background: var(--submit-password-btn-color);
+              background: var(--submit-code-btn-color);
               color: var(--primary-text);
               border-radius: 40px;
-              width: auto;
+              width: 30%;
               height: 100%;
               aspect-ratio: 1/0.7;
               border: none;
               font-family: open sans;
-              font-size: min(5vw, 20px);
-              font-weight: bold;
+              font-size: min(5vw, 25px);
+              font-weight: normal;
               padding: 0 5%;
               outline: none;
             "
             onclick="
               event.preventDefault();
-              tryPassword();
+              tryCode();
             "
           >
-            Try
+            Enter
           </button>
         </section>
       </div>
@@ -143,20 +145,19 @@ has_pdf: true
       <h2
         class="for-mobile"
         style="
-          font-size: min(8vw, 50px);
+          font-size: min(9vw, 50px);
           margin-top: min(14%, 100px);
           width: 100%;
           font-family: indie flower;
           font-weight: norma;
         "
       >
-        Short Stories
+        Story Book
       </h2>
       <h2
         class="for-laptop"
         style="
           font-size: min(7.5vw, 50px);
-          margin-top: min(20%, 50px);
           width: 100%;
           font-family: indie flower;
           font-weight: bold;
@@ -167,13 +168,13 @@ has_pdf: true
       <p
         class="for-mobile"
         style="
-          width: 65%;
+          width: 55%;
           max-width: 400px;
           font-size: min(4.5vw, 22px);
           margin: min(5%, 100px) 0 0% 0;
-          font-family: sedan;
+          font-family: open sans;
           text-align: justify-center;
-          line-height: 1.2;
+          line-height: 1.5;
         "
       >
         I was an idiot when I wrote them.
@@ -187,8 +188,8 @@ has_pdf: true
           width: 78%;
           max-width: 400px;
           font-size: min(5vw, 22px);
-          margin: min(15%, 50px) 0 0% 0;
-          font-family: sedan;
+          margin: min(10%, 50px) 0 0% 0;
+          font-family: open sans;
           text-align: justify-center;
         "
       >
@@ -196,23 +197,23 @@ has_pdf: true
         <br /><br />
         Bear with me.
       </p>
-    </div>
+    </div><br><br>
 
     <!-- Footer -->
     <div class="foot-links">
       <a
         target="blank"
-        href="https://images.immediate.co.uk/production/volatile/sites/3/2016/03/103720.jpg"
+        href="/"
         class="plain-link"
       >
-        FAQ
+        ..
       </a>
       <a
         target="blank"
-        href="https://i.imgflip.com/a9kcpf.jpg"
+        href="/"
         class="plain-link"
       >
-        Contact
+        ..
       </a>
     </div>
   </div>
@@ -223,13 +224,13 @@ has_pdf: true
   :root {
     --locked-background: rgba(255, 255, 255, 0.8);
     --locked-background-focus: rgba(22, 22, 22, 0.2);
-    --submit-password-btn-color: #f8f8f8;
+    --submit-code-btn-color: #f8f8f8;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --locked-background: #202020;
-      --locked-background-focus: #000;
-      --submit-password-btn-color: #333;
+      --locked-background-focus: #151515;
+      --submit-code-btn-color: #333;
     }
     .first-page {
       filter: invert(0.95) !important;
@@ -240,12 +241,10 @@ has_pdf: true
   }
 
   #open-mobile-menu,
-  .mobile-header,
   .desktop-menu-container {
     display: none !important;
   }
   .container {
-    min-height: 100vh;
     align-items: center;
     display: flex;
     flex-direction: column;
@@ -256,11 +255,10 @@ has_pdf: true
 
   /* Book Wrap and Pdf */
   .book-wrap {
-    margin-top: 12%;
     width: 80%;
     height: auto;
     max-width: 400px;
-    max-height: 580vh;
+    max-height: 580px;
     aspect-ratio: 4/5.9;
     overflow: hidden;
     position: relative;
@@ -298,10 +296,11 @@ has_pdf: true
     justify-content: center;
     place-items: center;
     transition: 1s linear;
-    backdrop-filter: blur(3px);
+    /* backdrop-filter: blur(3px); */
     background: var(--locked-background);
   }
   .lock-thumbnail {
+    display: none;
     width: 45%;
     height: auto;
     max-width: 400px;
@@ -383,7 +382,7 @@ has_pdf: true
 
   /* Foot Links */
   .foot-links {
-    display: flex;
+    display: none;
     flex-direction: row;
     gap: 15%;
     place-items: center;
@@ -392,7 +391,7 @@ has_pdf: true
   }
   .foot-links a {
     cursor: pointer;
-    font-family: sedan;
+    font-family: open sans;
     font-size: min(4vw, 22px);
     opacity: 0.8;
   }
@@ -406,7 +405,7 @@ has_pdf: true
 
   @keyframes opening_map {
     to {
-      transform: scale(0.75);
+      transform: scale(0.7);
       opacity: 1;
     }
   }
@@ -421,7 +420,6 @@ has_pdf: true
   }
   @media (min-width: 650px) {
     .book-wrap {
-      margin-top: 5% !important;
       margin-bottom: 5% !important;
     }
     .lens {
@@ -433,17 +431,8 @@ has_pdf: true
   }
 
   @media (min-width: 900px) {
-    .d-spinning-prtal {
-      display: block !important;
-    }
     .container {
       flex-direction: row;
-      justify-content: center;
-      align-items: center;
-      gap: 5%;
-    }
-    .book-wrap {
-      margin: 0 !important;
     }
   }
 
@@ -522,7 +511,7 @@ has_pdf: true
   const SecretMapApp = (function () {
     // 1. Data Configuration only
     const CONFIG = {
-      password: "brownie",
+      code: "brownie",
       pdfUrl: "/assets/files/book.pdf",
     };
 
@@ -536,14 +525,14 @@ has_pdf: true
       DOM.lockImg = document.querySelector(".lock-thumbnail img");
       DOM.map = document.querySelector(".the-map");
       DOM.mapContent = document.querySelector(".map-content");
-      DOM.passInput = document.querySelector("#try-pass-input");
-      DOM.passSubmitBtn = document.querySelector("#try-pass-submit");
+      DOM.passInput = document.querySelector("#code-input");
+      DOM.passSubmitBtn = document.querySelector("#code-submit");
       DOM.firstPage = document.querySelector(".first-page");
       DOM.bookWrap = document.querySelector(".book-wrap");
       DOM.pdfViewer = document.querySelector("pdf-viewer");
 
       // Trigger initial lock appearance
-      setTimeout(showLock, 1500);
+      setTimeout(showLock, 1000);
     }
 
     function showLock() {
@@ -586,7 +575,7 @@ has_pdf: true
       }
     }
 
-    function tryPassword() {
+    function tryCode() {
       const btn = DOM.passSubmitBtn;
       const input = DOM.passInput;
       if (!btn || !input) return;
@@ -597,17 +586,17 @@ has_pdf: true
         btn.classList.remove("bubbly-touch-btn");
       }, 1100);
 
-      // Sanitize and check password
-      const cleanPassword = input.value.replace(/\s+/g, "").toLowerCase();
+      // Sanitize and check code
+      const cleanCode = input.value.replace(/\s+/g, "").toLowerCase();
 
-      if (cleanPassword === CONFIG.password) {
-        _handlePasswordSuccess(btn);
+      if (cleanCode === CONFIG.code) {
+        _handleCodeSuccess(btn);
       } else {
-        _handlePasswordError(btn);
+        _handleCodeError(btn);
       }
     }
 
-    function _handlePasswordSuccess(btn) {
+    function _handleCodeSuccess(btn) {
       btn.style.background = "green";
       btn.style.color = "white";
       btn.innerHTML = "Right";
@@ -625,7 +614,7 @@ has_pdf: true
       }, 500);
     }
 
-    function _handlePasswordError(btn) {
+    function _handleCodeError(btn) {
       btn.style.background = "red";
       btn.style.color = "white";
       btn.innerHTML = "Wrong";
@@ -634,7 +623,7 @@ has_pdf: true
         // Reset button styles via CSS variables
         btn.style.background = "var(--gray-bg)";
         btn.style.color = "var(--primary-text)";
-        btn.innerHTML = "Try";
+        btn.innerHTML = "Enter";
       }, 500);
     }
 
@@ -653,7 +642,7 @@ has_pdf: true
     return {
       init,
       openMap,
-      tryPassword,
+      tryCode,
       hiddenTextToggler,
     };
   })();
@@ -663,6 +652,6 @@ has_pdf: true
 
   // 3. Expose strictly necessary methods to the window for HTML inline `onclick` attributes
   window.openMap = SecretMapApp.openMap;
-  window.tryPassword = SecretMapApp.tryPassword;
+  window.tryCode = SecretMapApp.tryCode;
   window.hiddenTextToggler = SecretMapApp.hiddenTextToggler;
 </script>

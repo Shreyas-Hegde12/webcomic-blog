@@ -29,7 +29,7 @@
 "props": "sq"
 },
 {
-"title": "Cappuchino",
+"title": "Cappuccino",
 "tags": ["coffee", "shop", "cup", "cafe", "starbucks", "morning"],
 "number": "5",
 "search_index": "A coffee cup talks about a morning coffee. Starbucks keeps getting rich.",
@@ -179,7 +179,7 @@
 "number": "25",
 "search_index": "Two Friends plan to stay in a dark forest at night among witch like trees, leaves, magical bees, and moonlight.",
 "aspect_ratio": "16 / 54",
-"published": true
+"published": false
 }
 
 ]

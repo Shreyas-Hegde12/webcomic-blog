@@ -151,13 +151,13 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 // On Page Load
-window.onload = function () {
-  if (document.querySelector("#this-is-home-page")) {
-    if (isMobile) {
-      startCarousel();
-    }
-  }
-};
+// window.onload = function () {
+//   if (document.querySelector("#this-is-home-page")) {
+//     if (isMobile) {
+//       startCarousel();
+//     }
+//   }
+// };
 
 function loadFonts() {
   const link = document.createElement("link");
@@ -236,9 +236,7 @@ function polishHomePage() {
     : document.querySelector("#d-frog-pic");
 
   const frogImages = ["/assets/images/frog2.webp", "/assets/images/frog1.webp"];
-  preloadImage(
-    "https://res.cloudinary.com/dzss5ged8/image/upload/v1742934877/frog-dead---_teafct.png",
-  );
+
   let i = 0;
   frogInterval = setInterval(() => {
     if (i === frogImages.length) {
@@ -273,7 +271,7 @@ function polishHomePage() {
       if (window.innerWidth > 800) {
         const elem = document.querySelector("#coffee-cup-menu");
         if (elem) {
-          const shouldHide = scrolled > 0.63;
+          const shouldHide = scrolled > 0.83;
           elem.style.opacity = shouldHide ? "0" : "1";
           elem.style.pointerEvents = shouldHide ? "none" : "auto";
         }
@@ -609,9 +607,9 @@ let spillMenuOpen = false;
 const spillReveal = createLiquidReveal({
   element: ".spill",
   originX: 90,
-  originY: 85,
+  originY: 90,
 
-  speed: 5,
+  speed: 2,
 });
 
 function spillMenu() {
@@ -704,16 +702,16 @@ function sizeTracker() {
 // Story Page
 function magnifyLens() {
   document
-    .querySelector("#try-pass-input")
+    .querySelector("#code-input")
     .addEventListener("touchstart", (e) => {
       e.stopPropagation();
     });
 
   document
-    .querySelector("#try-pass-submit")
+    .querySelector("#code-submit")
     .addEventListener("touchstart", (e) => {
       e.stopPropagation();
-      tryPassword();
+      tryCode();
     });
 
   const image = document.querySelector(".zoom-container img");
@@ -925,12 +923,12 @@ function navBack() {
     referrer && new URL(referrer).origin === window.location.origin;
 
   if (sameSite && referrer != window.location.href) {
-    sleep(1000).then(() => {
+    sleep(700).then(() => {
       window.location.href = referrer;
       // history.back();
     });
   } else {
-    sleep(1000).then(() => {
+    sleep(700).then(() => {
       window.location.href = "/";
     });
   }
@@ -998,7 +996,7 @@ function likeAnimation() {
   // d. Stop frog animation and replace with dead frog
   clearInterval(frogInterval);
   const deadFrogUrl =
-    "https://res.cloudinary.com/dzss5ged8/image/upload/v1742934877/frog-dead---_teafct.png";
+    "/assets/images/frog-dead.webp";
   document.querySelector("#frog-pic").src = deadFrogUrl;
   document.querySelector("#d-frog-pic").src = deadFrogUrl;
 }
@@ -1018,7 +1016,7 @@ const messageMap = {
     //   img.classList.add("fade-in");
     //   clearInterval(frogInterval);
     //   const deadFrogUrl =
-    //     "https://res.cloudinary.com/dzss5ged8/image/upload/v1742934877/frog-dead---_teafct.png";
+    //     "/assets/images/frog-dead.webp";
     //   img.src = deadFrogUrl;
     // });
   },
@@ -1040,7 +1038,7 @@ const messageMap = {
       .querySelectorAll("#music iframe, #d-music iframe")
       .forEach((el) => {
         el.src =
-          "https://res.cloudinary.com/dzss5ged8/video/upload/v1768154087/kgf_chapter_1_rfwbxv.mp3";
+          "/assets/music/kgf-theme.mp3";
       });
 
     if (window.innerWidth <= 650) {
@@ -1075,18 +1073,21 @@ function frogClick() {
     isFrogAnimating = true;
     navigator.vibrate([10, 80, 15, 100, 10]);
 
-    frogImgs.forEach((img) => img.classList.add("frog-die"));
+    frogImgs.forEach((img) => {
+      img.classList.add("frog-die");
+    });
     textSections.forEach((txt) => (txt.innerHTML = "Oh no... you killed him."));
 
     setTimeout(() => {
       frogImgs.forEach((img) => {
         img.classList.remove("frog-die");
         img.classList.add("fade-in");
-        img.style.filter = "contrast(2) saturate(0) opacity(0.2)";
+        img.style.filter = "contrast(1) saturate(0) opacity(0.7)";
         clearInterval(frogInterval);
+        img.src = "/assets/images/frog-dead.webp";
       });
       textSections.forEach((txt) => {
-        txt.innerHTML = "Thank you for liking the site!";
+        // txt.innerHTML = "Thank you for liking the site!";
         // txt.innerHTML = "Wait... He's back?";
         txt.classList.add("fade-in");
       });
@@ -1129,7 +1130,7 @@ function thanosSnap() {
   if (thanosHandEle.style.pointerEvents === "none") return;
 
   const thanosSnapAudio = new Audio(
-    "https://elgoog.im/assets/p/thanos/mp3/thanos_snap_sound.mp3",
+    "/assets/music/sfx/thanos-snap-sound.mp3",
   );
   thanosSnapAudio.play();
 
@@ -1147,7 +1148,7 @@ function clamp(m, a, b) {
 }
 function vanishAfterSnap() {
   const thanosDustAudio = new Audio(
-    "https://elgoog.im/assets/p/thanos/mp3/thanos_dust_2.mp3",
+    "/assets/music/sfx/thanos-dust-2.mp3",
   );
   thanosDustAudio.play();
 
@@ -1258,7 +1259,7 @@ function vanishAfterSnap() {
       <!-- 3. The Card (Monochrome shadows to match theme) -->
       <a href="/extras/#reward-reveal" aria-label="View Easter Egg Reward" style="display: block; outline: none; cursor: pointer;">
         <img 
-          src="https://res.cloudinary.com/dzss5ged8/image/upload/f_auto,q_auto/c4_klzsa9"
+          src="https://res.cloudinary.com/dzss5ged8/image/upload/c4_klzsa9.png"
           style="
             width: min(75vw, 300px); 
             height: auto; 
@@ -1497,11 +1498,11 @@ function showSearchResults(searchResults) {
     const comicHTML = `
 			<a class="search-result plain-link"
 				onclick="event.preventDefault(); delayLink('${link}',1100); animateWithClass(this, 'soft-touch-btn');"
-				href="/${link}"
+				href="${link}"
 				style="box-sizing: border-box; padding: 5% 0%; display: flex; align-items: center; justify-content: left; gap: 8%; width: auto; height: 100%; margin: 0 0 0 5%;">
 
 				<div class="thumbnail" style="filter: saturate(0.9); width: auto; height: 90%; aspect-ratio: 1/1;">
-					<img src="/${thumbnail}" alt="${title}"
+					<img src="${thumbnail}" alt="${title}"
 						style="aspect-ratio: 1/1; width: auto; height: 100%; border-radius: 20px;"/>
 				</div>
 

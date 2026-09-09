@@ -1,15 +1,18 @@
 ---
-title: Fun Games
-type: page
-permalink: "/games/"
+title: "Fun Games"
+
 layout: layouts/base.liquid
+permalink: "/games/"
+
+type: page
+image: "/assets/images/stars-in-sky.webp"
 ---
 
 <div id="this-is-games-page"></div>
 
 <div class="container">
   <!-- Find the Image -->
-  <div class="game-card" style="margin-top: 0px">
+  <div class="game-card">
     <h2>Find the Image</h2>
     <p>Wrong boxes can be mean !</p>
 
@@ -23,7 +26,7 @@ layout: layouts/base.liquid
     </div>
   </div>
 
-  <!-- Who went the fastest--><br /><br />
+  <!-- Who went the fastest-->
   <div class="game-card">
     <h2>Bet on which horse?</h2>
     <p>One character runs like rocket!</p>
@@ -61,7 +64,7 @@ layout: layouts/base.liquid
   </div>
 
   <!-- Bring to the same size -->
-  <div class="game-card" style="margin-bottom: min(20vw, 80px)">
+  <div class="game-card">
     <h2>Bring Boxes to Same Size</h2>
     <p>Can you do it?</p>
     <br /><br />
@@ -78,20 +81,18 @@ layout: layouts/base.liquid
   }
 
   .container {
-    position: relative;
     width: 95%;
     max-width: 550px;
-    margin-top: min(8%, 60px);
   }
 
   /* Game Card */
   .game-card {
-    margin-top: min(10%, 60px);
+    margin-bottom: min(20%, 200px);
   }
   .game-card h2 {
     font-family: open sans;
     font-size: min(8vw, 40px);
-    padding: min(3%, 12px);
+    padding: 0 0 min(3%, 12px) 0;
     font-weight: bold;
   }
   .game-card p {
@@ -253,7 +254,7 @@ layout: layouts/base.liquid
       title: "Sweet!",
       text: "Boxes had the same size!!!",
       imageUrl:
-        "https://media.tenor.com/rI_0O_9AJ5sAAAAj/nyan-cat-poptart-cat.gif",
+        "/assets/images/nyan-cat.webp",
       imageWidth: "70%",
       imageHeight: "auto",
       imageAlt: "Hurray Cat",

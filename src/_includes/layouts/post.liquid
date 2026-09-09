@@ -5,7 +5,7 @@ layout: layouts/base.liquid
 {% assign previousComic = currentCollection | getPreviousCollectionItem %}
 {% assign nextComic = currentCollection | getNextCollectionItem %}
 
-<div class="comic-container">
+<div class="container">
   {{ content }}
 </div>
 
@@ -24,7 +24,7 @@ layout: layouts/base.liquid
     {% if previousComic %}
       <a
         href="{{ previousComic.url }}"
-        onclick="event.preventDefault(); delayLink('{{previousComic.url}}',500); animateWithClass('.nav-prev-btn','go-left-animation'); navigator.vibrate(25);"
+        onclick="event.preventDefault(); delayLink('{{previousComic.url}}',500); animateWithClass('.nav-prev-btn','go-left-animation'); navigator.vibrate(5);"
       >
         <img alt="Previous Comic" src="/assets/images/arrow.webp" style="width:100%; height: auto; aspect-ratio: 16/14;" />
       </a>
@@ -46,7 +46,7 @@ layout: layouts/base.liquid
     {% if nextComic %}
       <a
         href="{{ nextComic.url }}"
-        onclick="event.preventDefault(); delayLink('{{nextComic.url}}',500); animateWithClass('.nav-next-btn','go-right-animation'); navigator.vibrate(25);"
+        onclick="event.preventDefault(); delayLink('{{nextComic.url}}',500); animateWithClass('.nav-next-btn','go-right-animation'); navigator.vibrate(5);"
       >
         <img alt="Next" src="/assets/images/arrow.webp" style="width:100%; height: auto; aspect-ratio: 16/14;" />
       </a>
@@ -59,7 +59,7 @@ layout: layouts/base.liquid
 <div
   class="open-comments-section"
   onclick="commentsSection(); toEmoji();"
-  style="background: #000; margin: 40px 0; width:100%; height: auto; padding: min(3%,10px) 0; position:relative; cursor:pointer; "
+  style="background: #151515; margin: 40px 0; width:100%; height: auto; padding: min(3%,10px) 0; position:relative; cursor:pointer; "
 >
   <p style="color:white!important; font-family: acme; font-size: min(6.5vw, 35px); position:relative; user-select:none;">
     Show Comments
@@ -75,14 +75,14 @@ layout: layouts/base.liquid
   <br />
   <div
     id="disqus_thread"
-    style='width:90%; height: auto; min-height: 40vh; display:none; background-image: url("https://i.pinimg.com/originals/71/3a/32/713a3272124cc57ba9e9fb7f59e9ab3b.gif"); background-size: 70%; background-position: center; background-repeat: no-repeat;'
+    style='width:90%; height: auto; min-height: 40vh; display:none; background-image: url("/assets/images/cat-loading.webp"); background-size: 70%; background-position: center; background-repeat: no-repeat;'
   ></div>
   <br />
 </div>
 
 <!-- Social Icons after POST -->
 <div
-  class="social-icons"
+  class="social-icons for-mobile"
   style="display: flex; flex-direction: row; position: relative; gap: 35%; width: min(90%,400px); aspect-ratio: 23/5; height: auto; place-items: center; place-content:center; margin-top: 15px; margin-bottom: 40px; "
 >
   <div>

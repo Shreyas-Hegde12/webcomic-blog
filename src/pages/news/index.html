@@ -1,8 +1,11 @@
 ---
-title: News
-type: page
-permalink: "/news/"
+title: "News"
+
 layout: layouts/base.liquid
+permalink: "/news/"
+
+type: page
+image: "/assets/images/newspaper-brain.webp"
 ---
 
 <!-- Page Id -->
@@ -52,23 +55,22 @@ layout: layouts/base.liquid
       </svg>
     </button>
 
-    <p style="font-family: Noticia Text; font-size: min(8vw, 42px)">
-      The Double-Decker
+    <p style="font-family: open sans; font-size: min(4vw,35px)">
+      The Double Decker
     </p>
   </div>
 
   <p
     style="
-      font-family: sedan;
-      font-size: min(5vw, 28px);
+      font-family: open sans;
+      font-size: min(2vw, 25px);
       margin: 0% 5%;
       font-style: italic;
     "
   >
-    The Only Newspaper covering me
+    Only Newspaper covering me
   </p>
 </div>
-<div class="for-laptop"></div>
 
 <!-- b. mobile -->
 <div
@@ -91,30 +93,30 @@ layout: layouts/base.liquid
 >
   <p
     style="
-      font-family: sedan;
+      font-family: open sans;
       opacity: 0.6;
       margin: 1% 5%;
-      font-size: min(9.5vw, 40px);
+      font-size: min(9vw, 40px);
     "
   >
-    The Double-Decker
+    The Double Decker
   </p>
   <p
     style="
-      font-family: sedan;
-      font-size: min(4.8vw, 30px);
+      font-family: open sans;
+      font-size: min(4.2vw, 30px);
       margin: 1% 5%;
       font-style: italic;
     "
   >
-    The Only Newspaper covering me
+    Only Newspaper covering me
   </p>
 </div>
 
 <div class="content">
   <!-- Brain reading newspaper gif -->
   <img
-    src="https://i.pinimg.com/originals/3a/d9/2f/3ad92f626f5fc50edfe4f22b78bafbb6.gif"
+    src="/assets/images/newspaper-brain.webp"
     style="width: 75%; height: auto; aspect-ratio: 1/1; max-width: 380px" alt="Animated brain"
   /><br />
 
@@ -133,7 +135,8 @@ layout: layouts/base.liquid
     >
       <p
         style="
-          font-size: min(5vw, 50px);
+        font-family: open sans;
+          font-size: min(5vw, 25px);
           transform: rotate(-2deg);
           padding-left: 3%;
           margin-bottom: min(5%, 20px);
@@ -148,7 +151,7 @@ layout: layouts/base.liquid
           text-align: left;
           font-weight: 500;
           font-family: monospace;
-          font-size: min(8.5vw, 30px);
+          font-size: min(10.5vw, 50px);
           margin-bottom: 40px;
           padding-left: 3%;
           line-height: 1;
@@ -173,7 +176,7 @@ layout: layouts/base.liquid
       <p
         style="
           font-family: open sans;
-          font-size: min(4.4vw, 20px);
+          font-size: min(4.4vw, 22px);
           line-height: 1.5;
           width: 93%;
           overflow: hidden;
@@ -476,10 +479,10 @@ layout: layouts/base.liquid
       id="shooshoo-appearance"
       style="
         font-family: open sans;
-        font-size: 5vw;
-        line-height: 1.5;
-        width: 90%;
-        overflow: hidden;
+          font-size: min(4.4vw, 22px);
+          line-height: 1.5;
+          width: 93%;
+          overflow: hidden;
       "
     >
       This is the comic I am in. I mean my character is in. Such a pleasure.
@@ -777,17 +780,17 @@ layout: layouts/base.liquid
   }
   #open-mobile-menu,
   .mobile-header,
-  .desktop-menu-container {
+  .desktop-menu-container, .dark-sky {
     display: none !important;
   }
 
   @media (min-width: 650px) {
-    article h1 {
+    /* article h1 {
       font-size: 55px !important;
     }
     article p {
       font-size: 24px !important;
-    }
+    } */
     .header,
     .header p {
       padding: 1% 0 1% 0 !important;

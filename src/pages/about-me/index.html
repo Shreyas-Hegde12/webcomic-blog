@@ -1,13 +1,16 @@
 ---
-title: About Me
-type: page
-permalink: "/about-me/"
+title: "About"
+
 layout: layouts/base.liquid
+permalink: "/about-me/"
+
+type: page
+image: "/assets/images/suprised-cat-face.webp"
 ---
 
 <div id="this-is-about-page"></div>
 
-<br /><br /><br />
+<br />
 
 <!-- Welcome Card -->
 <div
@@ -96,10 +99,10 @@ layout: layouts/base.liquid
       <p
         class="for-laptop strict"
         style="
-          font-style: italic;
-          text-decoration: underline;
-          font-size: min(8vw, 45px);
-          font-family: sedan;
+          /* font-style: italic; */
+          /* text-decoration: underline; */
+          font-size: min(8vw, 40px);
+          font-family: open sans;
           margin-top: min(10%, 20px);
         "
       >
@@ -119,11 +122,11 @@ layout: layouts/base.liquid
           place-items: center;
         "
       >
-        <div class="for-laptop" style="margin-top: -10vh"></div>
+        <div class="for-laptop" style="margin-top: -12vh"></div>
         <div class="for-mobile">
           <p
             style="
-              font-family: sedan;
+              font-family: open sans;
               font-size: min(13vw, 75px);
               text-align: center;
               line-height: 1.5;
@@ -135,7 +138,7 @@ layout: layouts/base.liquid
           <p
             style="
               margin-bottom: 8%;
-              font-family: sedan;
+              font-family: open sans;
               font-size: min(7.8vw, 40px);
               text-align: center;
               line-height: 1.5;
@@ -179,7 +182,7 @@ layout: layouts/base.liquid
           ></div>
         </div>
         <!-- b. sub title -->
-        <p style="font-size: min(4.8vw, 25px); width: 85%; font-family: sedan">
+        <p style="font-size: min(4.8vw, 25px); width: 85%; font-family: open sans">
           I am a broken soul searching for peace and happiness.
         </p>
       </div>
@@ -338,7 +341,7 @@ layout: layouts/base.liquid
     <p>
       I am an early bird.
       <!-- I go to bed very early. -->
-      <br />
+      
       Glad you believed.
     </p>
   </div>
@@ -375,7 +378,7 @@ layout: layouts/base.liquid
   <!-- Now You Qualify -->
   <p
     style="
-      font-family: sedan;
+      font-family: open sans;
       font-size: min(10vw, 60px);
       margin-top: min(5vw, 60px);
     "
@@ -509,7 +512,7 @@ layout: layouts/base.liquid
     text-align: left;
     line-height: 2.2;
     font-style: oblique;
-    font-family: sedan;
+    font-family: open sans;
   }
   ul > li {
     cursor: pointer;
@@ -523,7 +526,7 @@ layout: layouts/base.liquid
     margin-left: 0em;
     margin-right: 0em;
     transform: translateY(5%);
-    font-family: sedan;
+    font-family: open sans;
   }
   .no-italic-emoji {
     display: none;
@@ -564,14 +567,14 @@ layout: layouts/base.liquid
   }
   .image-container h2 {
     display: none;
-    font-family: "sedan";
+    font-family: "open sans";
     font-size: min(10vw, 55px);
     margin-bottom: min(8%, 30px);
     margin-top: min(10%, 30px);
     font-weight: ormal;
   }
   .image-container p {
-    font-family: "sedan";
+    font-family: "open sans";
     font-size: min(5vw, 25px);
     padding: min(5%, 10px) 0px;
     line-height: 1.5;
@@ -620,7 +623,7 @@ layout: layouts/base.liquid
     transform: rotate(10deg) translateY(-20%) scale(1.1) !important;
   }
   .now-you-qualify p {
-    font-family: "sedan";
+    font-family: "open sans";
     font-size: min(5vw, 28px);
   }
 
@@ -630,7 +633,7 @@ layout: layouts/base.liquid
     margin-bottom: 0px;
     text-decoration: underline;
     color: currentColor;
-    font-family: sedan;
+    font-family: open sans;
     font-size: min(4.4vw, 25px);
   }
   .twitter-link {
@@ -789,7 +792,7 @@ layout: layouts/base.liquid
     let text = ele.innerHTML;
     text = text.replace(
       /!heheBoy/gi,
-      '<img  class="back" src="https://i.pinimg.com/200x150/4f/05/09/4f05099c42398b0966565f780086fa83.jpg" style="width: 14vw; max-width: 100px; height: auto; aspect-ratio: 24/16; border-radius: 10px; margin: 5% 2%; vertical-align: middle; display: inline-block; transform: rotate(-8deg) translateY(-10%);" alt="hehe boy"/>',
+      '<img  class="back" src="/assets/images/suprised-cat-face.webp" style="width: 14vw; max-width: 100px; height: auto; aspect-ratio: 24/16; border-radius: 10px; margin: 5% 2%; vertical-align: middle; display: inline-block; transform: rotate(-8deg) translateY(-10%);" alt="hehe boy"/>',
     );
     ele.innerHTML = text;
   }
