@@ -1,38 +1,54 @@
+const fs = require("fs");
+const path = require("path");
 const { EleventyRenderPlugin } = require("@11ty/eleventy");
 
+const SITE_DIR = path.resolve("_site");
+
 module.exports = function (eleventyConfig) {
-  // Core Plugins & Assets
   eleventyConfig.addPlugin(EleventyRenderPlugin);
 
-  // Copy static assets to build output
   eleventyConfig.addPassthroughCopy({
-    "src/assets": "assets", 
-    "src/css": "css",
-    "src/js": "js",
+    "src/assets/": "assets",
     "src/favicon.png": "favicon.png",
   });
 
-  // Watch target for hot-reloading
-  eleventyConfig.addWatchTarget("./src/css/");
+  eleventyConfig.addWatchTarget("./src/css");
 
-  // A filter to get name of the stored image for a comic
-  eleventyConfig.addFilter("seoImageName", function(comic) {
-    if (!comic || !comic.title) return "";
-    
+  eleventyConfig.addFilter("seoImageName", (comic) => {
+    if (!comic?.title) return "";
+
     const safeTitle = comic.title
       .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '_')
-      .replace(/^_+|_+$/g, '');
+      .replace(/[^a-z0-9]+/g, "_")
+      .replace(/^_+|_+$/g, "");
 
-    const paddedNo = String(comic.number).padStart(3, '0');
-    
-    return `${paddedNo}_${safeTitle}`;
+    return `${String(comic.number).padStart(3, "0")}_${safeTitle}`;
   });
 
-  // Global liquid config to allow external file reading
+  eleventyConfig.addFilter("assetUrl", (filename) => {
+    const ext = path.extname(filename).slice(1);
+    const baseName = path.basename(filename, `.${ext}`);
+    const assetDir = path.join(SITE_DIR, ext);
+
+    if (!fs.existsSync(assetDir)) {
+      throw new Error(`Asset directory not found: ${assetDir}`);
+    }
+
+    const match = fs.readdirSync(assetDir).find(
+      (file) =>
+        file.startsWith(`${baseName}.`) &&
+        file.endsWith(`.${ext}`)
+    );
+
+    if (!match) {
+      throw new Error(`Hashed asset not found: ${filename}`);
+    }
+
+    return `/${ext}/${match}`;
+  });
+
   eleventyConfig.setLiquidOptions({
     dynamicPartials: true,
-    // strictFilters: false
   });
 
   return {

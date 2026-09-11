@@ -55,7 +55,7 @@ image: "/assets/images/newspaper-brain.webp"
       </svg>
     </button>
 
-    <p style="font-family: open sans; font-size: min(4vw,35px)">
+    <p style="font-family: open sans; font-size: min(4vw, 35px)">
       The Double Decker
     </p>
   </div>
@@ -115,10 +115,16 @@ image: "/assets/images/newspaper-brain.webp"
 
 <div class="content">
   <!-- Brain reading newspaper gif -->
-  <img
-    src="/assets/images/newspaper-brain.webp"
-    style="width: 75%; height: auto; aspect-ratio: 1/1; max-width: 380px" alt="Animated brain"
-  /><br />
+  <video
+    src="/assets/videos/newspaper-brain.webm"
+    style="width: 75%; height: auto; aspect-ratio: 1/1; max-width: 380px"
+    autoplay
+    loop
+    muted
+    playsinline
+    aria-label="Animated brain"
+  ></video
+  ><br />
 
   <!-- Article - Shooshoo Comics -->
   <article id="articl-0" name="ShooShoo Comics">
@@ -135,7 +141,7 @@ image: "/assets/images/newspaper-brain.webp"
     >
       <p
         style="
-        font-family: open sans;
+          font-family: open sans;
           font-size: min(5vw, 25px);
           transform: rotate(-2deg);
           padding-left: 3%;
@@ -479,10 +485,10 @@ image: "/assets/images/newspaper-brain.webp"
       id="shooshoo-appearance"
       style="
         font-family: open sans;
-          font-size: min(4.4vw, 22px);
-          line-height: 1.5;
-          width: 93%;
-          overflow: hidden;
+        font-size: min(4.4vw, 22px);
+        line-height: 1.5;
+        width: 93%;
+        overflow: hidden;
       "
     >
       This is the comic I am in. I mean my character is in. Such a pleasure.
@@ -780,7 +786,8 @@ image: "/assets/images/newspaper-brain.webp"
   }
   #open-mobile-menu,
   .mobile-header,
-  .desktop-menu-container, .dark-sky {
+  .desktop-menu-container,
+  .dark-sky {
     display: none !important;
   }
 

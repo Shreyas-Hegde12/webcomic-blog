@@ -3,25 +3,24 @@
   "version": "1.0.0",
   "main": ".eleventy.js",
   "scripts": {
-    "start": "eleventy --serve",
-    "build": "eleventy",
-    "sync-assets": "node dev-scripts/sync-assets-to-repo.js"
+    "dev": "npm run build-js && npm run build-css && eleventy --serve",
+    "build": "npm run build-js && npm run build-css && eleventy && npm run minify-html",
+    "build-js": "node dev-scripts/build-js.js",
+    "build-css": "node dev-scripts/build-css.js",
+    "minify-html": "node dev-scripts/minify-html.js",
+    "sync-assets": "node dev-scripts/sync-assets.js"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "description": "",
-  "dependencies": {
-    "@11ty/eleventy": "^3.1.0",
-    "@11ty/eleventy-img": "^7.0.0",
-    "eleventy-plugin-images-responsiver": "^3.0.0",
-    "jsdom": "^27.1.0",
-    "sharp": "^0.35.1",
-    "uninstall": "^0.0.0"
-  },
   "devDependencies": {
-    "@quasibit/eleventy-plugin-sitemap": "^2.2.0",
+    "@11ty/eleventy": "^3.1.6",
     "@shopify/prettier-plugin-liquid": "^1.11.0",
-    "prettier": "^3.9.6"
+    "html-minifier-terser": "^7.2.0",
+    "lightningcss": "^1.33.0",
+    "prettier": "^3.9.6",
+    "sharp": "^0.35.4",
+    "terser": "^5.51.2"
   }
 }

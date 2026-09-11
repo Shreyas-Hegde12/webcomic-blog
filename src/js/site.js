@@ -336,45 +336,58 @@ function polishHomePage() {
   const targetElem = document.querySelector(target);
   if (1 && targetElem) observer.observe(targetElem);
 }
-
-// Configure Disqus
 function disqusConfig() {
-  // a. Load the Disqus embed script
   document.getElementById("disqus_thread").innerHTML = "";
-  let disqusscript = document.createElement("script");
-  disqusscript.src = `https://shortcomix.disqus.com/embed.js`;
+
+  const disqusscript = document.createElement("script");
+
+  disqusscript.src = "https://shortcomix.disqus.com/embed.js";
   disqusscript.setAttribute("data-timestamp", +new Date());
   disqusscript.async = true;
+
   document.body.appendChild(disqusscript);
 }
 
-// Comment Section
 function commentsSection() {
   const cmts = document.querySelector("#cmts");
   const cmtsOpen = cmts.style.display === "block";
 
   if (!cmtsOpen) {
     cmts.style.display = "block";
+
     document.querySelector(".open-comments-section p").innerHTML =
       "Hide Comments";
+
     document.querySelector(".social-icons").style.display = "none";
-    // document.querySelector('#open-mobile-menu').style.display="none";
+
+    // Show loader
+    document.getElementById("disqus_loader").style.display = "flex";
+
+    // Show Disqus
     document.getElementById("disqus_thread").style.display = "block";
 
-    // Scroll Down to bring comments into view
     window.scrollBy({
       top: 300,
       left: 0,
       behavior: "smooth",
     });
-    // Configure Disqus
+
     disqusConfig();
+
+    // Hide loader after Disqus loads
+    setTimeout(() => {
+      document.getElementById("disqus_loader").style.display = "none";
+    }, 1500);
+
   } else {
     cmts.style.display = "none";
+
     document.querySelector(".open-comments-section p").innerHTML =
       "Show Comments";
+
     document.querySelector(".social-icons").style.display = "flex";
-    // document.querySelector('#open-mobile-menu').style.display="flex";
+
+    document.getElementById("disqus_loader").style.display = "none";
     document.getElementById("disqus_thread").style.display = "none";
   }
 }

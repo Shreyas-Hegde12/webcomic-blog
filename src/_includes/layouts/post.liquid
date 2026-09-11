@@ -26,7 +26,11 @@ layout: layouts/base.liquid
         href="{{ previousComic.url }}"
         onclick="event.preventDefault(); delayLink('{{previousComic.url}}',500); animateWithClass('.nav-prev-btn','go-left-animation'); navigator.vibrate(5);"
       >
-        <img alt="Previous Comic" src="/assets/images/arrow.webp" style="width:100%; height: auto; aspect-ratio: 16/14;" />
+        <img
+          alt="Previous Comic"
+          src="/assets/images/arrow.webp"
+          style="width:100%; height: auto; aspect-ratio: 16/14;"
+        />
       </a>
     {% endif %}
   </div>
@@ -73,10 +77,30 @@ layout: layouts/base.liquid
 
   <!-- comments -->
   <br />
-  <div
-    id="disqus_thread"
-    style='width:90%; height: auto; min-height: 40vh; display:none; background-image: url("/assets/images/cat-loading.webp"); background-size: 70%; background-position: center; background-repeat: no-repeat;'
-  ></div>
+ <div
+  id="disqus_loader"
+  style="
+    width: 90%;
+    min-height: 40vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+  "
+>
+  <video
+    src="/assets/videos/cat-loading.webm"
+    autoplay
+    loop
+    muted
+    playsinline
+    style="width: 70%; max-width: 380px; margin-bottom: 5%;"
+  ></video>
+</div>
+
+<div
+  id="disqus_thread"
+  style="width: 90%; min-height: 40vh; display: none;"
+></div>
   <br />
 </div>
 
