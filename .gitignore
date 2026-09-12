@@ -4,5 +4,5 @@ _site/
 npm-debug.log*
 .vercel
 .env*
-dev-scripts/convert-webp.js
-dev-scripts/sync-assets-to-repo.js
+scripts/convert-webp.js
+scripts/sync-assets.js

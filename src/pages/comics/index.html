@@ -14,7 +14,7 @@ image: "/assets/images/have-you-seen-our-comics.webp"
   {% for post in collections.comics reversed %}
   <a
     href="{{post.url}}"
-    onclick="event.preventDefault(); animateWithClass(this.querySelector('img'), 'soft-touch-btn'); delayLink('{{ post.url }}', 600);"
+    onclick="event.preventDefault(); playAnimation(this.querySelector('img'), 'soft-touch-btn'); navigateAfter('{{ post.url }}', 600);"
   >
     <img
       class="back comic-thumb"

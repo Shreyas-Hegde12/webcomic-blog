@@ -24,7 +24,7 @@ layout: layouts/base.liquid
     {% if previousComic %}
       <a
         href="{{ previousComic.url }}"
-        onclick="event.preventDefault(); delayLink('{{previousComic.url}}',500); animateWithClass('.nav-prev-btn','go-left-animation'); navigator.vibrate(5);"
+        onclick="event.preventDefault(); navigateAfter('{{previousComic.url}}',500); playAnimation('.nav-prev-btn','go-left-animation'); navigator.vibrate(5);"
       >
         <img
           alt="Previous Comic"
@@ -50,7 +50,7 @@ layout: layouts/base.liquid
     {% if nextComic %}
       <a
         href="{{ nextComic.url }}"
-        onclick="event.preventDefault(); delayLink('{{nextComic.url}}',500); animateWithClass('.nav-next-btn','go-right-animation'); navigator.vibrate(5);"
+        onclick="event.preventDefault(); navigateAfter('{{nextComic.url}}',500); playAnimation('.nav-next-btn','go-right-animation'); navigator.vibrate(5);"
       >
         <img alt="Next" src="/assets/images/arrow.webp" style="width:100%; height: auto; aspect-ratio: 16/14;" />
       </a>
@@ -77,30 +77,30 @@ layout: layouts/base.liquid
 
   <!-- comments -->
   <br />
- <div
-  id="disqus_loader"
-  style="
-    width: 90%;
-    min-height: 40vh;
-    display: none;
-    justify-content: center;
-    align-items: center;
-  "
->
-  <video
-    src="/assets/videos/cat-loading.webm"
-    autoplay
-    loop
-    muted
-    playsinline
-    style="width: 70%; max-width: 380px; margin-bottom: 5%;"
-  ></video>
-</div>
+  <div
+    id="disqus_loader"
+    style="
+      width: 90%;
+      min-height: 40vh;
+      display: none;
+      justify-content: center;
+      align-items: center;
+    "
+  >
+    <video
+      src="/assets/videos/cat-loading.webm"
+      autoplay
+      loop
+      muted
+      playsinline
+      style="width: 70%; max-width: 380px; margin-bottom: 5%;"
+    ></video>
+  </div>
 
-<div
-  id="disqus_thread"
-  style="width: 90%; min-height: 40vh; display: none;"
-></div>
+  <div
+    id="disqus_thread"
+    style="width: 90%; min-height: 40vh; display: none;"
+  ></div>
   <br />
 </div>
 

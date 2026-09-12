@@ -13,7 +13,10 @@ eleventyComputed:
   description: "{{ comic.search_index }}"
 tags:
   - comics
+
+type: comic
 permalink: "/comic/{{ comic.title | slugify }}/"
+js_path: posts.js
 ---
 <img
   class="back comic-img"
@@ -25,4 +28,3 @@ permalink: "/comic/{{ comic.title | slugify }}/"
   loading="eager"
   decoding="async"
 />
-

@@ -159,7 +159,8 @@ image: "/assets/images/suprised-cat-face.webp"
           "
         >
           <img
-            class="back" alt="Animated tom"
+            class="back"
+            alt="Animated tom"
             src="https://i.pinimg.com/originals/bf/ab/e1/bfabe1d75f91c37a452de53733ea6f6a.gif"
             style="
               width: 100%;
@@ -182,7 +183,13 @@ image: "/assets/images/suprised-cat-face.webp"
           ></div>
         </div>
         <!-- b. sub title -->
-        <p style="font-size: min(4.8vw, 25px); width: 85%; font-family: open sans">
+        <p
+          style="
+            font-size: min(4.8vw, 25px);
+            width: 85%;
+            font-family: open sans;
+          "
+        >
           I am a broken soul searching for peace and happiness.
         </p>
       </div>
@@ -231,7 +238,8 @@ image: "/assets/images/suprised-cat-face.webp"
     <div id="field-zodiac" class="hidden-text" style="text-align: center">
       <img
         src="https://media.tenor.com/lEPCz_3tD_oAAAAj/penguin-pudgy.gif"
-        style="width: 60%; height: auto; aspect-ratio: 1/1" alt="penguin"
+        style="width: 60%; height: auto; aspect-ratio: 1/1"
+        alt="penguin"
       /><br />
       <br />My zodiac sign is Aquarius. An astrologer told me that I would go to
       hell.<br />
@@ -341,7 +349,7 @@ image: "/assets/images/suprised-cat-face.webp"
     <p>
       I am an early bird.
       <!-- I go to bed very early. -->
-      
+
       Glad you believed.
     </p>
   </div>
@@ -390,7 +398,8 @@ image: "/assets/images/suprised-cat-face.webp"
       <img
         loading="lazy"
         src="https://static.vecteezy.com/system/resources/thumbnails/022/659/648/small/3d-rendering-3d-illustration-location-pin-on-folded-city-map-isolated-on-transparent-background-minimal-map-pins-gps-pin-checking-points-png.png"
-        style="aspect-ratio: 16/8; transform: translateY(-20%)" alt="gps track me"
+        style="aspect-ratio: 16/8; transform: translateY(-20%)"
+        alt="gps track me"
       />
       <p>GPS Track Me!</p>
     </a>
@@ -430,7 +439,7 @@ image: "/assets/images/suprised-cat-face.webp"
   >
     <a
       onclick="
-        clipboard('copylink');
+        copyToClipboard('copylink');
         signalCopy('.foot-links a', 'Copied!');
       "
       style="
@@ -798,4 +807,13 @@ image: "/assets/images/suprised-cat-face.webp"
   }
 
   replaceText();
+
+  // Show a copy confirmation
+  function signalCopy(buttonId, message) {
+    const button = document.querySelector(buttonId);
+
+    if (!button) return;
+
+    button.innerHTML = `<span id="signaling-copy">${message}</span>`;
+  }
 </script>

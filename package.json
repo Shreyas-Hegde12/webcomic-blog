@@ -3,12 +3,12 @@
   "version": "1.0.0",
   "main": ".eleventy.js",
   "scripts": {
-    "dev": "npm run build-js && npm run build-css && eleventy --serve",
+    "dev": "npm run build-js && npm run build-css && eleventy && serve _site",
     "build": "npm run build-js && npm run build-css && eleventy && npm run minify-html",
-    "build-js": "node dev-scripts/build-js.js",
-    "build-css": "node dev-scripts/build-css.js",
-    "minify-html": "node dev-scripts/minify-html.js",
-    "sync-assets": "node dev-scripts/sync-assets.js"
+    "build-js": "node scripts/build-js.js",
+    "build-css": "node scripts/build-css.js",
+    "minify-html": "node scripts/minify-html.js",
+    "sync-assets": "node scripts/sync-assets.js"
   },
   "keywords": [],
   "author": "",
@@ -20,6 +20,7 @@
     "html-minifier-terser": "^7.2.0",
     "lightningcss": "^1.33.0",
     "prettier": "^3.9.6",
+    "serve": "^14.2.6",
     "sharp": "^0.35.4",
     "terser": "^5.51.2"
   }
