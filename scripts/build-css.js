@@ -5,8 +5,8 @@ const path = require("path");
 const crypto = require("crypto");
 const { transform } = require("lightningcss");
 
-const SOURCE_DIR = path.resolve("src/css");
-const OUTPUT_DIR = path.resolve("_site/css");
+const SOURCE_DIR = path.resolve("src/assets/css");
+const OUTPUT_DIR = path.resolve("_site/assets/css");
 
 function build() {
   if (!fs.existsSync(SOURCE_DIR)) {
@@ -44,7 +44,7 @@ function build() {
       code
     );
 
-    console.log(`CSS: ${file} → css/${outputFile}`);
+    console.log(`CSS: ${file} → assets/css/${outputFile}`);
   }
 }
 

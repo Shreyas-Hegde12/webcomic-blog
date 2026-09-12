@@ -1,0 +1,658 @@
+---
+title: "Story Book"
+
+layout: layouts/base.liquid
+permalink: "/stories/"
+
+type: page
+image: "/media/images/book.webp"
+
+has_pdf: true
+js_path: "stories.js"
+---
+
+<div id="this-is-story-page"></div>
+
+<!-- bacck button -->
+<button
+  class="for-laptop back-btn flex-centered gray-bg tooltip"
+  data-tool-desc="back"
+  data-position="bottom"
+  onclick="backBtnClick(this)"
+  style="font-size: min(5.5vw, 25px)"
+  aria-label="Go back"
+>
+  <svg
+    viewBox="0 0 25 25"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    transform="rotate(0 0 0)"
+    style="width: 35%; height: auto; aspect-ratio: 1/1"
+  >
+    <path
+      d="M3.57813 12.4981C3.5777 12.6905 3.65086 12.8831 3.79761 13.0299L9.7936 19.0301C10.0864 19.3231 10.5613 19.3233 10.8543 19.0305C11.1473 18.7377 11.1474 18.2629 10.8546 17.9699L6.13418 13.2461L20.3295 13.2461C20.7437 13.2461 21.0795 12.9103 21.0795 12.4961C21.0795 12.0819 20.7437 11.7461 20.3295 11.7461L6.14168 11.7461L10.8546 7.03016C11.1474 6.73718 11.1473 6.2623 10.8543 5.9695C10.5613 5.6767 10.0864 5.67685 9.79362 5.96984L3.84392 11.9233C3.68134 12.0609 3.57812 12.2664 3.57812 12.4961L3.57813 12.4981Z"
+      style="fill: var(--primary-text); opacity: 0.65"
+    />
+  </svg>
+  <p class="none for-light for-mobile">Back</p>
+</button>
+
+<div class="container">
+  <!-- Book -->
+  <div class="book-wrap">
+    <!--pdf-->
+    <pdf-viewer src=""></pdf-viewer>
+    <img
+      src="/media/images/book-first-page.webp"
+      style="
+        width: 100%;
+        height: auto;
+        z-index: 5;
+        position: absolute;
+        aspect-ratio: 16/24;
+      "
+      class="back first-page none" alt="book first page"
+    />
+    <!-- lock screen -->
+    <div onclick="openMap()" class="lock">
+      <div class="lock-thumbnail flex-centered">
+        <img src="/media/images/treasure-map.webp" alt="Open the Book!" />
+      </div>
+      <span
+        style="
+          font-size: min(6.5vw, 34px);
+          font-family: indie flower;
+          color: #888;
+          font-weight: bold;
+        "
+      >
+        Start Reading
+      </span>
+    </div>
+    <!-- map -->
+    <div class="the-map">
+      <div class="map-content">
+        <!-- zoom feature -->
+        <div class="zoom-container">
+          <img
+            src="/media/images/map1.webp"
+            data-src="/media/images/map2.webp"
+            style="filter: saturate(0.9)" alt="map"
+          />
+
+          <div class="lens"></div>
+        </div>
+        <!-- code box -->
+        <section
+          style="
+            margin-top: 8%;
+            width: 100%;
+            height: 60px;
+            display: flex;
+            justify-content: center;
+            gap: min(5%, 10px);
+          "
+        >
+          <input
+            id="code-input"
+            type="text"
+            style="
+              background: var(--primary-bg);
+              color: var(--primary-text);
+              width: 70%;
+              height: calc(100% - 4px);
+              font-size: min(5vw, 25px);
+              font-family: open sans;
+              text-align: center;
+              padding: 0% 5%;
+              border: 2px solid var(--dull-text);
+              outline: none;
+              border-radius: 40px;
+            "
+            placeholder="Code"
+          /><button
+            id="code-submit"
+            style="
+              cursor: pointer;
+              background: var(--submit-code-btn-color);
+              color: var(--primary-text);
+              border-radius: 40px;
+              width: 30%;
+              height: 100%;
+              aspect-ratio: 1/0.7;
+              border: none;
+              font-family: open sans;
+              font-size: min(5vw, 25px);
+              font-weight: normal;
+              padding: 0 5%;
+              outline: none;
+            "
+            onclick="
+              event.preventDefault();
+              tryCode();
+            "
+          >
+            Enter
+          </button>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Text Info -->
+
+  <div>
+    <div id="field-description" style="display: block">
+      <h2
+        class="for-mobile"
+        style="
+          font-size: min(9vw, 50px);
+          margin-top: min(14%, 100px);
+          width: 100%;
+          font-family: indie flower;
+          font-weight: norma;
+        "
+      >
+        Story Book
+      </h2>
+      <h2
+        class="for-laptop"
+        style="
+          font-size: min(7.5vw, 50px);
+          width: 100%;
+          font-family: indie flower;
+          font-weight: bold;
+        "
+      >
+        Story Book
+      </h2>
+      <p
+        class="for-mobile"
+        style="
+          width: 55%;
+          max-width: 400px;
+          font-size: min(4.5vw, 22px);
+          margin: min(5%, 100px) 0 0% 0;
+          font-family: open sans;
+          text-align: justify-center;
+          line-height: 1.5;
+        "
+      >
+        I was an idiot when I wrote them.
+        <br /><br />
+        Bear with me.
+      </p>
+
+      <p
+        class="for-laptop"
+        style="
+          width: 78%;
+          max-width: 400px;
+          font-size: min(5vw, 22px);
+          margin: min(10%, 50px) 0 0% 0;
+          font-family: open sans;
+          text-align: justify-center;
+        "
+      >
+        I was an idiot when I wrote them.
+        <br /><br />
+        Bear with me.
+      </p>
+    </div><br><br>
+
+    <!-- Footer -->
+    <div class="foot-links">
+      <a
+        target="blank"
+        href="/"
+        class="plain-link"
+      >
+        ..
+      </a>
+      <a
+        target="blank"
+        href="/"
+        class="plain-link"
+      >
+        ..
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Root */
+  :root {
+    --locked-background: rgba(255, 255, 255, 0.8);
+    --locked-background-focus: rgba(22, 22, 22, 0.2);
+    --submit-code-btn-color: #f8f8f8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --locked-background: #202020;
+      --locked-background-focus: #151515;
+      --submit-code-btn-color: #333;
+    }
+    .first-page {
+      filter: invert(0.95) !important;
+    }
+  }
+  ::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  #open-mobile-menu,
+  .desktop-menu-container {
+    display: none !important;
+  }
+  .container {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: 5%;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Book Wrap and Pdf */
+  .book-wrap {
+    width: 80%;
+    height: auto;
+    max-width: 400px;
+    max-height: 580px;
+    aspect-ratio: 4/5.9;
+    overflow: hidden;
+    position: relative;
+    user-select: none;
+    filter: contrast(0.95);
+    transition: all 0.4s ease;
+    display: grid;
+    place-items: center;
+    border-radius: 40px;
+  }
+
+  .book-wrap.book-opened {
+    width: 85%;
+    max-width: 400px;
+  }
+
+  pdf-viewer {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Book Lock */
+  .lock {
+    display: flex;
+    flex-direction: column;
+    gap: 15%;
+    opacity: 0.001;
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    z-index: 100;
+    top: 0px;
+    left: 0px;
+    cursor: pointer;
+    justify-content: center;
+    place-items: center;
+    transition: 1s linear;
+    /* backdrop-filter: blur(3px); */
+    background: var(--locked-background);
+  }
+  .lock-thumbnail {
+    display: none;
+    width: 45%;
+    height: auto;
+    max-width: 400px;
+    aspect-ratio: 1/1;
+    filter: hue-rotate(100deg);
+    transition: opacity 0.5s linear;
+  }
+
+  .lock-thumbnail img {
+    width: 100%;
+    height: auto;
+    box-shadow: 0 0 70px 2px black;
+    background: var(--primary-bg);
+  }
+  .see-saw-anim {
+    animation: 5s map_steer infinite;
+  }
+  .closing-image {
+    transition: transform 1s ease !important;
+    transform: scale(0) rotate(80deg) !important;
+  }
+
+  /* Secret Map */
+  .the-map {
+    width: 100%;
+    height: 100%;
+    z-index: 200;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    place-items: center;
+    cursor: grab;
+  }
+  .map-content {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/6;
+    opacity: 0;
+    transform: scale(0.2);
+    filter: saturate(0.8);
+    transition: transform 2s ease;
+  }
+
+  /* Zoom into map */
+  .zoom-container {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/6;
+    position: relative;
+    background: var(--gray-bg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .zoom-container img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/6;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .lens {
+    position: absolute;
+    height: auto;
+    aspect-ratio: 1/1;
+    border: 5px solid black;
+    border-radius: 100%;
+    background-repeat: no-repeat;
+    z-index: 500;
+  }
+  .opening-map {
+    animation: opening_map 2s 1;
+    animation-fill-mode: forwards;
+    transition: 2s ease-in-out 1;
+  }
+
+  /* Foot Links */
+  .foot-links {
+    display: none;
+    flex-direction: row;
+    gap: 15%;
+    place-items: center;
+    justify-content: center;
+    margin: 15% 0 10% 0;
+  }
+  .foot-links a {
+    cursor: pointer;
+    font-family: open sans;
+    font-size: min(4vw, 22px);
+    opacity: 0.8;
+  }
+
+  /* Keyframes */
+  @keyframes portal_spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes opening_map {
+    to {
+      transform: scale(0.7);
+      opacity: 1;
+    }
+  }
+  /* Media Queries */
+  @media (max-width: 650px) {
+    .lens {
+      width: 40%;
+      top: 55%;
+      left: 70%;
+      background-position: 92% 67%;
+    }
+  }
+  @media (min-width: 650px) {
+    .book-wrap {
+      margin-bottom: 5% !important;
+    }
+    .lens {
+      width: 40%;
+      top: 55%;
+      left: 70%;
+      background-position: 92% 67%;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .container {
+      flex-direction: row;
+    }
+  }
+
+  /* Color Theme */
+  @media (prefers-color-scheme: dark) {
+    .links a {
+      color: white !important;
+    }
+    .links svg {
+      fill: white !important;
+    }
+  }
+
+  /* Pseudo Elements */
+  .lens::after {
+    content: "";
+    width: 20%;
+    height: 65%;
+    position: absolute;
+    transform: rotate(-8deg);
+    bottom: -65%;
+    right: 25%;
+    border-radius: 0 0 30px 30px;
+    background: black;
+  }
+
+  .back-btn {
+    width: 18vw;
+    height: auto;
+    max-width: 90px;
+    aspect-ratio: 1/1;
+    border-radius: 50%;
+    border: none;
+    color: var(--primary-text);
+    font-size: min(8vw, 28px);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 1s ease;
+    position: absolute;
+    z-index: 1001;
+    top: 5%;
+    left: 5%;
+  }
+
+  .back-btn:hover {
+    opacity: 0.8;
+    background: var(--gray-bg-element);
+  }
+
+  @media (max-width: 650px) {
+    /* and (prefers-color-scheme: light) */
+    .back-btn {
+      aspect-ratio: 16/9;
+      border-radius: 40px;
+      width: 30vw;
+      gap: 8%;
+      max-width: 400px;
+      opacity: 0.85;
+    }
+    .back-btn svg {
+      height: 100%;
+      margin-left: -5%;
+    }
+    .back-btn p {
+      font-size: clamp(10px, 4.5vw, 200px);
+    }
+  }
+</style>
+
+<script>
+  /**
+   * Secret Map Module
+   */
+  const SecretMapApp = (function () {
+    // 1. Data Configuration only
+    const CONFIG = {
+      code: "brownie",
+      pdfUrl: "/media/files/book.pdf",
+    };
+
+    // 2. Cached DOM Elements (Populated on load)
+    const DOM = {};
+
+    function init() {
+      // Cache elements once to save performance
+      DOM.lock = document.querySelector(".lock");
+      DOM.lockThumbnail = document.querySelector(".lock-thumbnail");
+      DOM.lockImg = document.querySelector(".lock-thumbnail img");
+      DOM.map = document.querySelector(".the-map");
+      DOM.mapContent = document.querySelector(".map-content");
+      DOM.passInput = document.querySelector("#code-input");
+      DOM.passSubmitBtn = document.querySelector("#code-submit");
+      DOM.firstPage = document.querySelector(".first-page");
+      DOM.bookWrap = document.querySelector(".book-wrap");
+      DOM.pdfViewer = document.querySelector("pdf-viewer");
+
+      // Trigger initial lock appearance
+      setTimeout(showLock, 1000);
+    }
+
+    function showLock() {
+      if (!DOM.lock) return;
+      DOM.lock.style.opacity = "1";
+      DOM.lock.style.pointerEvents = "auto";
+
+      if (DOM.lockThumbnail) {
+        DOM.lockThumbnail.style.animation = "8s map_float infinite";
+      }
+    }
+
+    function openMap() {
+      if (!DOM.lockThumbnail || !DOM.map) return;
+
+      // Animate lock away
+      DOM.lockThumbnail.style.opacity = "0";
+      if (DOM.lockImg) {
+        DOM.lockImg.style.transition = "transform 1s ease";
+        DOM.lockImg.style.transform = "scale(0) rotate(80deg)";
+      }
+
+      // Show map
+      DOM.map.style.display = "flex";
+      if (DOM.mapContent) {
+        DOM.mapContent.classList.add("opening-map");
+      }
+
+      // Safe call to external magnifyLens function if it exists
+      if (typeof magnifyLens === "function") {
+        magnifyLens();
+      }
+
+      // Sync lock background color with map CSS variable
+      const mapColor = getComputedStyle(DOM.map).getPropertyValue(
+        "--locked-background-focus",
+      );
+      if (DOM.lock) {
+        DOM.lock.style.background = mapColor;
+      }
+    }
+
+    function tryCode() {
+      const btn = DOM.passSubmitBtn;
+      const input = DOM.passInput;
+      if (!btn || !input) return;
+
+      // Button interaction effect
+      btn.classList.add("bubbly-touch-btn");
+      setTimeout(() => {
+        btn.classList.remove("bubbly-touch-btn");
+      }, 1100);
+
+      // Sanitize and check code
+      const cleanCode = input.value.replace(/\s+/g, "").toLowerCase();
+
+      if (cleanCode === CONFIG.code) {
+        _handleCodeSuccess(btn);
+      } else {
+        _handleCodeError(btn);
+      }
+    }
+
+    function _handleCodeSuccess(btn) {
+      btn.style.background = "green";
+      btn.style.color = "white";
+      btn.innerHTML = "Right";
+
+      setTimeout(() => {
+        // Hide UI elements safely
+        if (DOM.firstPage) DOM.firstPage.style.display = "none";
+        if (DOM.map) DOM.map.style.display = "none";
+        if (DOM.lock) DOM.lock.style.display = "none";
+        if (DOM.lockThumbnail) DOM.lockThumbnail.style.display = "none";
+
+        // Reveal PDF
+        if (DOM.bookWrap) DOM.bookWrap.classList.add("book-opened");
+        if (DOM.pdfViewer) DOM.pdfViewer.setAttribute("src", CONFIG.pdfUrl);
+      }, 500);
+    }
+
+    function _handleCodeError(btn) {
+      btn.style.background = "red";
+      btn.style.color = "white";
+      btn.innerHTML = "Wrong";
+
+      setTimeout(() => {
+        // Reset button styles via CSS variables
+        btn.style.background = "var(--gray-bg)";
+        btn.style.color = "var(--primary-text)";
+        btn.innerHTML = "Enter";
+      }, 500);
+    }
+
+    function hiddenTextToggler(id) {
+      const textElement = document.getElementById(id);
+      if (!textElement) return;
+
+      // Toggle logic
+      const isHidden =
+        textElement.style.display === "none" ||
+        textElement.style.display === "";
+      textElement.style.display = isHidden ? "block" : "none";
+    }
+
+    // Expose public methods
+    return {
+      init,
+      openMap,
+      tryCode,
+      hiddenTextToggler,
+    };
+  })();
+
+  // Initialize once the HTML is fully parsed
+  document.addEventListener("DOMContentLoaded", SecretMapApp.init);
+
+  // 3. Expose strictly necessary methods to the window for HTML inline `onclick` attributes
+  window.openMap = SecretMapApp.openMap;
+  window.tryCode = SecretMapApp.tryCode;
+  window.hiddenTextToggler = SecretMapApp.hiddenTextToggler;
+</script>

@@ -5,4 +5,3 @@ npm-debug.log*
 .vercel
 .env*
 scripts/convert-webp.js
-scripts/sync-assets.js

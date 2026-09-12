@@ -1,69 +1,128 @@
-A static site built with Eleventy to host my webcomics, sketches, stories, and blog posts.
+# Website
 
-## Architecture Overview
+Personal static website built with [Eleventy](https://www.11ty.dev/), using Liquid for templating.
 
-* **Generator:** Eleventy (11ty)
-* **Templating:** Liquid (.liquid)
-* **Styling & Logic:** Vanilla CSS and JavaScript
-* **Image Processing:** Sharp (Node.js)
-* **Data Flow:** Comic pages are dynamically generated from `comics.json`. 
+The site contains webcomics, sketches, and other personal content.
 
-## Folder Structure
+## Project Structure
 
 ```text
-├── .eleventy.js                  # Eleventy configuration and custom filters
+.
 ├── src/
-│   ├── _data/                    # Global data files
-│   │   ├── comics.json           # Comic metadata (title, number, tags)
-│   │   ├── published-comics.js   # Filtered list of comics
-│   │   ├── site.json             # Global site variables
-│   │   └── socials.json          # Social media handles
-│   ├── _includes/layouts/
-│   │   ├── base.liquid           # HTML boilerplate
-│   │   └── post.liquid           # Shared layout for content (comics, articles)
-│   ├── comics/
-│   │   └── comic.liquid          # template for comic content
-│   ├── pages/                    # Site sections (About, Games, Sketches, etc.)
-│   ├── css/ & js/                
-│   └── index.html                # Homepage
-
+│   ├── content/                 # Pages and content
+│   ├── _data/                   # Site data and Eleventy collections
+│   │   ├── comics.json          # Comic metadata
+│   │   └── published-comics.js  # Published comics collection
+│   ├── _includes/               # Liquid layouts and partials
+│   └── assets/
+│       ├── css/                 # CSS source
+│       └── js/                  # JavaScript source
+│
+├── public/                      # Static media
+├── scripts/                     # Asset processing and build scripts
+├── package.json
+└── README.md
 ```
 
-## Local Development
+## Development
 
-Install dependencies:
+### Install
 
 ```bash
 npm install
-
 ```
-Build the Eleventy Site:
+
+### Development Server
+
+```bash
+npm run dev
+```
+
+Runs the development build and starts the Eleventy development server.
+
+### Production Build
 
 ```bash
 npm run build
-
 ```
 
-Build and Run the local server:
+If artwork or other media has been added or changed, synchronize the assets from local folder to /public/ using:
 
 ```bash
-npm run start
-
+npm run sync-assets
 ```
 
-## Adding a New Comic
+## Adding or Updating a Comic
 
-1. Add a new entry to `src/_data/comics.json`:
-```json
-{
-  "title": "Comic Title",
-  "number": "25",
-  "tags": ["tag1", "tag2"],
-  "search_index": "Description for alt text...",
-  "aspect_ratio": "16 / 14"
-}
+Comic metadata is kept separately from the Liquid template.
 
+1. Add or update the comic data in `src/_data/comics.json`.
+2. Mark it as published when it should appear on the site.
+3. Add or update the artwork in the configured asset source directory.
+4. Run:
+
+   ```bash
+   npm run sync-assets
+   ```
+5. Run the development server and verify the comic page and media.
+6. Run the production build before deploying:
+
+   ```bash
+   npm run build
+   ```
+
+Individual comic pages are generated from the published comics collection by:
+
+```text
+src/content/comics/comic.liquid
 ```
-2. Add corresponding files to comic/ and thumbnails/ as number_title.webp
 
-3. Build eleventy project.
+## Assets
+
+Artwork and other media can be kept outside the repository and synchronized into:
+
+```text
+public/media/
+```
+
+Asset synchronization is handled by:
+
+```text
+scripts/sync-assets.js
+```
+
+The script also converts supported images to WebP.
+
+CSS and JavaScript are processed during the build:
+
+* CSS: `scripts/build-css.js` using Lightning CSS
+* JavaScript: `scripts/build-js.js` using Terser
+* Generated HTML: `scripts/minify-html.js`
+
+CSS and JavaScript assets are fingerprinted for cache busting.
+
+## Build Flow
+
+```text
+Asset sources
+    │
+    ▼
+sync-assets.js
+    │
+    ▼
+public/media/
+    │
+    ▼
+Eleventy
+    │
+    ▼
+_site/
+    │
+    ▼
+minify-html.js
+    │
+    ▼
+Production output
+```
+
+CSS and JavaScript are processed separately before being used by the Eleventy build

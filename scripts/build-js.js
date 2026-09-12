@@ -5,8 +5,24 @@ const path = require("path");
 const crypto = require("crypto");
 const { minify } = require("terser");
 
-const SOURCE_DIR = path.resolve("src/js");
-const OUTPUT_DIR = path.resolve("_site/js");
+const SOURCE_DIR = path.resolve("src/assets/js");
+const OUTPUT_DIR = path.resolve("_site/assets/js");
+
+function getJsFilesRecursively(dir, rootDir = dir) {
+  let results = [];
+  const entries = fs.readdirSync(dir, { withFileTypes: true });
+
+  for (const entry of entries) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      results = results.concat(getJsFilesRecursively(fullPath, rootDir));
+    } else if (entry.isFile() && entry.name.endsWith(".js")) {
+      results.push(path.relative(rootDir, fullPath));
+    }
+  }
+
+  return results;
+}
 
 async function build() {
   if (!fs.existsSync(SOURCE_DIR)) {
@@ -16,15 +32,11 @@ async function build() {
   fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
-  const files = fs
-    .readdirSync(SOURCE_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isFile() && entry.name.endsWith(".js"));
+  const files = getJsFilesRecursively(SOURCE_DIR);
 
-  for (const { name: file } of files) {
-    const source = fs.readFileSync(
-      path.join(SOURCE_DIR, file),
-      "utf8"
-    );
+  for (const relFile of files) {
+    const fullSourcePath = path.join(SOURCE_DIR, relFile);
+    const source = fs.readFileSync(fullSourcePath, "utf8");
 
     const result = await minify(source, {
       compress: true,
@@ -35,7 +47,7 @@ async function build() {
     });
 
     if (!result.code) {
-      throw new Error(`Terser produced no output for ${file}`);
+      throw new Error(`Terser produced no output for ${relFile}`);
     }
 
     const hash = crypto
@@ -44,15 +56,17 @@ async function build() {
       .digest("hex")
       .slice(0, 8);
 
-    const baseName = path.basename(file, ".js");
-    const outputFile = `${baseName}.${hash}.js`;
+    const dirName = path.dirname(relFile);
+    const baseName = path.basename(relFile, ".js");
+    const outputFileName = `${baseName}.${hash}.js`;
 
-    fs.writeFileSync(
-      path.join(OUTPUT_DIR, outputFile),
-      result.code
-    );
+    const targetDir = path.join(OUTPUT_DIR, dirName);
+    fs.mkdirSync(targetDir, { recursive: true });
 
-    console.log(`JS: ${file} → js/${outputFile}`);
+    fs.writeFileSync(path.join(targetDir, outputFileName), result.code);
+
+    const logPath = path.posix.join("js", dirName === "." ? "" : dirName, outputFileName);
+    console.log(`JS: ${relFile.replace(/\\/g, "/")} → ${logPath}`);
   }
 }
 

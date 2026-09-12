@@ -14,8 +14,8 @@
     </title>
 
     <!-- Fonts Preload -->
-    <link rel="preload" href="/assets/fonts/gloria-hallelujah.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/assets/fonts/indie-flower.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/media/fonts/gloria-hallelujah.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/media/fonts/indie-flower.woff2" as="font" type="font/woff2" crossorigin />
 
     {% comment %} <link rel="stylesheet" href="{{ 'site.css' | assetUrl }}"> {% endcomment %}
 
@@ -39,7 +39,7 @@
       property="og:description"
       content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable.' }}"
     />
-    {% assign default_img = site.url | append: '/assets/images/wow.webp' %}
+    {% assign default_img = site.url | append: '/media/images/wow.webp' %}
     <meta property="og:image" content="{{ image | default: default_img }}" />
 
     <!-- Twitter Cards -->
@@ -81,14 +81,14 @@
           style="height: 100%; display: flex; justify-content: center; align-items:center; gap: 15px; padding:0 5%;"
         >
           {% comment %}
-            <img src="/assets/images/profile-pic.webp" alt="shortcomix logo" style="height: 65%; aspect-ratio:1/1;" />
+            <img src="/media/images/profile-pic.webp" alt="shortcomix logo" style="height: 65%; aspect-ratio:1/1;" />
             <p style="user-select:none; font-family: indie flower; font-weight: bold; font-size: min(5.8vw, 28px); color: var(--primary-text);">
               ShortComix
             </p>
           {% endcomment %}
           <img
             class="name-img"
-            src="/assets/images/name.webp"
+            src="/media/images/name.webp"
             style="width: auto; height: 75%; margin: 10% 0 0 15%;"
             alt="website name"
           />
@@ -171,7 +171,7 @@
     >
       <img
         alt="ShortComix Logo"
-        src="/assets/images/menu-icon.webp"
+        src="/media/images/menu-icon.webp"
         style="position: relative; z-index: 5; width: 100%; max-width: 100px; height: auto; aspect-ratio: 1/0.98;"
       />
     </div>
@@ -282,7 +282,7 @@
           ><img
             alt="go to home page"
             loading="lazy"
-            src="/assets/images/profile-pic.webp"
+            src="/media/images/profile-pic.webp"
             style="position:fixed; top: 20px; left: 15%; z-index: 100; aspect-ratio:1/1; width: auto; height: 7vw; max-height: 200px; border-radius:100px;"
             id="desktop-menu-home-link"
         /></a>
@@ -297,7 +297,7 @@
     </div>
 
     <img
-      src="/assets/images/dark-sky.webp"
+      src="/media/images/dark-sky.webp"
       alt="dark sky with stars"
       class="dark-sky for-dark for-mobile"
       style="width: 100%; height: auto; position: absolute; top:0; left: 0; filter: saturate(0) contrast(1.04); z-index: -1;"
@@ -328,7 +328,7 @@
 
     {% if has_pdf %}
       <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
-      <script src="{{ 'pdf-viewer.js' | assetUrl }}"></script>
+      <script src="{{ '/modules/pdf-viewer.js' | assetUrl }}"></script>
     {% endif %}
   </body>
 </html>

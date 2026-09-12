@@ -28,7 +28,7 @@ layout: layouts/base.liquid
       >
         <img
           alt="Previous Comic"
-          src="/assets/images/arrow.webp"
+          src="/media/images/arrow.webp"
           style="width:100%; height: auto; aspect-ratio: 16/14;"
         />
       </a>
@@ -38,7 +38,7 @@ layout: layouts/base.liquid
   <div class="nav-random-btn" onclick="LuckyLink(); navigator.vibrate([15, 30, 10, 40, 10]);">
     <img
       alt="Random Comic"
-      src="/assets/images/random-die.webp"
+      src="/media/images/random-die.webp"
       style="width: 29vw; max-width: 160px; height: auto; aspect-ratio: 16/11; padding: 0 5% 0 5%; cursor:pointer;"
     />
   </div>
@@ -52,7 +52,7 @@ layout: layouts/base.liquid
         href="{{ nextComic.url }}"
         onclick="event.preventDefault(); navigateAfter('{{nextComic.url}}',500); playAnimation('.nav-next-btn','go-right-animation'); navigator.vibrate(5);"
       >
-        <img alt="Next" src="/assets/images/arrow.webp" style="width:100%; height: auto; aspect-ratio: 16/14;" />
+        <img alt="Next" src="/media/images/arrow.webp" style="width:100%; height: auto; aspect-ratio: 16/14;" />
       </a>
     {% endif %}
   </div>
@@ -72,7 +72,7 @@ layout: layouts/base.liquid
 
 <div id="cmts" name="html-comment-box" style="display:none; width: 93%; max-width: 650px;">
   <div class="gmail-comments" style="display:none; width: 85%; max-width: 450px;margin-top: 8%;">
-    <img src="/assets/images/mail-comments.webp" style="width: auto; height:auto;" alt="mails" /><br /><br />
+    <img src="/media/images/mail-comments.webp" style="width: auto; height:auto;" alt="mails" /><br /><br />
   </div>
 
   <!-- comments -->
@@ -88,7 +88,7 @@ layout: layouts/base.liquid
     "
   >
     <video
-      src="/assets/videos/cat-loading.webm"
+      src="/media/videos/cat-loading.webm"
       autoplay
       loop
       muted

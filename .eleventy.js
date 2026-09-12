@@ -8,11 +8,10 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(EleventyRenderPlugin);
 
   eleventyConfig.addPassthroughCopy({
-    "src/assets/": "assets",
-    "src/favicon.png": "favicon.png",
+    "public/": "/",
   });
 
-  eleventyConfig.addWatchTarget("./src/css");
+  eleventyConfig.addWatchTarget("./src/assets/css");
 
   eleventyConfig.addFilter("seoImageName", (comic) => {
     if (!comic?.title) return "";
@@ -27,8 +26,16 @@ module.exports = function (eleventyConfig) {
 
   eleventyConfig.addFilter("assetUrl", (filename) => {
     const ext = path.extname(filename).slice(1);
-    const baseName = path.basename(filename, `.${ext}`);
-    const assetDir = path.join(SITE_DIR, ext);
+    const cleanPath = filename.replace(/^\/+/, "");
+    const subDir = path.dirname(cleanPath);
+    const baseName = path.basename(cleanPath, `.${ext}`);
+
+    const assetDir = path.join(
+      SITE_DIR,
+      "assets",
+      ext,
+      subDir === "." ? "" : subDir,
+    );
 
     if (!fs.existsSync(assetDir)) {
       throw new Error(`Asset directory not found: ${assetDir}`);
@@ -44,7 +51,7 @@ module.exports = function (eleventyConfig) {
       throw new Error(`Hashed asset not found: ${filename}`);
     }
 
-    return `/${ext}/${match}`;
+    return path.posix.join("/assets", ext, subDir === "." ? "" : subDir, match);
   });
 
   eleventyConfig.addFilter("assetContent", (url) => {
