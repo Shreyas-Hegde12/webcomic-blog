@@ -17,7 +17,7 @@
     <link rel="preload" href="/assets/fonts/gloria-hallelujah.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/assets/fonts/indie-flower.woff2" as="font" type="font/woff2" crossorigin />
 
-    <link rel="stylesheet" href="{{ 'site.css' | assetUrl }}">
+    {% comment %} <link rel="stylesheet" href="{{ 'site.css' | assetUrl }}"> {% endcomment %}
 
     <meta
       name="description"
@@ -39,7 +39,8 @@
       property="og:description"
       content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable.' }}"
     />
-    <meta property="og:image" content="{{ image | default: '{{ site.url }}/assets/images/wow.webp' }}" />
+    {% assign default_img = site.url | append: '/assets/images/wow.webp' %}
+    <meta property="og:image" content="{{ image | default: default_img }}" />
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -55,7 +56,7 @@
     />
     <meta
       name="twitter:image"
-      content="{{ image | default: '{{ site.url }}/assets/images/wow.webp' }}"
+      content="{{ image | default: default_img }}"
     />
 
     <meta name="google-site-verification" content="xnLtKTwpI6mKC-QVWhFnYv4NFrgLFGVo_XYneF6QP0o" />
@@ -67,16 +68,9 @@
     <meta name="msapplication-navbutton-color" content="#ffffff" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
-    {% comment %} 
-      <style>
-        {% renderFile "./src/css/site.css" "" "liquid" %}
-      </style>
-    {% endcomment %}
-
-    {% if has_pdf %}
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
-      <script src="{{ 'pdf-viewer.js' | assetUrl }}"></script>
-    {% endif %}
+    <style>
+      {{ 'site.css' | assetUrl | assetContent }}
+    </style>
   </head>
 
   <body>
@@ -324,6 +318,11 @@
       ]
     </script>
 
-    <script defer type="text/javascript" src="{{ 'site.js' | assetUrl }}"></script>
+    <script type="text/javascript" src="{{ 'site.js' | assetUrl }}" defer></script>
+
+    {% if has_pdf %}
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js" defer></script>
+      <script src="{{ 'pdf-viewer.js' | assetUrl }}" defer></script>
+    {% endif %}
   </body>
 </html>

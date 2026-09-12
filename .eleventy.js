@@ -34,17 +34,27 @@ module.exports = function (eleventyConfig) {
       throw new Error(`Asset directory not found: ${assetDir}`);
     }
 
-    const match = fs.readdirSync(assetDir).find(
-      (file) =>
-        file.startsWith(`${baseName}.`) &&
-        file.endsWith(`.${ext}`)
-    );
+    const match = fs
+      .readdirSync(assetDir)
+      .find(
+        (file) => file.startsWith(`${baseName}.`) && file.endsWith(`.${ext}`),
+      );
 
     if (!match) {
       throw new Error(`Hashed asset not found: ${filename}`);
     }
 
     return `/${ext}/${match}`;
+  });
+
+  eleventyConfig.addFilter("assetContent", (url) => {
+    const filePath = path.join(SITE_DIR, url.replace(/^\/+/, ""));
+
+    if (!fs.existsSync(filePath)) {
+      throw new Error(`Asset file not found: ${filePath}`);
+    }
+
+    return fs.readFileSync(filePath, "utf8");
   });
 
   eleventyConfig.setLiquidOptions({
