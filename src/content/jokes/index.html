@@ -13,10 +13,15 @@ image: "/media/images/meme-this-is-fine.webp"
 
 <!-- Page Content -->
 <div class="container">
-  <img
-    class="back gif-img"
-    src="/media/images/meme-this-is-fine.webp" alt="its fine meme"
-  />
+  <video
+    src="/media/videos/this-is-fine-fire.webm"
+    class="gif-img"
+    autoplay
+    loop
+    muted
+    playsinline
+    aria-label="It's fine meme"
+  ></video>
   <div id="bee" class="joke-card">
     <p>"Why do bees have sticky hair? Because they use a honeycomb."</p>
   </div>
@@ -98,7 +103,6 @@ image: "/media/images/meme-this-is-fine.webp"
 </div>
 
 <style>
-
   .gif-img {
     width: 80%;
     height: auto;
@@ -150,8 +154,7 @@ image: "/media/images/meme-this-is-fine.webp"
     width: min(45%, 180px);
     height: auto;
     aspect-ratio: 2 / 1;
-    background: url("/media/images/bee-path.webp")
-      no-repeat center/cover;
+    background: url("/media/images/bee-path.webp") no-repeat center/cover;
     position: absolute;
     bottom: -10%;
     right: -10%;

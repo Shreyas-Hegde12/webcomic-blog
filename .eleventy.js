@@ -1,11 +1,49 @@
 const fs = require("fs");
 const path = require("path");
 const { EleventyRenderPlugin } = require("@11ty/eleventy");
+const { eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
 
 const SITE_DIR = path.resolve("_site");
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(EleventyRenderPlugin);
+
+eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+  widths: [360, 600, 800],
+  formats: ["webp"],
+
+  outputDir: "./_site/media/",
+  urlPath: "/media/",
+
+  filenameFormat: function (id, src, width, format) {
+    const parsed = path.parse(src);
+
+    // Get the path relative to src/media
+    const relativePath = path.relative(
+      path.resolve("src/media"),
+      path.dirname(src),
+    );
+
+    const directory =
+      relativePath && relativePath !== "."
+        ? relativePath + path.sep
+        : "";
+
+    return `${directory}${parsed.name}-w${width}.${format}`;
+  },
+
+  sharpOptions: {
+    animated: true,
+  },
+
+  htmlOptions: {
+    imgAttributes: {
+      loading: "lazy",
+      decoding: "async",
+      sizes: "auto",
+    },
+  },
+});
 
   eleventyConfig.addPassthroughCopy({
     "public/": "/",
@@ -18,10 +56,10 @@ module.exports = function (eleventyConfig) {
 
     const safeTitle = comic.title
       .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "_")
-      .replace(/^_+|_+$/g, "");
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
 
-    return `${String(comic.number).padStart(3, "0")}_${safeTitle}`;
+    return `${String(comic.number).padStart(3, "0")}-${safeTitle}`;
   });
 
   eleventyConfig.addFilter("assetUrl", (filename) => {

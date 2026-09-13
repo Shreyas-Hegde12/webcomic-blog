@@ -139,12 +139,12 @@ function getSeoFileName(originalName, currentDir) {
 
   const safeTitle = comicInfo.title
     .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "_")
-    .replace(/^_+|_+$/g, "");
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
 
   const paddedNo = String(comicInfo.number).padStart(3, "0");
 
-  return `${paddedNo}_${safeTitle}`;
+  return `${paddedNo}-${safeTitle}`;
 }
 
 function getDestinationFileName(originalName, currentSrcDir) {
@@ -185,7 +185,8 @@ function hashFile(filePath) {
 
 async function syncImage(srcPath, destPath, currentSrcDir) {
   const parentFolder = path.basename(currentSrcDir);
-  const maxWidth = (parentFolder === "comics" || parentFolder === "comic") ? 800 : 600;
+  const maxWidth =
+    parentFolder === "comics" || parentFolder === "comic" ? 800 : 600;
 
   const outputBuffer = await sharp(srcPath, {
     animated: isGif(srcPath),

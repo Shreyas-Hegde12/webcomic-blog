@@ -1,7 +1,7 @@
 // featured comics - home page
 const featured = [
-  { url: "/comics/shooting-stars", image: "022_shooting_stars.webp" },
-  { url: "/comics/puppy-tale", image: "021_puppy_tale.webp" },
+  { url: "/comics/shooting-stars", image: "022-shooting-stars.webp" },
+  { url: "/comics/puppy-tale", image: "021-puppy-tale.webp" },
 ];
 
 // pick a comic for home page
