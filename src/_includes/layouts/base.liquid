@@ -59,6 +59,36 @@
       content="{{ image | default: default_img }}"
     />
 
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "@id": "{{ site.url }}/#website",
+        "url": "{{ site.url }}/",
+        "name": "ShortComix",
+        "description": "Short, silly webcomics and sketches created by Shreyas Hegde.",
+        "inLanguage": "en",
+        "creator": {
+          "@id": "{{ site.url }}/#person"
+        }
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "{{ site.url }}/#person",
+        "name": "Shreyas Hegde",
+        "url": "{{ site.url }}/about/",
+        "sameAs": [
+          "https://instagram.com/{{ socials.instagram.handle }}",
+          "https://twitter.com/{{ socials.twitter.handle }}",
+          "https://www.pinterest.com/{{ socials.pinterest.handle }}/"
+        ]
+      }
+    </script>
+
     <meta name="google-site-verification" content="xnLtKTwpI6mKC-QVWhFnYv4NFrgLFGVo_XYneF6QP0o" />
 
     <link rel="icon" type="image/png" href="/favicon.png" />
