@@ -4,52 +4,59 @@ const { EleventyRenderPlugin } = require("@11ty/eleventy");
 const { eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
 
 const SITE_DIR = path.resolve("_site");
+const isDevelopment = process.env.ELEVENTY_ENV === "development";
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(EleventyRenderPlugin);
 
-eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
-  widths: [360, 600, 800],
-  formats: ["webp"],
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+    widths: [360, 600, 800],
+    formats: ["webp"],
 
-  outputDir: "./_site/media/",
-  urlPath: "/media/",
+    outputDir: "./_site/media/",
+    urlPath: "/media/",
 
-  filenameFormat: function (id, src, width, format) {
-    const parsed = path.parse(src);
+    filenameFormat: function (id, src, width, format) {
+      const parsed = path.parse(src);
 
-    // Get the path relative to src/media
-    const relativePath = path.relative(
-      path.resolve("src/media"),
-      path.dirname(src),
-    );
+      // Get the path relative to src/media
+      const relativePath = path.relative(
+        path.resolve("src/media"),
+        path.dirname(src),
+      );
 
-    const directory =
-      relativePath && relativePath !== "."
-        ? relativePath + path.sep
-        : "";
+      const directory =
+        relativePath && relativePath !== "." ? relativePath + path.sep : "";
 
-    return `${directory}${parsed.name}-w${width}.${format}`;
-  },
-
-  sharpOptions: {
-    animated: true,
-  },
-
-  htmlOptions: {
-    imgAttributes: {
-      loading: "lazy",
-      decoding: "async",
-      sizes: "auto",
+      return `${directory}${parsed.name}-w${width}.${format}`;
     },
-  },
-});
+
+    sharpOptions: {
+      animated: true,
+    },
+
+    htmlOptions: {
+      imgAttributes: {
+        loading: "lazy",
+        decoding: "async",
+        sizes: "auto",
+      },
+    },
+  });
 
   eleventyConfig.addPassthroughCopy({
     "public/": "/",
   });
 
-  eleventyConfig.addWatchTarget("./src/assets/css");
+  if (isDevelopment) {
+    eleventyConfig.addPassthroughCopy({
+      "src/assets/js": "/assets/js",
+      "src/assets/css": "/assets/css",
+    });
+
+    eleventyConfig.addWatchTarget("./src/assets/css");
+    eleventyConfig.addWatchTarget("./src/assets/js");
+  }
 
   eleventyConfig.addFilter("seoImageName", (comic) => {
     if (!comic?.title) return "";
@@ -75,6 +82,10 @@ eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
       subDir === "." ? "" : subDir,
     );
 
+    if (isDevelopment) {
+      return `/assets/${ext}/${filename}`;
+    }
+
     if (!fs.existsSync(assetDir)) {
       throw new Error(`Asset directory not found: ${assetDir}`);
     }
@@ -93,7 +104,11 @@ eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
   });
 
   eleventyConfig.addFilter("assetContent", (url) => {
-    const filePath = path.join(SITE_DIR, url.replace(/^\/+/, ""));
+    const cleanPath = url.replace(/^\/+/, "");
+
+    const filePath = isDevelopment
+      ? path.join("src", cleanPath)
+      : path.join(SITE_DIR, cleanPath);
 
     if (!fs.existsSync(filePath)) {
       throw new Error(`Asset file not found: ${filePath}`);
