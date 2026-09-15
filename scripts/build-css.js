@@ -1,14 +1,18 @@
-// Fingerprinting and minification of css files
+// CSS build: Tailwind + production fingerprinting/minification
 
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const postcss = require("postcss");
+const tailwindcss = require("@tailwindcss/postcss");
 const { transform } = require("lightningcss");
 
 const SOURCE_DIR = path.resolve("src/assets/css");
 const OUTPUT_DIR = path.resolve("_site/assets/css");
 
-function build() {
+const isDevelopment = process.env.ELEVENTY_ENV === "development";
+
+async function build() {
   if (!fs.existsSync(SOURCE_DIR)) {
     throw new Error(`CSS source directory not found: ${SOURCE_DIR}`);
   }
@@ -23,9 +27,30 @@ function build() {
   for (const { name: file } of files) {
     const source = fs.readFileSync(path.join(SOURCE_DIR, file));
 
+    // Tailwind
+    const { css } = await postcss([tailwindcss()]).process(source, {
+      from: path.join(SOURCE_DIR, file),
+    });
+
+    const baseName = path.basename(file, ".css");
+
+    // Development: dump Tailwind output directly
+    if (isDevelopment) {
+      const outputFile = `${baseName}.css`;
+
+      fs.writeFileSync(
+        path.join(OUTPUT_DIR, outputFile),
+        css
+      );
+
+      console.log(`CSS: ${file} → assets/css/${outputFile}`);
+      continue;
+    }
+
+    // Production: minify + fingerprint
     const { code } = transform({
       filename: file,
-      code: source,
+      code: Buffer.from(css),
       minify: true,
       sourceMap: false,
     });
@@ -36,7 +61,6 @@ function build() {
       .digest("hex")
       .slice(0, 8);
 
-    const baseName = path.basename(file, ".css");
     const outputFile = `${baseName}.${hash}.css`;
 
     fs.writeFileSync(
@@ -48,10 +72,8 @@ function build() {
   }
 }
 
-try {
-  build();
-} catch (error) {
+build().catch((error) => {
   console.error("\nCSS build failed:");
   console.error(error);
   process.exit(1);
-}
+});

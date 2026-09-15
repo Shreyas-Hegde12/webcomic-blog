@@ -1,3 +1,6 @@
+@import "tailwindcss/theme.css";
+@import "tailwindcss/utilities.css";
+
 @font-face {
   font-family: "Gloria Hallelujah";
   src: url("/media/fonts/gloria-hallelujah.woff2") format("woff2");

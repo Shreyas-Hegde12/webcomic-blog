@@ -51,7 +51,6 @@ module.exports = function (eleventyConfig) {
   if (isDevelopment) {
     eleventyConfig.addPassthroughCopy({
       "src/assets/js": "/assets/js",
-      "src/assets/css": "/assets/css",
     });
 
     eleventyConfig.addWatchTarget("./src/assets/css");
@@ -106,9 +105,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("assetContent", (url) => {
     const cleanPath = url.replace(/^\/+/, "");
 
-    const filePath = isDevelopment
-      ? path.join("src", cleanPath)
-      : path.join(SITE_DIR, cleanPath);
+    const filePath = path.join(SITE_DIR, cleanPath);
 
     if (!fs.existsSync(filePath)) {
       throw new Error(`Asset file not found: ${filePath}`);
