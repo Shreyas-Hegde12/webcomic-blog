@@ -1,29 +1,115 @@
-// Sketch Page
-function scrollArrows() {
-  const scrollContainer = document.querySelector(".sketch-tags");
-  const leftBtn = document.querySelector(".scroll-btn.left");
-  const rightBtn = document.querySelector(".scroll-btn.right");
+const sketches = [
+  {
+    name: "College Notebook",
+    url: "/media/files/notebook.pdf",
+  },
+  {
+    name: "Just sketches",
+    url: "/media/files/scratch-pad.pdf",
+  },
+  {
+    name: "Notebook (raw)",
+    url: "/media/files/notebook-scan-raw.pdf",
+  },
+];
 
-  let scrollInterval;
+const DOM = {
+  backButton: document.querySelector(".back-button"),
+  viewer: document.querySelector(".sketch-viewer"),
+  cover: document.querySelector(".sketch-cover"),
+  pdfViewer: document.querySelector(".sketch-pdf"),
+  sketchList: document.querySelector(".sketch-list"),
+  sketchTags: document.querySelector(".sketch-tags"),
+  leftScrollButton: document.querySelector(".scroll-button.left"),
+  rightScrollButton: document.querySelector(".scroll-button.right"),
+};
 
-  function startScroll(direction) {
-    stopScroll();
-    scrollInterval = setInterval(() => {
-      scrollContainer.scrollLeft += direction * 50;
-    }, 10);
+let scrollAnimation;
+let isFirstSketch = true;
+
+DOM.backButton.addEventListener("click", () => {
+  handleBackButtonClick(DOM.backButton);
+});
+
+DOM.sketchList.innerHTML = sketches
+  .map(
+    (sketch, index) => `
+      <button
+        class="sketch-tag"
+        type="button"
+        data-index="${index}"
+      >
+        <span class="">${index + 1}</span>
+        ${sketch.name}
+      </button>
+    `,
+  )
+  .join("");
+
+DOM.sketchList.addEventListener("click", (event) => {
+  const tag = event.target.closest(".sketch-tag");
+
+  if (!tag) {
+    return;
   }
 
-  function stopScroll() {
-    clearInterval(scrollInterval);
+  DOM.sketchList
+    .querySelector(".sketch-tag.active")
+    ?.classList.remove("active");
+
+  tag.classList.add("active");
+
+  playAnimation(tag, "animate-soft-touch", 1200);
+
+  if (navigator.vibrate) {
+    navigator.vibrate(10);
   }
 
-  leftBtn.addEventListener("mousedown", () => startScroll(-1));
-  rightBtn.addEventListener("mousedown", () => startScroll(1));
+  const { url } = sketches[tag.dataset.index];
 
-  leftBtn.addEventListener("mouseup", stopScroll);
-  rightBtn.addEventListener("mouseup", stopScroll);
-  leftBtn.addEventListener("mouseleave", stopScroll);
-  rightBtn.addEventListener("mouseleave", stopScroll);
+  if (!isFirstSketch) {
+    DOM.pdfViewer.setAttribute("src", url);
+    return;
+  }
+
+  isFirstSketch = false;
+
+  DOM.pdfViewer.classList.add("bg-[#222]");
+
+  setTimeout(() => {
+    DOM.pdfViewer.setAttribute("src", url);
+  }, 1000);
+});
+
+function startScroll(direction) {
+  stopScroll();
+
+  const scroll = () => {
+    DOM.sketchTags.scrollLeft += direction * 3;
+    scrollAnimation = requestAnimationFrame(scroll);
+  };
+
+  scrollAnimation = requestAnimationFrame(scroll);
 }
 
-scrollArrows();
+function stopScroll() {
+  cancelAnimationFrame(scrollAnimation);
+  scrollAnimation = null;
+}
+
+DOM.leftScrollButton.addEventListener("pointerdown", () => {
+  startScroll(-1);
+});
+
+DOM.rightScrollButton.addEventListener("pointerdown", () => {
+  startScroll(1);
+});
+
+DOM.leftScrollButton.addEventListener("pointerup", stopScroll);
+DOM.rightScrollButton.addEventListener("pointerup", stopScroll);
+
+DOM.leftScrollButton.addEventListener("pointerleave", stopScroll);
+DOM.rightScrollButton.addEventListener("pointerleave", stopScroll);
+
+DOM.leftScrollButton.addEventListener("pointercancel", stopScroll);
+DOM.rightScrollButton.addEventListener("pointercancel", stopScroll);

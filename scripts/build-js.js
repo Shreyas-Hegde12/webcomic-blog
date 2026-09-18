@@ -7,6 +7,7 @@ const { minify } = require("terser");
 
 const SOURCE_DIR = path.resolve("src/assets/js");
 const OUTPUT_DIR = path.resolve("_site/assets/js");
+const EXCLUDED_FILES = new Set(["modules/unused-utils.js"]);
 
 function getJsFilesRecursively(dir, rootDir = dir) {
   let results = [];
@@ -32,7 +33,9 @@ async function build() {
   fs.rmSync(OUTPUT_DIR, { recursive: true, force: true });
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
-  const files = getJsFilesRecursively(SOURCE_DIR);
+  const files = getJsFilesRecursively(SOURCE_DIR).filter(
+    (file) => !EXCLUDED_FILES.has(file.replace(/\\/g, "/")),
+  );
 
   for (const relFile of files) {
     const fullSourcePath = path.join(SOURCE_DIR, relFile);
@@ -65,8 +68,18 @@ async function build() {
 
     fs.writeFileSync(path.join(targetDir, outputFileName), result.code);
 
-    const logPath = path.posix.join("js", dirName === "." ? "" : dirName, outputFileName);
-    console.log(`JS: ${relFile.replace(/\\/g, "/")} → ${logPath}`);
+    const logPath = path.posix.join(
+      "js",
+      dirName === "." ? "" : dirName,
+      outputFileName,
+    );
+    
+    const initialSize = Buffer.byteLength(source, "utf8");
+    const minifiedSize = Buffer.byteLength(result.code, "utf8");
+
+    console.log(
+      `JS: ${relFile.replace(/\\/g, "/")} → ${logPath} | ${initialSize} B → ${minifiedSize} B`,
+    );
   }
 }
 

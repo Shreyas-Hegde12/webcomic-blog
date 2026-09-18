@@ -8,13 +8,11 @@ type: page
 image: "/media/images/suprised-cat-face.webp"
 ---
 
-<div id="this-is-about-page"></div>
-
 <br />
 
 <!-- Welcome Card -->
 <div
-  class="opening-card swipe-out none"
+  class="opening-card swipe-out hidden"
   style="
     width: 100%;
     height: 100%;
@@ -33,8 +31,9 @@ image: "/media/images/suprised-cat-face.webp"
   "
 >
   <img
-    class="back switch-on-reveal none"
-    src="https://media.tenor.com/WXqqrqOKbqUAAAAM/remi-gaillard-twitter.gif" eleventy:ignore
+    class="image-background switch-on-reveal hidden"
+    src="https://media.tenor.com/WXqqrqOKbqUAAAAM/remi-gaillard-twitter.gif"
+    eleventy:ignore
     style="
       width: 75%;
       max-width: 480px;
@@ -63,10 +62,10 @@ image: "/media/images/suprised-cat-face.webp"
 
 <!-- back button -->
 <button
-  class="back-btn flex-centered gray-bg tooltip"
-  data-tool-desc="back"
+  class="back-button flex items-center justify-center bg-(--color-bg-muted) tooltip"
+  data-tool-desc="Back"
   data-position="bottom"
-  onclick="backBtnClick(this)"
+  onclick="handleBackButtonClick(this)"
   style="font-size: min(5.5vw, 25px)"
   aria-label="Go back"
 >
@@ -79,13 +78,12 @@ image: "/media/images/suprised-cat-face.webp"
   >
     <path
       d="M3.57813 12.4981C3.5777 12.6905 3.65086 12.8831 3.79761 13.0299L9.7936 19.0301C10.0864 19.3231 10.5613 19.3233 10.8543 19.0305C11.1473 18.7377 11.1474 18.2629 10.8546 17.9699L6.13418 13.2461L20.3295 13.2461C20.7437 13.2461 21.0795 12.9103 21.0795 12.4961C21.0795 12.0819 20.7437 11.7461 20.3295 11.7461L6.14168 11.7461L10.8546 7.03016C11.1474 6.73718 11.1473 6.2623 10.8543 5.9695C10.5613 5.6767 10.0864 5.67685 9.79362 5.96984L3.84392 11.9233C3.68134 12.0609 3.57812 12.2664 3.57812 12.4961L3.57813 12.4981Z"
-      style="fill: var(--primary-text); opacity: 0.65"
+      style="fill: var(--color-text-primary); opacity: 0.65"
     />
   </svg>
-  <p class="for-light for-mobile">Back</p>
 </button>
 
-<div class="container" style="max-width: 700px">
+<div class="content" style="max-width: 700px">
   <div
     style="
       width: 100%;
@@ -97,7 +95,7 @@ image: "/media/images/suprised-cat-face.webp"
     <div style="width: 100%; height: auto">
       <!-- Page Name -->
       <p
-        class="for-laptop strict"
+        class="hide-mobile"
         style="
           /* font-style: italic; */
           /* text-decoration: underline; */
@@ -122,8 +120,8 @@ image: "/media/images/suprised-cat-face.webp"
           place-items: center;
         "
       >
-        <div class="for-laptop" style="margin-top: -12vh"></div>
-        <div class="for-mobile">
+        <div class="hide-mobile" style="margin-top: -12vh"></div>
+        <div class="only-mobile">
           <p
             style="
               font-family: open sans;
@@ -159,9 +157,10 @@ image: "/media/images/suprised-cat-face.webp"
           "
         >
           <img
-            class="back"
+            class="image-background"
             alt="Animated tom"
-            src="https://i.pinimg.com/originals/bf/ab/e1/bfabe1d75f91c37a452de53733ea6f6a.gif" eleventy:ignore
+            src="https://i.pinimg.com/originals/bf/ab/e1/bfabe1d75f91c37a452de53733ea6f6a.gif"
+            eleventy:ignore
             style="
               width: 100%;
               height: auto;
@@ -198,7 +197,7 @@ image: "/media/images/suprised-cat-face.webp"
 
   <!-- Info Pad -->
   <ul style="margin-top: 10vh; margin-bottom: 10vh">
-    <li onclick="hiddenTextToggler('field-name')" class="none">
+    <li onclick="hiddenTextToggler('field-name')" class="hidden">
       They call me ---
     </li>
     <div id="field-name" class="hidden-text" style="font-style: italic">
@@ -232,12 +231,13 @@ image: "/media/images/suprised-cat-face.webp"
       </ol>
     </div>
 
-    <li onclick="hiddenTextToggler('field-zodiac')" class="none">
+    <li onclick="hiddenTextToggler('field-zodiac')" class="hidden">
       I am a penguin
     </li>
     <div id="field-zodiac" class="hidden-text" style="text-align: center">
       <img
-        src="https://media.tenor.com/lEPCz_3tD_oAAAAj/penguin-pudgy.gif" eleventy:ignore
+        src="https://media.tenor.com/lEPCz_3tD_oAAAAj/penguin-pudgy.gif"
+        eleventy:ignore
         style="width: 60%; height: auto; aspect-ratio: 1/1"
         alt="penguin"
       /><br />
@@ -256,7 +256,7 @@ image: "/media/images/suprised-cat-face.webp"
         <li>Ulidavaru Kandante (2014)</li>
         <li>SpiderMan: Across the spiderverse</li>
         <li>Aachar & Co (2023)</li>
-        <li class="none">
+        <li class="hidden">
           Do doo wa do (I saw this in a dream, nice movie, don't ask the plot)
         </li>
         <li><i>Dune (2021)</i></li>
@@ -269,7 +269,7 @@ image: "/media/images/suprised-cat-face.webp"
     <div id="field-signature" class="hidden-text">
       My signature resembles picasso's last painting.<br />
       <img
-        class="back"
+        class="image-background"
         alt="signature"
         src="/media/images/signature2.webp"
         style="
@@ -289,8 +289,9 @@ image: "/media/images/suprised-cat-face.webp"
   <div class="image-container">
     <h2>I am</h2>
     <img
-      class="back"
-      src="https://www.icegif.com/wp-content/uploads/icegif-5535.gif" eleventy:ignore
+      class="image-background"
+      src="https://www.icegif.com/wp-content/uploads/icegif-5535.gif"
+      eleventy:ignore
       style="aspect-ratio: 300/180"
       alt="Image 1"
     />
@@ -303,8 +304,9 @@ image: "/media/images/suprised-cat-face.webp"
   <div class="image-container">
     <h2>a</h2>
     <img
-      class="back"
-      src="https://www.tomandjerryonline.com/animgifs/000d9q9g.gif" eleventy:ignore
+      class="image-background"
+      src="https://www.tomandjerryonline.com/animgifs/000d9q9g.gif"
+      eleventy:ignore
       style="aspect-ratio: 300/180"
       alt="Image 2"
     />
@@ -318,7 +320,8 @@ image: "/media/images/suprised-cat-face.webp"
   <div class="image-container">
     <h2>very</h2>
     <img
-      src="https://media1.tenor.com/m/xK6aYOWclHYAAAAC/tom-and-jerry-nibbles.gif" eleventy:ignore
+      src="https://media1.tenor.com/m/xK6aYOWclHYAAAAC/tom-and-jerry-nibbles.gif"
+      eleventy:ignore
       alt="Image 3"
     />
     <p>
@@ -330,8 +333,9 @@ image: "/media/images/suprised-cat-face.webp"
   <div class="image-container">
     <h2>very</h2>
     <img
-      class="back"
-      src="https://i.makeagif.com/media/9-02-2019/4QohA7.gif" eleventy:ignore
+      class="image-background"
+      src="https://i.makeagif.com/media/9-02-2019/4QohA7.gif"
+      eleventy:ignore
       style="aspect-ratio: 320/218"
       alt="Image 4"
     />
@@ -341,8 +345,9 @@ image: "/media/images/suprised-cat-face.webp"
   <div class="image-container">
     <h2>good guy</h2>
     <img
-      class="back"
-      src="https://i.pinimg.com/originals/e2/73/c3/e273c32f7e463115f853600cc435d59e.gif" eleventy:ignore
+      class="image-background"
+      src="https://i.pinimg.com/originals/e2/73/c3/e273c32f7e463115f853600cc435d59e.gif"
+      eleventy:ignore
       style="aspect-ratio: 498/368"
       alt="Image 5"
     />
@@ -354,11 +359,12 @@ image: "/media/images/suprised-cat-face.webp"
     </p>
   </div>
   <!-- f. popcorn lunch -->
-  <div class="image-container none">
+  <div class="image-container hidden">
     <h2>And</h2>
     <img
-      class="back"
-      src="https://media.tenor.com/4kKTxLbtzy8AAAAM/pop-corn-movie.gif" eleventy:ignore
+      class="image-background"
+      src="https://media.tenor.com/4kKTxLbtzy8AAAAM/pop-corn-movie.gif"
+      eleventy:ignore
       style="aspect-ratio: 220/228"
       alt="Image 6"
     />
@@ -371,13 +377,13 @@ image: "/media/images/suprised-cat-face.webp"
   <div class="image-container">
     <h2>🌟 <u>Fun Fact</u></h2>
     <img
-      class="back"
+      class="image-background"
       src="/media/images/tom-drinks-water.webp"
       style="aspect-ratio: 16/15"
       alt="Image 7"
     />
     <p>
-      <!-- I drink too much water sometimes. <br><br><span class="tap-to-show-text none" onclick="classList.add('show-secret')"> And my sister says it's my only talent.</span> -->
+      <!-- I drink too much water sometimes. <br><br><span class="tap-to-show-text hidden" onclick="classList.add('show-secret')"> And my sister says it's my only talent.</span> -->
       I drank too much water today.
     </p>
   </div>
@@ -394,10 +400,15 @@ image: "/media/images/suprised-cat-face.webp"
     Now you qualify !
   </p>
   <div class="now-you-qualify">
-    <a href="https://randomstreetview.com/" class="plain-link" style="flex: 1">
+    <a
+      href="https://randomstreetview.com/"
+      class="text-(--color-text-primary)"
+      style="flex: 1"
+    >
       <img
         loading="lazy"
-        src="https://static.vecteezy.com/system/resources/thumbnails/022/659/648/small/3d-rendering-3d-illustration-location-pin-on-folded-city-map-isolated-on-transparent-background-minimal-map-pins-gps-pin-checking-points-png.png" eleventy:ignore
+        src="https://static.vecteezy.com/system/resources/thumbnails/022/659/648/small/3d-rendering-3d-illustration-location-pin-on-folded-city-map-isolated-on-transparent-background-minimal-map-pins-gps-pin-checking-points-png.png"
+        eleventy:ignore
         style="aspect-ratio: 16/8; transform: translateY(-20%)"
         alt="gps track me"
       />
@@ -405,7 +416,7 @@ image: "/media/images/suprised-cat-face.webp"
     </a>
     <a
       href="https://instagram.com/{{socials.instagram.handle}}"
-      class="plain-link"
+      class="text-(--color-text-primary)"
       style="flex: 1"
     >
       <img
@@ -452,7 +463,7 @@ image: "/media/images/suprised-cat-face.webp"
       data-position="top"
     >
       <svg
-        style="fill: var(--primary-text)"
+        style="fill: var(--color-text-primary)"
         xmlns="http://www.w3.org/2000/svg"
         width="24"
         height="24"
@@ -483,7 +494,7 @@ image: "/media/images/suprised-cat-face.webp"
 <style>
   #open-mobile-menu,
   .mobile-header,
-  .desktop-menu-container {
+  .desktop-menu {
     display: none !important;
   }
   body {
@@ -491,6 +502,14 @@ image: "/media/images/suprised-cat-face.webp"
   }
   ul li {
     user-select: none;
+  }
+
+  #signaling-copy {
+    padding: 5px 7px;
+    background: var(--color-bg-subtle);
+    font-family: acme !important;
+    text-decoration: none !important;
+    transform: translate(0%, 10%);
   }
 
   /* Swipe Card */
@@ -591,7 +610,7 @@ image: "/media/images/suprised-cat-face.webp"
   }
 
   .tap-to-show-text {
-    background: var(--gray-bg);
+    background: var(--color-bg-muted);
     color: transparent;
     transition:
       background 0.5s ease,
@@ -672,7 +691,7 @@ image: "/media/images/suprised-cat-face.webp"
 
   /* Media Queries */
   @media (min-width: 650px) {
-    .back-btn {
+    .back-button {
       position: fixed !important;
       top: 5% !important;
     }
@@ -741,14 +760,14 @@ image: "/media/images/suprised-cat-face.webp"
     transition: opacity 0.4s ease;
   }
 
-  .back-btn {
+  .back-button {
     width: 18vw;
     height: auto;
     max-width: 90px;
     aspect-ratio: 1/1;
     border-radius: 50%;
     border: none;
-    color: var(--primary-text);
+    color: var(--color-text-primary);
     font-size: min(8vw, 28px);
     cursor: pointer;
     display: flex;
@@ -761,14 +780,14 @@ image: "/media/images/suprised-cat-face.webp"
     left: 5%;
   }
 
-  .back-btn:hover {
+  .back-button:hover {
     opacity: 0.8;
-    background: var(--gray-bg-element);
+    background: var(--color-bg-subtle);
   }
 
   @media (max-width: 650px) {
     /* and (prefers-color-scheme: light) */
-    .back-btn {
+    .back-button {
       aspect-ratio: 16/9;
       border-radius: 40px;
       width: 30vw;
@@ -776,11 +795,11 @@ image: "/media/images/suprised-cat-face.webp"
       max-width: 400px;
       opacity: 0.9;
     }
-    .back-btn svg {
+    .back-button svg {
       height: 100%;
       margin-left: -5%;
     }
-    .back-btn p {
+    .back-button p {
       font-size: clamp(10px, 4.5vw, 200px);
     }
   }
@@ -801,7 +820,7 @@ image: "/media/images/suprised-cat-face.webp"
     let text = ele.innerHTML;
     text = text.replace(
       /!heheBoy/gi,
-      '<img  class="back" src="/media/images/suprised-cat-face.webp" style="width: 14vw; max-width: 100px; height: auto; aspect-ratio: 24/16; border-radius: 10px; margin: 5% 2%; vertical-align: middle; display: inline-block; transform: rotate(-8deg) translateY(-10%);" alt="hehe boy"/>',
+      '<img  class="image-background" src="/media/images/suprised-cat-face.webp" style="width: 14vw; max-width: 100px; height: auto; aspect-ratio: 24/16; border-radius: 10px; margin: 5% 2%; vertical-align: middle; display: inline-block; transform: rotate(-8deg) translateY(-10%);" alt="hehe boy"/>',
     );
     ele.innerHTML = text;
   }

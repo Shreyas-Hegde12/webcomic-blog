@@ -19,11 +19,11 @@ permalink: "/comics/{{ comic.title | slugify }}/"
 js_path: posts.js
 ---
 <img
-  class="back comic-img"
+  class="image-background comic-image"
   src="/media/comics/{{ comic | seoImageName }}.webp"
   alt="{{ comic.search_index }}"
   title="{{ comic.search_index }}"
-  style="aspect-ratio: {{ comic.aspect_ratio }};"
+  style="aspect-ratio: {{ comic.aspect_ratio }}; "
   fetchpriority="high"
   loading="eager"
   decoding="async"

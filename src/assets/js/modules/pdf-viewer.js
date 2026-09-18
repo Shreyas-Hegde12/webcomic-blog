@@ -18,7 +18,7 @@ class PdfViewerElement extends HTMLElement {
 
   async renderPdf(pdfUrl) {
     if (!window.pdfjsLib) {
-      this.innerHTML = '<p style="color:red;">PDF.js missing.</p>';
+      this.innerHTML = '<p class="bg-white">PDF.js missing.</p>';
       return;
     }
 
@@ -30,7 +30,7 @@ class PdfViewerElement extends HTMLElement {
     this.style.minHeight = "500px";
     
     this.innerHTML =
-      '<div id="pdf-loading-text" style="width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; color: white; font-family: open sans, sans-serif;">Loading PDF</div>';
+      '<div id="pdf-loading-text" class="w-full h-full flex justify-center items-center"></div>';
 
     try {
       const loadingTask = window.pdfjsLib.getDocument({ url: pdfUrl });
@@ -79,7 +79,7 @@ class PdfViewerElement extends HTMLElement {
       }
     } catch (error) {
       console.error("PDF Viewer Error:", error);
-      this.innerHTML = `<div style="color:red; background:white; padding:10px;">Failed to load PDF: ${error.message}</div>`;
+      this.innerHTML = `<div class="text-red-500 bg-white">Failed to load PDF: ${error.message}</div>`;
     }
   }
 
@@ -110,7 +110,7 @@ class PdfViewerElement extends HTMLElement {
       
     } catch (error) {
       console.error(`Error rendering page ${pageNum}:`, error);
-      placeholder.innerHTML = `<p style="color:white;">Error loading page ${pageNum}</p>`;
+      placeholder.innerHTML = `<p class="text-white">Error loading page ${pageNum}</p>`;
     }
   }
 }

@@ -2,11 +2,26 @@ window.theme = window.matchMedia("(prefers-color-scheme: dark)").matches;
 window.isMobile = window.innerWidth <= 650;
 
 const CUSTOM_EMOJIS = {
-  shy: "/media/images/shy.webp",
-  omg: "/media/images/omg.webp",
-  stars: "/media/images/stars.webp",
-  wow: "/media/images/wow.webp",
-  egg: "/media/images/egg.webp",
+  shy: {
+    url: "/media/images/shy-w200.webp",
+    aspectRatio: "200 / 175",
+  },
+  omg: {
+    url: "/media/images/omg-w200.webp",
+    aspectRatio: "200 / 183",
+  },
+  stars: {
+    url: "/media/images/stars-w200.webp",
+    aspectRatio: "200 / 199",
+  },
+  wow: {
+    url: "/media/images/wow-w200.webp",
+    aspectRatio: "200 / 175",
+  },
+  egg: {
+    url: "/media/images/egg-w200.webp",
+    aspectRatio: "200 / 170",
+  },
 };
 
 const EMOJI_REGEX = /!(shy|omg|stars|wow|egg)\b/gi;
@@ -58,8 +73,10 @@ function toEmoji(container = document) {
         // Emoji image
         const img = document.createElement("img");
 
-        img.src = CUSTOM_EMOJIS[name.toLowerCase()];
-        img.className = "emoji-settings";
+        img.src = CUSTOM_EMOJIS[name.toLowerCase()]["url"];
+        img.style.aspectRatio = CUSTOM_EMOJIS[name.toLowerCase()]["url"];
+        img.classList.add("settings-emoji");
+
         img.alt = `emoji ${name}`;
         img.draggable = false;
 
@@ -79,16 +96,6 @@ function toEmoji(container = document) {
 }
 
 toEmoji();
-
-// desktop menu active link highlight
-
-const currentPath = window.location.pathname;
-
-document.querySelectorAll(".desktop-menu ul > li > a").forEach((link) => {
-  if (link.getAttribute("href") === currentPath) {
-    link.parentElement.classList.add("active");
-  }
-});
 
 // Animation Liquid reveal
 
@@ -302,7 +309,7 @@ const mobileReveal = createLiquidReveal({
 
 let mobileMenuOpen = false;
 
-function mobileMenu() {
+function toggleMobileMenu() {
   if (!mobileReveal) return;
 
   mobileMenuOpen = !mobileMenuOpen;
@@ -314,36 +321,8 @@ function mobileMenu() {
   }
 }
 
-// ---------------------------------------------------------
-// Open-Close Coffee Cup Menu for big screens
-// ---------------------------------------------------------
-
-let spillMenuOpen = false;
-
-const spillReveal = createLiquidReveal({
-  element: ".spill",
-  originX: 90,
-  originY: 90,
-
-  speed: 2,
-});
-
-function spillMenu() {
-  if (!spillReveal) return;
-
-  spillMenuOpen = !spillMenuOpen;
-
-  if (spillMenuOpen) {
-    spillReveal.open();
-  } else {
-    spillReveal.close();
-  }
-
-  playAnimation("#coffee-cup-menu", "soft-touch-btn");
-}
-
 // Delay
-function delay(ms) {
+function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
@@ -361,9 +340,9 @@ function loadScript(src) {
 }
 
 // Navigate after a delay
-function navigateAfter(url, ms, target = "") {
-  delay(ms).then(() => {
-    if (target === "blank") {
+function navigateTo(url, ms, target = "") {
+  sleep(ms).then(() => {
+    if (target === "_blank") {
       window.open(url, "_blank");
     } else {
       window.location.href = url;
@@ -397,18 +376,18 @@ function playAnimation(applyTo, animationClass) {
 
 // Copy to clipboard
 function copyToClipboard(text) {
-  if(text === "copyURL") text = window.location.href;
+  if (text === "copyURL") text = window.location.href;
   navigator.clipboard.writeText(text);
 }
 
 // Navigate to the previous page
-function navigateBack() {
+function navigateToPreviousPage() {
   const referrer = document.referrer;
 
   const sameSite =
     referrer && new URL(referrer).origin === window.location.origin;
 
-  delay(700).then(() => {
+  sleep(700).then(() => {
     if (sameSite && referrer !== window.location.href) {
       window.location.href = referrer;
     } else {
@@ -417,12 +396,11 @@ function navigateBack() {
   });
 }
 
-// Handle back button click
-function backBtnClick(button) {
+function handleBackButtonClick(button) {
   navigator.vibrate?.(15);
   button.classList.remove("tooltip");
-  playAnimation(button, "soft-touch-btn");
-  navigateBack();
+  playAnimation(button, "animate-soft-touch");
+  navigateToPreviousPage();
 }
 
 // Preload an image
@@ -439,16 +417,22 @@ function preloadImage(url) {
 // Download a file
 async function downloadFile(resource) {
   const response = await fetch(resource);
-  const blob = await response.blob();
 
+  if (!response.ok) {
+    throw new Error(`Download failed: ${response.status}`);
+  }
+
+  const blob = await response.blob();
   const url = URL.createObjectURL(blob);
 
   const link = document.createElement("a");
-
   link.href = url;
+  link.download = "downloaded-file"; // important
+  document.body.appendChild(link);
 
   link.click();
 
+  link.remove();
   URL.revokeObjectURL(url);
 }
 
@@ -465,13 +449,13 @@ function setDiscoveredEgg(index, imgUrl) {
 }
 
 // Search elements
-const searchBar = document.querySelector("#search-bar");
-const searchInput = document.querySelector("#search-input");
+const searchBar = document.querySelector(".search");
+const searchInput = document.querySelector(".search-input");
 const searchResults = document.querySelector(".search-results");
-const searchBackground = document.querySelector(".search-background-blurred");
+const searchBackground = document.querySelector(".search-backdrop");
 
 function openSearch() {
-  document.body.classList.add("stop-scrolling");
+  document.body.classList.add("no-scroll");
 
   searchBar.style.display = "flex";
   searchResults.style.display = "flex";
@@ -487,7 +471,7 @@ function openSearch() {
 }
 
 function closeSearch() {
-  document.body.classList.remove("stop-scrolling");
+  document.body.classList.remove("no-scroll");
 
   searchBar.style.display = "none";
   searchResults.style.display = "none";
@@ -714,9 +698,9 @@ function showSearchResults(searchResults) {
   resultsDiv.style.width = "100%";
 
   if (!searchResults || searchResults.length === 0) {
-    resultsDiv.style.minHeight = "125px"; // Matches the 105px thumbnail + padding
+    resultsDiv.style.minHeight = "125px";
     resultsDiv.style.justifyContent = "center";
-    resultsDiv.style.alignItems = "center"; // Centers horizontally
+    resultsDiv.style.alignItems = "center";
     resultsDiv.innerHTML = `
 			<p style="font-family:open sans; text-align: center; width: 100%; margin: 0;" data-emoji> !omg  &nbsp; No comics found. </p>
 		`;
@@ -725,7 +709,7 @@ function showSearchResults(searchResults) {
   }
 
   resultsDiv.innerHTML = "";
-  resultsDiv.style.minHeight = ""; // Matches the 105px thumbnail + padding
+  resultsDiv.style.minHeight = "";
   resultsDiv.style.justifyContent = "";
   resultsDiv.style.alignItems = "";
 
@@ -735,28 +719,115 @@ function showSearchResults(searchResults) {
     const thumbnail = result.thumbnail;
 
     const matchedTagHTML = result.matchedTag
-      ? `<p style="font-size: min(3.5vw,18px); opacity:0.8; font-family: acme; width: 100%; text-align: left;"># ${result.matchedTag}</p>`
+      ? `<p class="matched-tag" style="font-size: min(3.5vw,18px); opacity:0.8;"># ${result.matchedTag}</p>`
       : "";
 
     const comicHTML = `
-			<a class="search-result plain-link"
-				onclick="event.preventDefault(); navigateAfter('${link}',1100); playAnimation(this, 'soft-touch-btn');"
+			<a class="search-result flex justify-start items-center"
 				href="${link}"
-				style="box-sizing: border-box; padding: 5% 0%; display: flex; align-items: center; justify-content: left; gap: 8%; width: auto; height: 100%; margin: 0 0 0 5%;">
+			>
+				<div class="search-result__thumbnail">
+          <img
+            src="${thumbnail}"
+            alt="${title}" />
+        </div>
 
-				<div class="thumbnail" style="filter: saturate(0.9); width: auto; height: 90%; aspect-ratio: 1/1;">
-					<img src="${thumbnail}" alt="${title}"
-						style="aspect-ratio: 1/1; width: auto; height: 100%; border-radius: 20px;"/>
-				</div>
-
-				<div class="details" style="height: 100%; width: auto; aspect-ratio: 17/14; display: flex; flex-direction: column; justify-content: center; gap: 5%; align-items: left;">
-					<p class="title" style="width: 80%; text-align: left; font-size: min(5vw, 28px); font-family: acme;">${title}</p>
+				<div class="search-result__details flex flex-col justify-center items-start">
+					<p class="title" style="width: 80%; font-size: min(5vw, 28px);">${title}</p>
 					${matchedTagHTML}
 				</div>
-
 			</a>
 		`;
 
     resultsDiv.insertAdjacentHTML("beforeend", comicHTML);
   });
+
+  resultsDiv.addEventListener("click", (event) => {
+    const searchResult = event.target.closest(".search-result");
+
+    if (!searchResult) return;
+    event.preventDefault();
+
+    const link = searchResult.getAttribute("href");
+
+    playAnimation(searchResult, "animate-soft-touch");
+    navigateTo(link, 1100);
+  });
 }
+
+const actions = {
+  home() {
+    window.location.href = "/#comics";
+  },
+
+  openSearch() {
+    openSearch();
+  },
+
+  closeSearch() {
+    closeSearch();
+  },
+
+  toggleMobileMenu() {
+    toggleMobileMenu();
+  },
+
+  searchInput(event) {
+    searchQuery(event);
+  },
+
+  mobileHome() {
+    if (window.location.pathname === "/") {
+      toggleMobileMenu();
+    } else {
+      window.location.href = "/#comics";
+    }
+  },
+};
+
+document.querySelectorAll("[data-action]").forEach((element) => {
+  const action = element.dataset.action;
+
+  if (action === "search-input") {
+    element.addEventListener("input", actions.searchInput);
+    return;
+  }
+
+  if (action === "home") {
+    element.addEventListener("click", actions.home);
+    return;
+  }
+
+  if (action === "open-search") {
+    element.addEventListener("click", actions.openSearch);
+    return;
+  }
+
+  if (action === "close-search") {
+    element.addEventListener("click", actions.closeSearch);
+    return;
+  }
+
+  if (action === "toggle-mobile-menu") {
+    element.addEventListener("click", actions.toggleMobileMenu);
+    return;
+  }
+
+  if (action === "mobile-home") {
+    element.addEventListener("click", actions.mobileHome);
+  }
+});
+
+document.querySelectorAll("[data-social-navigation]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+
+    const url = link.dataset.socialNavigation;
+
+    if (typeof window.navigateTo === "function") {
+      window.navigateTo(url, 600, "_blank");
+    } else {
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+  });
+});

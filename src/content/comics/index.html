@@ -8,16 +8,11 @@ type: page
 image: "/media/images/have-you-seen-our-comics.webp"
 ---
 
-<div id="this-is-archives-page"></div>
-
-<div class="container">
+<div class="content">
   {% for post in collections.comics reversed %}
-  <a
-    href="{{post.url}}"
-    onclick="event.preventDefault(); playAnimation(this.querySelector('img'), 'soft-touch-btn'); navigateAfter('{{ post.url }}', 600);"
-  >
+  <a href="{{post.url}}">
     <img
-      class="back comic-thumb"
+      class="image-background comic-thumb"
       src="/media/thumbnails/{{ post.data.comic | seoImageName }}.webp"
       alt="{{ post.data.title }}"
       title="{{ post.data.title }}"
@@ -27,9 +22,10 @@ image: "/media/images/have-you-seen-our-comics.webp"
 </div>
 
 <style>
-  .container {
+  .content {
     width: 95%;
-    max-width: 900px;
+    max-width: 1000px;
+    margin-bottom: clamp(5px, 5%, 50px);
   }
   .comic-thumb {
     aspect-ratio: 16/16.5;
@@ -37,7 +33,7 @@ image: "/media/images/have-you-seen-our-comics.webp"
     max-width: 210px;
     border-radius: 35px;
     height: auto;
-    margin: 6px;
+    margin: min(2%, 8px);
     filter: saturate(0.8);
     -webkit-filter: saturate(0.7);
     -moz-filter: saturate(0.8);
@@ -46,3 +42,21 @@ image: "/media/images/have-you-seen-our-comics.webp"
     opacity: 0.75;
   }
 </style>
+
+<script type="module">
+  const contentContainer = document.querySelector(".content");
+
+  contentContainer.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (!link || !contentContainer.contains(link)) return;
+
+    event.preventDefault();
+
+    const targetUrl = link.getAttribute("href");
+    const img = link.querySelector("img");
+
+    playAnimation(img, "animate-soft-touch");
+
+    navigateTo(targetUrl, 600);
+  });
+</script>

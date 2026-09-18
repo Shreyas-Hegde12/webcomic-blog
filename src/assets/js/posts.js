@@ -1,120 +1,126 @@
-// for random comic button
-const comicDataElement = document.getElementById("comic-links-data");
-const comicLinks = JSON.parse(comicDataElement.textContent);
+// Random Comic data
+const comicLinksElement = document.querySelector("#comic-links-data");
+let comicLinks = comicLinksElement
+  ? JSON.parse(comicLinksElement.textContent)
+  : [];
 
-const comictitle = document.getElementById("comic-title");
-const previousComic = document.querySelector(".nav-prev-btn a");
-const nextComic = document.querySelector(".nav-next-btn a");
+comicLinks = comicLinks.filter((link) => link !== window.location.pathname);
 
-// Random Comic
-function LuckyLink() {
-  let destination, lucky;
-  do {
-    lucky = Math.floor(Math.random() * comicLinks.length);
-    destination = comicLinks[lucky];
-  } while (
-    new URL(destination, window.location.origin).pathname ===
-    window.location.pathname
-  );
+const randomButton = document.querySelector(".nav-button--random");
+const commentsButton = document.querySelector(".open-comments");
+const prevLink = document.querySelector("#prev-comic-link");
+const nextLink = document.querySelector("#next-comic-link");
 
-  playAnimation(".nav-random-btn", "shake-btn", 900);
-  navigateAfter(destination, 1000);
+let disqusLoaded = false;
+
+prevLink?.addEventListener("click", (event) => {
+  event.preventDefault();
+  const targetUrl = prevLink.href;
+  if (!targetUrl) return;
+
+  playAnimation(".nav-button--prev", "animate-arrow-left");
+  navigateTo(targetUrl, 500);
+});
+
+nextLink?.addEventListener("click", (event) => {
+  event.preventDefault();
+  const targetUrl = nextLink.href;
+  if (!targetUrl) return;
+
+  playAnimation(".nav-button--next", "animate-arrow-right");
+  navigateTo(targetUrl, 500);
+});
+
+randomButton?.addEventListener("click", () => {
+  const url = random();
+  if (!url) return;
+
+  if ("vibrate" in navigator) {
+    navigator.vibrate([10, 80, 15, 100, 10]);
+  }
+  playAnimation(".nav-button--random", "animate-shake", 900);
+  navigateTo(url, 1000);
+});
+
+commentsButton?.addEventListener("click", toggleCommentsSection);
+
+function random() {
+  if (comicLinks.length === 0) return null;
+  return comicLinks[Math.floor(Math.random() * comicLinks.length)];
 }
 
-function polishComicPage() {
-  // a. comic title and alt
-  // document.querySelector('.comic-img').title = comictitle.innerHTML;
+function setupKeyboardNavigation() {
+  if (window.isMobile) return;
 
-  // b. tweet links
-  const COMIC_URL = window.location.origin + window.location.pathname;
-  const TWEET_TEXT = "A comic by @short_comix";
-  const tweetHref =
-    "https://twitter.com/share?url=" + COMIC_URL + "&text=" + TWEET_TEXT;
-  document.querySelector(".tweet").href = tweetHref;
+  document.addEventListener("keydown", (event) => {
+    const currentPath = window.location.pathname;
 
-  // c. gmail comments
-  if (window.location.pathname == "/2021/09/whythehell/") {
-    document.querySelector(".gmail-comments").style.display = "block";
-  }
+    if (event.key === "ArrowLeft" && prevLink && prevLink.pathname !== currentPath) {
+      window.location.href = prevLink.href;
+      return;
+    }
 
-  // d. mobile menu stick to bottom for small squarey comics
-  if (document.querySelector(".sq") !== null) {
-    const mobmenu = document.querySelector("#open-mobile-menu");
-    mobmenu.style.position = "absolute";
-    mobmenu.style.top =
-      document.querySelector(".social-icons").getBoundingClientRect().top +
-      "px";
-  }
-
-  // e. Keyboard Comic Navigation
-  if (window.innerWidth > 800) {
-    document.addEventListener("keydown", (e) => {
-      if (
-        e.key == "ArrowLeft" &&
-        previousComic?.pathname != location.pathname
-      ) {
-        window.open(previousComic.href, "_self");
-      }
-      if (e.key == "ArrowRight" && nextComic?.pathname != location.pathname) {
-        window.open(nextComic.href, "_self");
-      }
-    });
-  }
+    if (event.key === "ArrowRight" && nextLink && nextLink.pathname !== currentPath) {
+      window.location.href = nextLink.href;
+    }
+  });
 }
 
-function disqusConfig() {
-  document.getElementById("disqus_thread").innerHTML = "";
+function loadDisqus() {
+  const disqusLoader = document.querySelector(".loading-cat-video");
 
-  const disqusscript = document.createElement("script");
-
-  disqusscript.src = "https://shortcomix.disqus.com/embed.js";
-  disqusscript.setAttribute("data-timestamp", +new Date());
-  disqusscript.async = true;
-
-  document.body.appendChild(disqusscript);
-}
-
-function commentsSection() {
-  const cmts = document.querySelector("#cmts");
-  const cmtsOpen = cmts.style.display === "block";
-
-  if (!cmtsOpen) {
-    cmts.style.display = "block";
-
-    document.querySelector(".open-comments-section p").innerHTML =
-      "Hide Comments";
-
-    document.querySelector(".social-icons").style.display = "none";
-
-    // Show loader
-    document.getElementById("disqus_loader").style.display = "flex";
-
-    // Show Disqus
-    document.getElementById("disqus_thread").style.display = "block";
-
-    window.scrollBy({
-      top: 300,
-      left: 0,
-      behavior: "smooth",
-    });
-
-    disqusConfig();
-
-    // Hide loader after Disqus loads
-    setTimeout(() => {
-      document.getElementById("disqus_loader").style.display = "none";
-    }, 1500);
-  } else {
-    cmts.style.display = "none";
-
-    document.querySelector(".open-comments-section p").innerHTML =
-      "Show Comments";
-
-    document.querySelector(".social-icons").style.display = "flex";
-
-    document.getElementById("disqus_loader").style.display = "none";
-    document.getElementById("disqus_thread").style.display = "none";
+  if (disqusLoaded) {
+    disqusLoader?.classList.add("hidden");
+    return;
   }
+
+  const disqusThread = document.querySelector("#disqus_thread");
+  if (!disqusThread) return;
+
+  window.disqus_config = function () {
+    this.callbacks.onReady = [
+      function () {
+        disqusLoader?.classList.add("hidden");
+      },
+    ];
+  };
+
+  const disqusScript = document.createElement("script");
+  disqusScript.src = "https://shortcomix.disqus.com/embed.js";
+  disqusScript.dataset.timestamp = Date.now().toString();
+  disqusScript.async = true;
+
+  document.body.appendChild(disqusScript);
+  disqusLoaded = true;
 }
 
-polishComicPage();
+function toggleCommentsSection() {
+  const commentsSection = document.querySelector("#comments");
+  if (!commentsSection) return;
+
+  const commentsButtonText = document.querySelector(".open-comments p");
+  const disqusLoader = document.querySelector(".loading-cat-video");
+  const isOpen = !commentsSection.classList.contains("hidden");
+
+  if (commentsButtonText) {
+    commentsButtonText.textContent = isOpen ? "Show Comments" : "Hide Comments";
+  }
+
+  commentsSection.classList.toggle("hidden", isOpen);
+
+  if (isOpen) return;
+
+  if (!disqusLoaded) {
+    disqusLoader?.classList.remove("hidden");
+  }
+
+  window.scrollBy({
+    top: 300,
+    left: 0,
+    behavior: "smooth",
+  });
+
+  loadDisqus();
+}
+
+setupKeyboardNavigation();

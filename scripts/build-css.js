@@ -27,10 +27,14 @@ async function build() {
   for (const { name: file } of files) {
     const source = fs.readFileSync(path.join(SOURCE_DIR, file));
 
+    const initialSize = source.length;
+
     // Tailwind
     const { css } = await postcss([tailwindcss()]).process(source, {
       from: path.join(SOURCE_DIR, file),
     });
+
+    const afterTailwindSize = Buffer.byteLength(css, "utf8");
 
     const baseName = path.basename(file, ".css");
 
@@ -38,12 +42,11 @@ async function build() {
     if (isDevelopment) {
       const outputFile = `${baseName}.css`;
 
-      fs.writeFileSync(
-        path.join(OUTPUT_DIR, outputFile),
-        css
-      );
+      fs.writeFileSync(path.join(OUTPUT_DIR, outputFile), css);
 
-      console.log(`CSS: ${file} → assets/css/${outputFile}`);
+      console.log(
+        `CSS: ${file} | ${initialSize} B → Tailwind: ${afterTailwindSize} B`,
+      );
       continue;
     }
 
@@ -63,12 +66,13 @@ async function build() {
 
     const outputFile = `${baseName}.${hash}.css`;
 
-    fs.writeFileSync(
-      path.join(OUTPUT_DIR, outputFile),
-      code
-    );
+    fs.writeFileSync(path.join(OUTPUT_DIR, outputFile), code);
 
-    console.log(`CSS: ${file} → assets/css/${outputFile}`);
+    const finalSize = code.length;
+
+    console.log(
+      `CSS: ${file} | ${initialSize} B → Tailwind: ${afterTailwindSize} B → Final: ${finalSize} B`,
+    );
   }
 }
 

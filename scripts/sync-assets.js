@@ -32,8 +32,18 @@ const crypto = require("crypto");
 // CONFIGURATION
 // ============================================================
 
-const SRC_DIR = "D:/shortcomix/website/media-assets/";
-const DEST_DIR = "./public/media/";
+require("dotenv").config();
+
+const SRC_DIR = process.env.SRC_DIR;
+const DEST_DIR = process.env.DEST_DIR;
+
+if (!SRC_DIR) {
+  throw new Error("SRC_DIR is not configured");
+}
+
+if (!DEST_DIR) {
+  throw new Error("DEST_DIR is not configured");
+}
 
 const ENABLE_SEO_RENAMING = true;
 

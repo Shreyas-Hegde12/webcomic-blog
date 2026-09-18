@@ -8,11 +8,7 @@ type: page
 image: "/media/images/meme-this-is-fine.webp"
 ---
 
-<!-- Page Id -->
-<div id="this-is-jokes-page"></div>
-
-<!-- Page Content -->
-<div class="container">
+<div class="content">
   <video
     src="/media/videos/this-is-fine-fire.webm"
     class="gif-img"
@@ -92,7 +88,7 @@ image: "/media/images/meme-this-is-fine.webp"
   </div>
   <br />
 
-  <div class="joke-card none"><p>"I smoke Internet"</p></div>
+  <div class="joke-card hidden"><p>"I smoke Internet"</p></div>
   <br /><br />
 
   <p class="note">
@@ -116,7 +112,7 @@ image: "/media/images/meme-this-is-fine.webp"
     position: relative;
     border: #111111;
     max-width: 500px !important;
-    background: var(--gray-bg);
+    background: var(--color-bg-muted);
   }
 
   .joke-card p {
@@ -138,7 +134,6 @@ image: "/media/images/meme-this-is-fine.webp"
     font-size: min(4.2vw, 18px);
   }
 
-  #open-mobile-menu,
   .mobile-headr,
   .desktop-men {
     display: none !important;

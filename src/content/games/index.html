@@ -10,56 +10,60 @@ image: "/media/images/stars-in-sky.webp"
 js_path: "games.js"
 ---
 
-<div id="this-is-games-page"></div>
-
-<div class="container">
+<div class="content games">
   <!-- Find the Image -->
   <div class="game-card">
-    <h2>Find the Image</h2>
+    <h2 class="font-bold">Find the Image</h2>
     <p>Wrong boxes can be mean !</p>
 
     <div class="game-find-image">
       <img
-        class="back"
+        class="back img-stars-sky"
         src="/media/images/stars-in-sky.webp"
-        style="width: 90%; aspect-ratio: 1/1" alt="stars in sky"
-      /><br /><br />
-      <div class="tiles-container"></div>
+        alt="stars in sky"
+      />
+
+      <br /><br />
+
+      <div class="tiles-container grid justify-center place-items-center"></div>
     </div>
   </div>
 
-  <!-- Who went the fastest-->
+  <!-- Who went the fastest -->
   <div class="game-card">
-    <h2>Bet on which horse?</h2>
+    <h2 class="font-bold">Bet on which horse?</h2>
     <p>One character runs like rocket!</p>
 
-    <div class="game-character-betting">
+    <div class="game-character-betting flex flex-col justify-start items-start">
       <img
-        onclick="startRunning(this, 'move-egg')"
+        class="img-egg cursor-pointer"
         src="/media/images/egg.webp"
-        style="
-          max-height: 150px;
-          aspect-ratio: 17.5/16;
-          height: min(30vw, 150px); 
-        " alt="egg"
+        alt="egg"
+        data-animation="move-egg"
       />
       <p>Mr. Egg</p>
+
       <img
-        onclick="startRunning(this, 'move-car')"
+        class="img-car cursor-pointer"
         src="/media/images/car.webp"
-        style="max-height: 120px" alt="car"
+        alt="car"
+        data-animation="move-car"
       />
       <p>Police Car</p>
+
       <img
-        onclick="startRunning(this, 'move-frog')"
-        src="/media/images/frog-dead.webp" alt="dead frog"
-        style="aspect-ratio: 16.2/16; height: min(35vw, 180px)"
+        class="img-frog-stars cursor-pointer"
+        src="/media/images/frog-dead.webp"
+        alt="dead frog"
+        data-animation="move-frog"
       />
       <p>Cute Frog</p>
+
       <img
-        onclick="startRunning(this, 'move-stars')"
+        class="img-frog-stars cursor-pointer"
         src="/media/images/stars.webp"
-        style="aspect-ratio: 16.2/16; height: min(35vw, 180px)" alt="stars"
+        alt="stars"
+        data-animation="move-stars"
       />
       <p>Shooting Stars</p>
     </div>
@@ -67,9 +71,11 @@ js_path: "games.js"
 
   <!-- Bring to the same size -->
   <div class="game-card">
-    <h2>Bring Boxes to Same Size</h2>
+    <h2 class="font-bold">Bring Boxes to Same Size</h2>
     <p>Can you do it?</p>
+
     <br /><br />
+
     <div class="game-same-size-boxes">
       <div id="red-box"></div>
       <div id="blue-box"></div>
@@ -78,11 +84,9 @@ js_path: "games.js"
 </div>
 
 <style>
-  #open-mobile-menu {
-    display: none !important;
-  }
 
-  .container {
+  /* Structural Containers */
+  .games {
     width: 95%;
     max-width: 550px;
   }
@@ -91,38 +95,59 @@ js_path: "games.js"
   .game-card {
     margin-bottom: min(20%, 200px);
   }
+
   .game-card h2 {
     font-family: open sans;
     width: 90%;
     font-size: min(8vw, 40px);
     padding: 0 0 min(3%, 12px) 0;
-    font-weight: bold;
   }
+
   .game-card p {
     font-family: open sans;
     font-size: min(5vw, 18px);
     margin-bottom: min(5%, 50px);
   }
 
+  /* Images & Arbitrary Dimensions */
+  .img-stars-sky {
+    width: 90%;
+    aspect-ratio: 1 / 1;
+  }
+
+  .img-egg {
+    aspect-ratio: 17.5 / 16;
+    height: min(30vw, 150px);
+    max-height: 150px;
+  }
+
+  .img-car {
+    max-height: 7.5rem;
+  }
+
+  .img-frog-stars {
+    aspect-ratio: 16.2 / 16;
+    height: min(35vw, 180px);
+  }
+
   /* Game - Find Image */
   .tiles-container {
-    display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 15px;
     width: 88% !important;
     max-width: 460px;
     margin-top: 15px;
-    justify-content: center;
-    place-items: center;
   }
+
   .tile {
     width: 100%;
     height: auto;
-    aspect-ratio: 1/1;
+    aspect-ratio: 1 / 1;
     max-width: 300px;
     perspective: 1000px;
     cursor: pointer;
   }
+
   .tile-inner {
     position: relative;
     width: 100%;
@@ -131,67 +156,68 @@ js_path: "games.js"
     transition: transform 0.6s;
     transform-style: preserve-3d;
   }
+
   .rotate > .tile-inner {
     transform: rotateY(180deg);
   }
+
   .tile-front,
   .tile-back {
     position: absolute;
     width: 100%;
     height: 100%;
     backface-visibility: hidden;
-  }
-  .tile-front {
-    background-color: var(--gray-bg-element);
     display: flex;
     justify-content: center;
     align-items: center;
   }
+
+  .tile-front {
+    background-color: var(--gray-bg-element);
+  }
+
   .tile-back {
     background-color: var(--gray-bg-element);
     color: white;
     transform: rotateY(180deg);
-    display: flex;
-    justify-content: center;
-    align-items: center;
   }
+
   .tile img {
     width: 100% !important;
     height: auto;
-    aspect-ratio: 1/1;
+    aspect-ratio: 1 / 1;
   }
 
   /* Game - Character Betting */
   .game-character-betting {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
     width: 95%;
   }
+
   .game-character-betting p {
     font-family: open sans;
     font-size: min(4.5vw, 20px);
     margin-left: min(4%, 40px);
     margin-bottom: 40px;
   }
+
   .game-character-betting img {
-    width: auto !important;
-    height: min(25vw, 180px);
-    margin: min(5%, 20px) 0px;
-    cursor: pointer;
+    width: auto;
+    margin: min(5%, 20px) 0;
     transition: transform ease;
   }
 
   .move-egg {
     animation: character_run 7s 1;
   }
+
   .move-car {
     animation: character_run 0.4s 1;
   }
+
   .move-frog {
     animation: character_hop 0.5s 1;
   }
+
   .move-stars {
     animation: character_run 3s 1;
   }
@@ -205,11 +231,13 @@ js_path: "games.js"
       width 2.5s,
       height 5s;
   }
+
   #red-box:hover {
     background: #eb3434;
     width: 200px;
     height: 200px;
   }
+
   #blue-box {
     background: #34ebd6;
     height: 64px;
@@ -218,6 +246,7 @@ js_path: "games.js"
       width 2.5s,
       height 5s;
   }
+
   #blue-box:hover {
     background: #349feb;
     width: 300px;
@@ -229,82 +258,39 @@ js_path: "games.js"
     0% {
       transform: translate(0px, 0px);
     }
+
     100% {
       transform: translate(250%, 0px);
     }
   }
+
   @keyframes character_hop {
     0% {
       transform: translateY(0px);
     }
+
     30% {
       transform: translateY(-20px);
     }
+
     60% {
       transform: translateY(0px);
     }
+
     80% {
       transform: translateY(-20px);
     }
   }
+
+  /* Same Size Cat */
+  .same-size-cat {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: min(80%, 250px);
+    height: auto;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    pointer-events: none;
+  }
 </style>
-
-<script>
-  function fireAlert() {
-    alert("Hurray!!");
-    Swal.fire({
-      width: "min(450px,85vw)",
-      title: "Sweet!",
-      text: "Boxes had the same size!!!",
-      imageUrl:
-        "/media/images/nyan-cat.webp",
-      imageWidth: "70%",
-      imageHeight: "auto",
-      imageAlt: "Hurray Cat",
-      backdrop: "rgba(0,0,123,0.4)",
-    });
-  }
-
-  const backImages = [
-    "/media/images/mr-bean-stare.webp",
-    "/media/images/monalisa-brother.webp",
-    "/media/images/oh-shit.webp",
-    "/media/images/stars-in-sky.webp",
-    "/media/images/dummy-piece.webp",
-    "/media/images/change-my-diapers.webp",
-  ];
-
-  const frontImage = "/media/images/black-box.webp";
-
-  const tilesContainer = document.querySelector(".tiles-container");
-
-  tilesContainer.innerHTML = backImages
-    .map(
-      (back) => `
-  <div class="tile" onclick="this.classList.add('rotate')">
-    <div class="tile-inner">
-      <div class="tile-front">
-        <img src="${frontImage}" alt="Front Image">
-      </div>
-      <div class="tile-back">
-        <img src="${back}" alt="Back Image">
-      </div>
-    </div>
-  </div>
-`,
-    )
-    .join("");
-
-  function startRunning(element, animate_class) {
-    element.classList.add(animate_class);
-
-    element.addEventListener(
-      "animationend",
-      () => {
-        element.classList.remove(animate_class);
-      },
-      { once: true },
-    );
-  }
-</script>
-<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
