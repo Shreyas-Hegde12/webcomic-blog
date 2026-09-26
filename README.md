@@ -9,17 +9,19 @@ The site contains webcomics, sketches, and other personal content.
 ```text
 .
 ├── src/
-│   ├── content/                 # Pages and content
-│   ├── _data/                   # Site data and Eleventy collections
-│   │   ├── comics.json          # Comic metadata
-│   │   └── published-comics.js  # Published comics collection
-│   ├── _includes/               # Liquid layouts and partials
+│   ├── content/                  # Pages and content
+│   ├── _data/                    # Site data and Eleventy collections
+│   │   ├── comics.json
+│   │   └── published-comics.js
+│   ├── _includes/                # Liquid layouts and partials
 │   └── assets/
-│       ├── css/                 # CSS source
-│       └── js/                  # JavaScript source
-│
-├── public/                      # Static media
-├── scripts/                     # Asset processing and build scripts
+│       ├── css/                  # CSS source
+│       └── js/                   # JavaScript source
+├── public/                       # Static files and media
+├── scripts/
+│   └── sync-assets.js            # Media synchronization and WebP conversion
+├── .eleventy.js                  # Eleventy configuration
+├── vite.config.mjs               # Asset pipeline and build orchestration
 ├── package.json
 └── README.md
 ```
@@ -32,218 +34,100 @@ The site contains webcomics, sketches, and other personal content.
 npm install
 ```
 
-### Development Server
+### `npm run dev`
 
-```bash
-npm run dev
-```
+Starts the development server with hot reload for templates, content, CSS, JavaScript, and images.
 
-Starts the Eleventy development server with live rebuilds.
+* Vite watches CSS and JavaScript assets and rebuilds them when they change.
+* Tailwind processes CSS during development.
+* Eleventy watches site templates and content and serves the site on port `3000`.
+* Eleventy Image generates optimized responsive image variants as images are used.
 
-During development, CSS and JavaScript are served directly from `src/assets/` rather than being processed, minified, and fingerprinted. This keeps the development workflow fast and allows changes to source assets to be picked up directly by the development server.
+> Development does not apply production fingerprinting or production minification to CSS and JavaScript.
 
-Eleventy also generates responsive image variants as part of the development server workflow.
+### `npm run sync-assets`
 
-### Production Build
-
-If artwork or other media has been added or changed, synchronize the assets from the configured local folders to `public/` first using:
-
-```bash
-npm run sync-assets
-```
-
-Then run:
-
-```bash
-npm run build
-```
-
-The production build processes and fingerprints CSS and JavaScript, builds the site with Eleventy, and minifies the generated HTML.
-
-### Production Preview
-
-```bash
-npm run preview
-```
-
-Runs the production build and serves the resulting output without hot reload.
-
-This is useful for checking the site as it will be generated for deployment, including production CSS and JavaScript assets, responsive image processing, and final HTML minification.
-
-### Lint
-
-```bash
-npm run lint
-```
-
-Runs ESLint against the project JavaScript.
-
-## Adding or Updating a Comic
-
-Comic metadata is kept separately from the Liquid template.
-
-1. Add or update the comic data in `src/_data/comics.json`.
-2. Mark it as published when it should appear on the site.
-3. Add or update the artwork in the configured asset source directory.
-4. Synchronize the assets:
-
-   ```bash
-   npm run sync-assets
-   ```
-
-5. Run the development server and verify the comic page and media:
-
-   ```bash
-   npm run dev
-   ```
-
-6. Check the production output with:
-
-   ```bash
-   npm run preview
-   ```
-
-7. Run the production build before deploying:
-
-   ```bash
-   npm run build
-   ```
-
-Individual comic pages are generated from the published comics collection by:
-
-```text
-src/content/comics/comic.liquid
-```
-
-## Assets
-
-Artwork and other media can be kept outside the repository and synchronized into:
+Synchronizes artwork and other media from the configured source folders into:
 
 ```text
 public/media/
 ```
 
-Asset synchronization is handled by:
+Supported images are also converted to WebP.
 
-```text
-scripts/sync-assets.js
-```
+Run this after adding or updating media before a production build.
 
-The script also converts supported images to WebP.
+### `npm run build`
 
-### Responsive Images
+Builds the production site:
 
-[Eleventy Image](https://www.11ty.dev/docs/plugins/image/) processes images referenced by `<img>` elements in HTML and Liquid files.
+* Tailwind processes CSS.
+* CSS is minified with Lightning CSS and fingerprinted.
+* Each JavaScript file is minified independently with Terser and fingerprinted.
+* A Vite manifest is generated for asset resolution.
+* Eleventy generates the site and responsive image variants.
+* Generated HTML is minified, including inline CSS.
 
-Configured image widths are generated automatically, and the resulting `<img>` elements receive the appropriate `src`, `srcset`, and `sizes` attributes.
+### `npm run preview`
 
-For example:
+Runs the production build and serves `_site/` locally on port `3000`.
 
-```text
-public/media/comics/abcd.webp
-```
+### `npm run lint`
 
-can produce variants such as:
+Runs ESLint against the project JavaScript.
 
-```text
-_site/media/comics/abcd-w600.webp
-_site/media/comics/abcd-w800.webp
-```
+## Images
 
-The transformed images remain in the same relative media directory as the original asset. Passthrough of `public/media` is preserved as well.
+[Eleventy Image](https://www.11ty.dev/docs/plugins/image/) performs on-the-fly image optimization for images referenced by the site.
 
-### Image Source Symlink
+Configured widths are `360`, `600`, and `800`, with WebP output. Generated variants retain the original media directory structure.
 
-Eleventy Image currently expects image input paths to resolve from `src/`, and the input directory cannot be configured for this setup.
-
-Since site media is stored in `public/`, a relative symlink is used:
+A symlink is currently used:
 
 ```text
 src/media -> ../public/media
 ```
 
-This allows paths such as `/media/comics/abcd.webp` to resolve correctly when Eleventy Image looks for the source file under `src/`.
-
-Do not remove this symlink unless the Eleventy Image configuration is changed to support the actual media source directory.
-
-## Build Scripts
-
-The main processing scripts are:
-
-- `scripts/sync-assets.js` — synchronizes media and converts supported images to WebP
-- `scripts/build-css.js` — processes, minifies, and fingerprints CSS using Lightning CSS
-- `scripts/build-js.js` — minifies and fingerprints JavaScript using Terser
-- `scripts/minify-html.js` — minifies generated HTML after the Eleventy build
-
-CSS and JavaScript assets are fingerprinted for cache busting during production builds.
+This is required because Eleventy Image expects image inputs under `src/`, and the image input directory cannot currently be configured for this setup.
 
 ## Build Flow
 
 ### Development
 
 ```text
-src/assets/css/ ──────────────┐
-                             │
-src/assets/js/ ──────────────┤
-                             ▼
-                         Eleventy
-                             │
-                             ├── Liquid templates
-                             ├── Eleventy Image
-                             │   └── generate responsive variants
-                             └── serve source CSS/JS
-                             │
-                             ▼
-                     Development server
+npm run dev
+    │
+    ├── Vite
+    │   ├── Tailwind → CSS
+    │   └── watch CSS/JS
+    │
+    └── Eleventy
+        ├── templates/content
+        ├── Eleventy Image
+        └── dev server
 ```
-
-`npm run dev` starts Eleventy's development server with `ELEVENTY_ENV=development`.
-
-In development, CSS and JavaScript are passed through directly from `src/assets/` without the production build and fingerprinting steps.
 
 ### Production
 
 ```text
-Configured asset sources
+npm run build
+    │
+    ▼
+Vite
+    ├── Tailwind
+    ├── CSS minification + fingerprinting
+    ├── JS minification + fingerprinting
+    └── manifest
           │
           ▼
-   sync-assets.js
-          │
-          ├── synchronize media
-          └── convert supported images to WebP
+Eleventy
+    ├── templates
+    ├── responsive images
+    └── asset resolution
           │
           ▼
-     public/media/
+HTML minification
           │
-          │
-          ├───────────────┐
-          │               │
-          ▼               ▼
-       src/media      Passthrough
-       (symlink)          │
-          │               │
-          └───────┬───────┘
-                  ▼
-              Eleventy
-                  │
-                  ├── Liquid templates
-                  ├── Eleventy Image
-                  │   └── generate responsive variants
-                  ├── build-css.js
-                  │   └── minify and fingerprint CSS
-                  └── build-js.js
-                      └── minify and fingerprint JavaScript
-                  │
-                  ▼
-               _site/
-                  │
-                  ▼
-           minify-html.js
-                  │
-                  ▼
-          Production output
+          ▼
+_site/
 ```
-
-`npm run build` runs the production asset builds, Eleventy, and final HTML minification.
-
-`npm run preview` runs the complete production build and serves the resulting `_site/` directory locally without hot reload.

@@ -17,7 +17,9 @@
     <link rel="preload" href="/media/fonts/gloria-hallelujah.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/media/fonts/indie-flower.woff2" as="font" type="font/woff2" crossorigin />
 
-    {% comment %} <link rel="stylesheet" href="{{ 'site.css' | assetUrl }}"> {% endcomment %}
+    {% if isDevelopment %}
+      <link rel="stylesheet" href="{{ 'site.css' | assetUrl }}">
+    {% endif %}
 
     <meta
       name="description"
@@ -98,9 +100,11 @@
     <meta name="msapplication-navbutton-color" content="#ffffff" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 
-    <style>
-      {{ 'site.css' | assetUrl | assetContent }}
-    </style>
+    {% if isDevelopment == false %}
+      <style>
+        {{ 'site.css' | assetUrl | assetContent }}
+      </style>
+    {% endif %}
   </head>
 
   <body>

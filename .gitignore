@@ -4,5 +4,4 @@ _site/
 npm-debug.log*
 .vercel
 .env*
-scripts/convert-webp.js
 src/assets/js/modules/unused-utils.js

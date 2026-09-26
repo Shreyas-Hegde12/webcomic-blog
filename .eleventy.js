@@ -1,14 +1,49 @@
 const fs = require("fs");
 const path = require("path");
+
 const { EleventyRenderPlugin } = require("@11ty/eleventy");
 const { eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
 
 const SITE_DIR = path.resolve("_site");
+
 const isDevelopment = process.env.ELEVENTY_ENV === "development";
 
-module.exports = function (eleventyConfig) {
-  eleventyConfig.addPlugin(EleventyRenderPlugin);
+const VITE_MANIFEST = path.resolve(SITE_DIR, "assets/.vite/manifest.json");
 
+let viteManifestCache = null;
+
+function getViteManifest() {
+  if (viteManifestCache) {
+    return viteManifestCache;
+  }
+
+  if (!fs.existsSync(VITE_MANIFEST)) {
+    throw new Error(`Vite manifest not found: ${VITE_MANIFEST}`);
+  }
+
+  viteManifestCache = JSON.parse(fs.readFileSync(VITE_MANIFEST, "utf8"));
+
+  return viteManifestCache;
+}
+
+function normalizeAssetPath(filename) {
+  return String(filename)
+    .replace(/^[/\\]+/, "")
+    .split(path.sep)
+    .join("/");
+}
+
+function getManifestKey(filename) {
+  const cleanPath = normalizeAssetPath(filename);
+  const ext = path.extname(cleanPath).slice(1);
+
+  return path.posix.join("src/assets", ext, cleanPath);
+}
+
+module.exports = function (eleventyConfig) {
+  eleventyConfig.addGlobalData("isDevelopment", isDevelopment);
+
+  eleventyConfig.addPlugin(EleventyRenderPlugin);
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
     widths: [360, 600, 800],
     formats: ["webp"],
@@ -19,7 +54,6 @@ module.exports = function (eleventyConfig) {
     filenameFormat: function (id, src, width, format) {
       const parsed = path.parse(src);
 
-      // Get the path relative to src/media
       const relativePath = path.relative(
         path.resolve("src/media"),
         path.dirname(src),
@@ -48,17 +82,50 @@ module.exports = function (eleventyConfig) {
     "public/": "/",
   });
 
-  if (isDevelopment) {
-    eleventyConfig.addPassthroughCopy({
-      "src/assets/js": "/assets/js",
-    });
+  eleventyConfig.addFilter("assetUrl", (filename) => {
+    const cleanPath = normalizeAssetPath(filename);
 
-    eleventyConfig.addWatchTarget("./src/assets/css");
-    eleventyConfig.addWatchTarget("./src/assets/js");
-  }
+    const ext = path.extname(cleanPath).slice(1);
+
+    if (isDevelopment) {
+      return path.posix.join("/assets", ext, cleanPath);
+    }
+
+    const manifest = getViteManifest();
+
+    const manifestKey = getManifestKey(filename);
+
+    const entry = manifest[manifestKey];
+
+    if (!entry || !entry.file) {
+      throw new Error(`Vite asset not found in manifest: ${manifestKey}`);
+    }
+
+    return path.posix.join("/assets", entry.file);
+  });
+
+  eleventyConfig.addFilter("assetContent", (url) => {
+    const cleanPath = normalizeAssetPath(url);
+
+    const filePath = path.resolve(SITE_DIR, cleanPath);
+
+    const relativePath = path.relative(SITE_DIR, filePath);
+
+    if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
+      throw new Error(`Invalid asset path: ${url}`);
+    }
+
+    if (!fs.existsSync(filePath)) {
+      throw new Error(`Asset file not found: ${filePath}`);
+    }
+
+    return fs.readFileSync(filePath, "utf8");
+  });
 
   eleventyConfig.addFilter("seoImageName", (comic) => {
-    if (!comic?.title) return "";
+    if (!comic?.title) {
+      return "";
+    }
 
     const safeTitle = comic.title
       .toLowerCase()
@@ -66,52 +133,6 @@ module.exports = function (eleventyConfig) {
       .replace(/^-+|-+$/g, "");
 
     return `${String(comic.number).padStart(3, "0")}-${safeTitle}`;
-  });
-
-  eleventyConfig.addFilter("assetUrl", (filename) => {
-    const ext = path.extname(filename).slice(1);
-    const cleanPath = filename.replace(/^\/+/, "");
-    const subDir = path.dirname(cleanPath);
-    const baseName = path.basename(cleanPath, `.${ext}`);
-
-    const assetDir = path.join(
-      SITE_DIR,
-      "assets",
-      ext,
-      subDir === "." ? "" : subDir,
-    );
-
-    if (isDevelopment) {
-      return `/assets/${ext}/${filename}`;
-    }
-
-    if (!fs.existsSync(assetDir)) {
-      throw new Error(`Asset directory not found: ${assetDir}`);
-    }
-
-    const match = fs
-      .readdirSync(assetDir)
-      .find(
-        (file) => file.startsWith(`${baseName}.`) && file.endsWith(`.${ext}`),
-      );
-
-    if (!match) {
-      throw new Error(`Hashed asset not found: ${filename}`);
-    }
-
-    return path.posix.join("/assets", ext, subDir === "." ? "" : subDir, match);
-  });
-
-  eleventyConfig.addFilter("assetContent", (url) => {
-    const cleanPath = url.replace(/^\/+/, "");
-
-    const filePath = path.join(SITE_DIR, cleanPath);
-
-    if (!fs.existsSync(filePath)) {
-      throw new Error(`Asset file not found: ${filePath}`);
-    }
-
-    return fs.readFileSync(filePath, "utf8");
   });
 
   eleventyConfig.setLiquidOptions({

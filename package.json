@@ -3,15 +3,13 @@
   "version": "1.0.0",
   "main": ".eleventy.js",
   "scripts": {
-    "dev": "cross-env ELEVENTY_ENV=development npm run build:css && concurrently \"npm run dev:css\" \"npm run dev:11ty\"",
-    "dev:css": "cross-env ELEVENTY_ENV=development tailwindcss -i ./src/assets/css/site.css -o ./_site/assets/css/site.css --watch",
+    "dev": "npm run dev:assets:init && concurrently \"npm run dev:assets:watch\" \"npm run dev:11ty\"",
+    "dev:assets:init": "cross-env ELEVENTY_ENV=development VITE_CLEAN_ASSETS=true vite build",
+    "dev:assets:watch": "cross-env ELEVENTY_ENV=development vite build --watch",
     "dev:11ty": "cross-env ELEVENTY_ENV=development eleventy --serve --port=3000",
-    "build": "npm run build:js && npm run build:css && eleventy && npm run minify-html",
+    "build": "vite build",
     "preview": "npm run build && serve _site -l 3000",
     "lint": "eslint .",
-    "build:js": "node scripts/build-js.js",
-    "build:css": "node scripts/build-css.js",
-    "minify-html": "node scripts/minify-html.js",
     "sync-assets": "node scripts/sync-assets.js"
   },
   "keywords": [],
@@ -25,6 +23,7 @@
     "@shopify/prettier-plugin-liquid": "^1.11.0",
     "@tailwindcss/cli": "^4.3.3",
     "@tailwindcss/postcss": "^4.3.3",
+    "@tailwindcss/vite": "^4.3.3",
     "concurrently": "^10.0.5",
     "cross-env": "^10.1.0",
     "eslint": "^10.10.0",
@@ -36,7 +35,8 @@
     "prettier": "^3.9.6",
     "serve": "^14.2.6",
     "sharp": "^0.35.4",
-    "terser": "^5.51.2"
+    "terser": "^5.51.2",
+    "vite": "^8.3.1"
   },
   "dependencies": {
     "dotenv": "^18.0.3"
