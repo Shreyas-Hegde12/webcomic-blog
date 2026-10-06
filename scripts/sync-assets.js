@@ -23,16 +23,19 @@
  * The synchronization uses CONTENT comparison rather than filesystem modification metadata
  */
 
-const sharp = require("sharp");
-const fs = require("fs");
-const path = require("path");
-const crypto = require("crypto");
+import "dotenv/config";
+import sharp from "sharp";
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
 
 // ============================================================
 // CONFIGURATION
 // ============================================================
 
-require("dotenv").config();
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 const SRC_DIR = process.env.SRC_DIR;
 const DEST_DIR = process.env.DEST_DIR;
@@ -365,24 +368,22 @@ async function processDirectory(currentSrcDir, currentDestDir) {
 }
 
 // ============================================================
-// MAIN
+// MAIN EXECUTION (TOP-LEVEL AWAIT)
 // ============================================================
 
-(async () => {
-  try {
-    if (!fs.existsSync(SRC_DIR)) {
-      console.error(`Source directory does not exist:\n${SRC_DIR}`);
-      process.exit(1);
-    }
-
-    console.log("Starting asset processing...\n");
-
-    await processDirectory(SRC_DIR, DEST_DIR);
-
-    console.log("\nAsset sync complete.");
-  } catch (err) {
-    console.error("\nAsset sync failed:");
-    console.error(err);
+try {
+  if (!fs.existsSync(SRC_DIR)) {
+    console.error(`Source directory does not exist:\n${SRC_DIR}`);
     process.exit(1);
   }
-})();
+
+  console.log("Starting asset processing...\n");
+
+  await processDirectory(SRC_DIR, DEST_DIR);
+
+  console.log("\nAsset sync complete.");
+} catch (err) {
+  console.error("\nAsset sync failed:");
+  console.error(err);
+  process.exit(1);
+}

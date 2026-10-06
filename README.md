@@ -1,3 +1,5 @@
+Sure — I'll avoid a writing block. Here is the README as plain text with the Markdown preserved:
+
 # Website
 
 Personal static website built with [Eleventy](https://www.11ty.dev/), using Liquid for templating.
@@ -6,33 +8,36 @@ The site contains webcomics, sketches, and other personal content.
 
 ## Project Structure
 
-```text
-.
-├── src/
-│   ├── content/                  # Pages and content
-│   ├── _data/                    # Site data and Eleventy collections
-│   │   ├── comics.json
-│   │   └── published-comics.js
-│   ├── _includes/                # Liquid layouts and partials
-│   └── assets/
-│       ├── css/                  # CSS source
-│       └── js/                   # JavaScript source
-├── public/                       # Static files and media
-├── scripts/
-│   └── sync-assets.js            # Media synchronization and WebP conversion
-├── .eleventy.js                  # Eleventy configuration
-├── vite.config.mjs               # Asset pipeline and build orchestration
-├── package.json
-└── README.md
-```
+    .
+    ├── src/
+    │   ├── pages/                     # Pages and content
+    │   ├── _data/                     # Site data and Eleventy collections
+    │   │   ├── comics.json
+    │   │   ├── published-comics.js
+    │   │   ├── site.json
+    │   │   └── socials.json
+    │   ├── _includes/                 # Liquid layouts and partials
+    │   └── assets/
+    │       ├── css/                   # CSS source
+    │       └── js/                    # JavaScript source
+    │           ├── layouts/
+    │           ├── pages/
+    │           └── utils/
+    ├── public/                        # Static files and media
+    ├── scripts/
+    │   └── sync-assets.js             # Media synchronization and WebP conversion
+    ├── .eleventy.js                  # Eleventy configuration
+    ├── vite.config.js                # Asset pipeline and build orchestration
+    ├── package.json
+    └── README.md
+
+All JavaScript uses ES modules (ESM) and is processed through Vite.
 
 ## Development
 
 ### Install
 
-```bash
-npm install
-```
+    npm install
 
 ### `npm run dev`
 
@@ -40,18 +45,17 @@ Starts the development server with hot reload for templates, content, CSS, JavaS
 
 * Vite watches CSS and JavaScript assets and rebuilds them when they change.
 * Tailwind processes CSS during development.
+* All JavaScript is handled as ES modules by Vite.
 * Eleventy watches site templates and content and serves the site on port `3000`.
 * Eleventy Image generates optimized responsive image variants as images are used.
 
-> Development does not apply production fingerprinting or production minification to CSS and JavaScript.
+Development does not apply production fingerprinting or production minification to CSS and JavaScript.
 
 ### `npm run sync-assets`
 
 Synchronizes artwork and other media from the configured source folders into:
 
-```text
-public/media/
-```
+    public/media/
 
 Supported images are also converted to WebP.
 
@@ -63,7 +67,7 @@ Builds the production site:
 
 * Tailwind processes CSS.
 * CSS is minified with Lightning CSS and fingerprinted.
-* Each JavaScript file is minified independently with Terser and fingerprinted.
+* JavaScript is bundled, minified, and fingerprinted through Vite.
 * A Vite manifest is generated for asset resolution.
 * Eleventy generates the site and responsive image variants.
 * Generated HTML is minified, including inline CSS.
@@ -84,9 +88,7 @@ Configured widths are `360`, `600`, and `800`, with WebP output. Generated varia
 
 A symlink is currently used:
 
-```text
-src/media -> ../public/media
-```
+    src/media -> ../public/media
 
 This is required because Eleventy Image expects image inputs under `src/`, and the image input directory cannot currently be configured for this setup.
 
@@ -94,40 +96,37 @@ This is required because Eleventy Image expects image inputs under `src/`, and t
 
 ### Development
 
-```text
-npm run dev
-    │
-    ├── Vite
-    │   ├── Tailwind → CSS
-    │   └── watch CSS/JS
-    │
-    └── Eleventy
-        ├── templates/content
-        ├── Eleventy Image
-        └── dev server
-```
+    npm run dev
+        │
+        ├── Vite
+        │   ├── Tailwind → CSS
+        │   └── watch CSS/JS
+        │       └── JavaScript → ESM
+        │
+        └── Eleventy
+            ├── templates/content
+            ├── Eleventy Image
+            └── dev server
 
 ### Production
 
-```text
-npm run build
-    │
-    ▼
-Vite
-    ├── Tailwind
-    ├── CSS minification + fingerprinting
-    ├── JS minification + fingerprinting
-    └── manifest
-          │
-          ▼
-Eleventy
-    ├── templates
-    ├── responsive images
-    └── asset resolution
-          │
-          ▼
-HTML minification
-          │
-          ▼
-_site/
-```
+    npm run build
+        │
+        ▼
+    Vite
+        ├── Tailwind
+        ├── CSS minification + fingerprinting
+        ├── JS bundling + minification + fingerprinting
+        └── manifest
+              │
+              ▼
+    Eleventy
+        ├── templates
+        ├── responsive images
+        └── asset resolution
+              │
+              ▼
+    HTML minification
+              │
+              ▼
+    _site/

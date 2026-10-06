@@ -2,6 +2,7 @@
   "name": "website",
   "version": "1.0.0",
   "main": ".eleventy.js",
+  "type": "module",
   "scripts": {
     "dev": "npm run dev:assets:init && concurrently \"npm run dev:assets:watch\" \"npm run dev:11ty\"",
     "dev:assets:init": "cross-env ELEVENTY_ENV=development VITE_CLEAN_ASSETS=true vite build",

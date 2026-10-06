@@ -1,0 +1,48 @@
+.content {
+  width: 93%;
+  max-width: 900px;
+  margin-bottom: clamp(5px, 5%, 50px);
+}
+
+.comic-card {
+  width: calc(45%);
+  max-width: 200px; /* 200px */
+  margin: min(2%, 9px);
+
+  color: var(--color-text-primary);
+}
+
+.comic-thumb {
+  aspect-ratio: 16 / 16.5;
+  width: 100%;
+  max-width: 200px;
+  border-radius: 35px;
+  height: auto;
+  filter: saturate(0.8);
+}
+
+.comic-card:hover .comic-thumb,
+.comic-card:hover .comic-title {
+  opacity: 0.75;
+}
+
+.comic-title {
+  font-family: "Open Sans", sans-serif;
+  font-weight: normal;
+  font-size: clamp(0.7rem, 3.3vw, 0.9rem);
+
+  line-height: 1.3;
+  color: currentColor;
+
+  height: auto;
+
+  padding: 1.3em 0;
+}
+
+.comic-title-inner {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}

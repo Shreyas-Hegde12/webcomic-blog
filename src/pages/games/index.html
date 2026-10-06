@@ -1,0 +1,90 @@
+---
+title: "Fun Games"
+
+layout: layouts/base.liquid
+permalink: "/games/"
+
+type: page
+image: "/media/images/stars-in-sky.webp"
+
+assets:
+  styles:
+    - "/pages/games.css"
+  scripts:
+    - "/pages/games.js"
+---
+
+<div class="content games">
+  <!-- Find the Image -->
+  <div class="game-card">
+    <h2 class="font-bold">Find the Image</h2>
+    <p>Wrong boxes can be mean !</p>
+
+    <div class="game-find-image">
+      <img
+        class="image-background aspect-square"
+        src="/media/images/stars-in-sky.webp"
+        alt="stars in sky"
+      />
+
+      <br /><br />
+
+      <div class="tiles-container grid justify-center place-items-center"></div>
+    </div>
+  </div>
+
+  <!-- Who went the fastest -->
+  <div class="game-card">
+    <h2 class="font-bold">Bet on which horse?</h2>
+    <p>One character runs like rocket!</p>
+
+    <div
+      class="game-character-betting flex flex-col justify-start items-start text-left"
+    >
+      <img
+        class="img-egg cursor-pointer"
+        src="/media/images/stickers/egg.webp"
+        alt="egg"
+        data-animation="move-egg"
+      />
+      <p>Mr. Egg</p>
+
+      <img
+        class="img-car cursor-pointer"
+        src="/media/images/car.webp"
+        alt="car"
+        data-animation="move-car"
+      />
+      <p>Police Car</p>
+
+      <img
+        class="img-frog cursor-pointer"
+        src="/media/images/frog-dead.webp"
+        alt="dead frog"
+        data-animation="move-frog"
+      />
+      <p>Cute Frog</p>
+
+      <img
+        class="aspect-square cursor-pointer"
+        src="/media/images/stickers/stars.webp"
+        alt="stars"
+        data-animation="move-stars"
+      />
+      <p>Shooting Stars</p>
+    </div>
+  </div>
+
+  <!-- Bring to the same size -->
+  <div class="game-card">
+    <h2 class="font-bold">Bring Boxes to Same Size</h2>
+    <p>Can you do it?</p>
+
+    <br /><br />
+
+    <div class="game-same-size-boxes">
+      <div id="red-box"></div>
+      <div id="blue-box"></div>
+    </div>
+  </div>
+</div>

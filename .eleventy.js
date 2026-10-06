@@ -1,14 +1,17 @@
-const fs = require("fs");
-const path = require("path");
+import fs from "node:fs";
+import path from "node:path";
 
-const { EleventyRenderPlugin } = require("@11ty/eleventy");
-const { eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
+import { EleventyRenderPlugin } from "@11ty/eleventy";
+import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 
 const SITE_DIR = path.resolve("_site");
 
 const isDevelopment = process.env.ELEVENTY_ENV === "development";
 
-const VITE_MANIFEST = path.resolve(SITE_DIR, "assets/.vite/manifest.json");
+const VITE_MANIFEST = path.resolve(
+  SITE_DIR,
+  "assets/.vite/manifest.json",
+);
 
 let viteManifestCache = null;
 
@@ -21,14 +24,16 @@ function getViteManifest() {
     throw new Error(`Vite manifest not found: ${VITE_MANIFEST}`);
   }
 
-  viteManifestCache = JSON.parse(fs.readFileSync(VITE_MANIFEST, "utf8"));
+  viteManifestCache = JSON.parse(
+    fs.readFileSync(VITE_MANIFEST, "utf8"),
+  );
 
   return viteManifestCache;
 }
 
 function normalizeAssetPath(filename) {
   return String(filename)
-    .replace(/^[/\\]+/, "")
+    .replace(/^[\\/]+/, "")
     .split(path.sep)
     .join("/");
 }
@@ -40,10 +45,11 @@ function getManifestKey(filename) {
   return path.posix.join("src/assets", ext, cleanPath);
 }
 
-module.exports = function (eleventyConfig) {
+export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("isDevelopment", isDevelopment);
 
   eleventyConfig.addPlugin(EleventyRenderPlugin);
+
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
     widths: [360, 600, 800],
     formats: ["webp"],
@@ -60,7 +66,9 @@ module.exports = function (eleventyConfig) {
       );
 
       const directory =
-        relativePath && relativePath !== "." ? relativePath + path.sep : "";
+        relativePath && relativePath !== "."
+          ? relativePath + path.sep
+          : "";
 
       return `${directory}${parsed.name}-w${width}.${format}`;
     },
@@ -98,7 +106,9 @@ module.exports = function (eleventyConfig) {
     const entry = manifest[manifestKey];
 
     if (!entry || !entry.file) {
-      throw new Error(`Vite asset not found in manifest: ${manifestKey}`);
+      throw new Error(
+        `Vite asset not found in manifest: ${manifestKey}`,
+      );
     }
 
     return path.posix.join("/assets", entry.file);
@@ -111,7 +121,10 @@ module.exports = function (eleventyConfig) {
 
     const relativePath = path.relative(SITE_DIR, filePath);
 
-    if (relativePath.startsWith("..") || path.isAbsolute(relativePath)) {
+    if (
+      relativePath.startsWith("..") ||
+      path.isAbsolute(relativePath)
+    ) {
       throw new Error(`Invalid asset path: ${url}`);
     }
 
@@ -145,4 +158,4 @@ module.exports = function (eleventyConfig) {
       output: "_site",
     },
   };
-};
+}

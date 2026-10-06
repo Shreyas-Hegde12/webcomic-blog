@@ -1,0 +1,88 @@
+---
+title: "Sketches"
+
+layout: layouts/base.liquid
+permalink: "/sketches/"
+
+type: page
+image: "/media/images/stickers/dog.webp"
+
+has_pdf: true
+
+assets:
+  styles:
+    - "/pages/sketches.css"
+  scripts:
+    - "/pages/sketches.js"
+---
+
+<button
+  class="only-desktop back-button flex-centered bg-(--color-bg-surface)"
+  data-tooltip="Back"
+  data-bottom
+  aria-label="Go back"
+>
+  <svg
+    class="back-button-icon"
+    viewBox="0 0 25 25"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <path
+      d="M3.57813 12.4981C3.5777 12.6905 3.65086 12.8831 3.79761 13.0299L9.7936 19.0301C10.0864 19.3231 10.5613 19.3233 10.8543 19.0305C11.1473 18.7377 11.1474 18.2629 10.8546 17.9699L6.13418 13.2461L20.3295 13.2461C20.7437 13.2461 21.0795 12.9103 21.0795 12.4961C21.0795 12.0819 20.7437 11.7461 20.3295 11.7461L6.14168 11.7461L10.8546 7.03016C11.1474 6.73718 11.1473 6.2623 10.8543 5.9695C10.5613 5.6767 10.0864 5.67685 9.79362 5.96984L3.84392 11.9233C3.68134 12.0609 3.57812 12.2664 3.57812 12.4961L3.57813 12.4981Z"
+    />
+  </svg>
+</button>
+
+<div class="only-desktop"><br /><br /></div>
+
+<div class="content sketches flex flex-col justify-center items-center">
+  <div class="sketch-viewer">
+    <img
+      class="sketch-cover"
+      src="/media/images/monalisa-painting.webp"
+      eleventy:sizes="90vw"
+      alt="Mona Lisa painting"
+    />
+
+    <pdf-viewer class="sketch-pdf"></pdf-viewer>
+  </div>
+
+  <div class="sketch-menu">
+    <div class="sketch-intro">
+      <h1 class="sketch-title">
+        Mona Lisa Likes <span class="hide-desktop"><br /></span>
+        my sketches
+      </h1>
+
+      <p class="sketch-subtitle">Nah, she always smiles</p>
+    </div>
+
+    <div class="sketch-tags-wrapper">
+      <div class="sketch-tags">
+        <div class="sketch-list"></div>
+      </div>
+    </div>
+
+    <div class="scroll-controls only-desktop">
+      <button
+        class="scroll-button left"
+        type="button"
+        aria-label="Scroll sketches left"
+      >
+        ←
+      </button>
+
+      <button
+        class="scroll-button right"
+        type="button"
+        aria-label="Scroll sketches right"
+      >
+        →
+      </button>
+    </div>
+  </div>
+
+  <div class="hide-desktop"><br /><br /></div>
+</div>

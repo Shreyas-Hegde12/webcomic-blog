@@ -1,0 +1,365 @@
+---
+title: "Home"
+
+layout: layouts/base.liquid
+permalink: "/"
+
+image: "/media/images/stickers/shy.webp"
+
+assets:
+  styles:
+    - "/pages/home.css"
+  scripts:
+    - "/pages/home.js"
+
+eleventyExcludeFromCollections: true
+---
+
+<!-- Carousel Background -->
+<div class="hero-background" data-bg-url="/media/images/comics-bg.webp"></div>
+
+<!-- Emoji Carousel -->
+<div class="hero-carousel flex flex-col items-center justify-center">
+  <img
+    alt="ShortComix Carousel"
+    class="hero-image w-full h-auto"
+    src="/media/images/stickers/shy.webp"
+    eleventy:ignore
+    fetchpriority="high"
+    loading="eager"
+    decoding="async"
+  />
+</div>
+
+<!-- Bottom Fade -->
+
+<div class="bottom-fade-overlay flex fixed w-full pointer-events-none"></div>
+
+<!-- Top Site Name -->
+<!-- <a href="/" aria-label="Go to homepage"
+  ><img
+    class="site-logo only-desktop squiggle"
+    src="/media/images/name.webp"
+    eleventy:widths="100,200"
+    alt=""
+/></a> -->
+
+<div class="content relative" id="comics">
+  <!--Kiddo Peek-->
+  <img
+    alt="Kiddo peeking outside"
+    class="kiddo-peek h-auto aspect-square"
+    src="/media/images/kiddo-peek-cl.webp"
+  />
+
+  <!-- Comics -->
+  <div class="featured-comics flex justify-center items-center relative">
+    <a
+      href="/comic/shooting-stars"
+      class="featured-comic text-(--color-text-primary)"
+      data-navigation-delay="800"
+    >
+      <img
+        alt="link to a comic"
+        title="Open this comic"
+        class="image-background"
+        src="/media/images/placeholder.webp"
+        eleventy:ignore
+      />
+      <p>comic</p>
+    </a>
+
+    <a
+      href="/comic/puppy-tale"
+      class="featured-comic featured-comic--secondary text-(--color-text-primary)"
+      data-navigation-delay="800"
+    >
+      <img
+        alt="link to another comic"
+        title="Open this comic"
+        class="image-background"
+        src="/media/images/placeholder.webp"
+        eleventy:ignore
+      />
+      <p>comic</p>
+    </a>
+  </div>
+
+  <!-- Animated Car on Road -->
+  <div class="car-on-road relative w-full only-mobile">
+    <div class="animated-road w-full"></div>
+
+    <img
+      alt="Police Car"
+      class="animated-car absolute h-auto"
+      src="/media/images/car-with-glow.webp"
+    />
+  </div>
+
+  <!-- Clips / TV -->
+  <div class="tv-section bg-(--color-bg-surface) w-full h-auto">
+    <div class="tv-body flex justify-center items-center">
+      <!-- TV -->
+      <div class="tv-frame h-auto flex justify-center items-center relative">
+        <div class="tv-screen-black"></div>
+        <div class="tv-screen relative h-auto">
+          <!-- First video thumbnail -->
+          <img
+            class="image-background tv-thumb"
+            src="/media/images/first-video-thumbnail.webp"
+            alt="First Video Thumbnail"
+          />
+
+          <!-- YouTube video -->
+          <iframe
+            class="tv-video relative w-full h-auto"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+            "
+            data-src="https://www.youtube-nocookie.com/embed/eRCSrBXMto0?rel=0&enablejsapi=1"
+            title="TV"
+          ></iframe>
+
+          <!-- Old-TV scan overlay -->
+          <div class="tv-overlay">
+            <div class="tv-scanline"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <div class="tv-controls relative flex flex-col">
+        <button type="button" aria-label="play video" class="tv-btn play">
+          <svg
+            class="tv-btn-icon"
+            viewBox="0 0 56 56"
+            fill="#aebddf"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M 13.0937 47.8398 C 14.0313 47.8398 14.8281 47.4648 15.7656 46.9258 L 43.0937 31.1289 C 45.0391 29.9805 45.7187 29.2305 45.7187 27.9883 C 45.7187 26.7461 45.0391 25.9961 43.0937 24.8711 L 15.7656 9.0508 C 14.8281 8.5118 14.0313 8.1602 13.0937 8.1602 C 11.3594 8.1602 10.2813 9.4727 10.2813 11.5118 L 10.2813 44.4649 C 10.2813 46.5039 11.3594 47.8398 13.0937 47.8398 Z"
+            />
+          </svg>
+
+          <span class="tv-btn-label hidden">Watch</span>
+        </button>
+
+        <button type="button" aria-label="next video" class="tv-btn next">
+          <svg
+            class="tv-btn-icon"
+            viewBox="0 0 66.307 66.307"
+            fill="#aebddf"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <g>
+              <path
+                d="M64.702,30.366L37.12,14.442c-0.995-0.574-2.221-0.574-3.217,0s-1.609,1.639-1.609,2.787v13.072L4.827,14.442
+              c-0.997-0.574-2.222-0.574-3.218,0S0,16.081,0,17.229v31.849c0,1.148,0.613,2.211,1.609,2.785c0.498,0.287,1.053,0.432,1.608,0.432
+              s1.111-0.145,1.609-0.432l27.466-15.857v13.072c0,1.148,0.612,2.211,1.608,2.785c0.498,0.287,1.055,0.432,1.609,0.432
+              s1.111-0.145,1.607-0.432l27.582-15.924c0.996-0.574,1.609-1.637,1.609-2.787C66.311,32.004,65.698,30.94,64.702,30.366z"
+              />
+            </g>
+          </svg>
+
+          <span class="tv-btn-label hidden">Change</span>
+        </button>
+      </div>
+
+      <!-- Loading animation -->
+      <div class="tv-loader flex-col">
+        <div class="tv-loader-row">
+          <div class="tv-loader-bar"></div>
+        </div>
+
+        <div class="tv-loader-row">
+          <div class="tv-loader-bar"></div>
+        </div>
+
+        <div class="tv-loader-row">
+          <div class="tv-loader-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section data-animate-vanish>
+    <div
+      class="frog-section bg-(--color-bg-surface) flex w-full h-auto justify-center items-center"
+    >
+      <div class="frog-wrapper relative">
+        <div
+          class="frog-like-button relative h-auto select-none cursor-pointer"
+        >
+          <img
+            src="/media/images/frog1.webp"
+            alt="Click to Like the page"
+            class="frog-pic relative w-full h-auto"
+          />
+        </div>
+      </div>
+
+      <!-- Text + Easter Egg -->
+      <div
+        class="frog-text-wrapper h-auto flex justify-center items-center text-center"
+      >
+        <p class="frog-text">
+          <!-- Thanks for visiting !<br> -->
+          <!-- If you enjoyed,<br />Tap the frog to like -->
+          <!-- Tap to leave a like! -->
+          Don't touch the frog!
+          <!-- How dare you visit this website ! -->
+        </p>
+
+        <!-- Easter Egg -->
+        <div class="easter justify-center items-center flex-col w-full h-auto">
+          <p class="easter-text"></p>
+
+          <audio class="easter__music" controls src=""></audio>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!--Links Table-->
+  <div class="links-table bg-(--color-bg-surface)" id="scroll-anchor">
+    <div class="links-table__inner flex flex-col">
+      <a
+        class="row hover-box text-(--color-text-primary)"
+        href="/stories/"
+        style="--img: url(&quot;/media/images/stickers/stamp.webp&quot;)"
+        data-navigation-delay="100"
+        data-add="600"
+      >
+        <div class="cell">Poems &amp; stories</div>
+        <div class="cell hide-mobile">
+          <!-- <p>Few funny stories my drunk neighbour wrote.</p> -->
+          <p>I am the voice of stupid people</p>
+        </div>
+      </a>
+      <a
+        class="row hover-box text-(--color-text-primary)"
+        href="/sketches/"
+        style="--img: url(&quot;/media/images/stickers/dog.webp&quot;)"
+        data-navigation-delay="100"
+        data-add="600"
+      >
+        <div class="cell">Sketches</div>
+        <div class="cell hide-mobile">
+          <p>I sketch my teachers in class.</p>
+        </div>
+      </a>
+      <a
+        class="row hover-box text-(--color-text-primary)"
+        href="/news/"
+        style="
+          --img: url(&quot;/media/images/stickers/scared2.webp&quot;);
+          --s: 1.3;
+        "
+        data-navigation-delay="100"
+        data-add="600"
+      >
+        <div class="cell">NewsPaper</div>
+        <div class="cell hide-mobile"><p>My newspaper my news.</p></div>
+      </a>
+    </div>
+  </div>
+
+  <!-- More Button -->
+  <div
+    class="bg-(--color-bg-surface) more-section-button only-mobile h-auto flex justify-center items-center only-mobile"
+  >
+    <svg
+      width="18px"
+      height="18px"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <path
+        d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"
+        stroke="var(--color-text-primary)"
+        stroke-width="1.5"
+      />
+    </svg>
+
+    <p>More</p>
+  </div>
+
+  <!-- More Content -->
+  <div
+    class="more-section collapsed only-mobile flex flex-col justify-center items-center"
+  >
+    <!-- Papa Coffee -->
+    <a href="/games/" data-navigation-delay="600">
+      <img
+        alt="papa coffee"
+        class="image-background papa-coffee"
+        src="/media/images/papa-coffee.webp"
+      />
+    </a>
+
+    <!-- Doom Scroll -->
+    <a href="/extras/" data-navigation-delay="600">
+      <img
+        alt="Doom scroll all comics"
+        class="doom-scroll"
+        src="/media/images/doom-scroll.webp"
+        eleventy:ignore
+      />
+    </a>
+
+    <!-- Call Ambulance -->
+    <a href="/jokes/" data-navigation-delay="600">
+      <img
+        alt="secret sketchpad"
+        class="image-background sketchpad"
+        data-gif="loading"
+        src="/media/images/call-ambulance.webp"
+      />
+    </a>
+  </div>
+
+  <!-- Coffee Cup Menu -->
+  <div class="only-desktop coffee-cup-menu fixed overflow-hidden">
+    <img
+      alt="Click to see Menu"
+      src="/media/images/coffee-cup.webp"
+      class="h-auto w-full"
+    />
+  </div>
+</div>
+
+<svg class="svg-filters" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="squigglevision2">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.01"
+        numOctaves="3"
+        result="noise"
+      >
+        <animate
+          attributeName="seed"
+          values="0;1;2;3;4"
+          dur="0.4s"
+          repeatCount="indefinite"
+        />
+      </feTurbulence>
+
+      <feDisplacementMap
+        in="SourceGraphic"
+        in2="noise"
+        scale="5"
+        xChannelSelector="R"
+        yChannelSelector="G"
+      />
+    </filter>
+  </defs>
+</svg>

@@ -1,0 +1,300 @@
+/* ==========================================================================
+   Story Book - Mobile-First Stylesheet
+   ========================================================================== */
+
+:root {
+  --locked-background: rgba(255, 255, 255, 0.8);
+  --locked-background-focus: #d1d1d1;
+  --submit-code-button-color: #f8f8f8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --locked-background: #202020; /* 1a1a1a; */
+    --locked-background-focus: #181818; /* 151515; */
+    --submit-code-button-color: #333;
+  }
+
+  .story-book .first-page {
+    filter: invert(0.95) contrast(0.9);
+  }
+}
+
+/* ==========================================================================
+   Layout & Core Containers
+   ========================================================================== */
+
+.desktop-menu {
+  display: none !important;
+}
+
+.story-book {
+  display: flex;
+  flex-direction: column;
+}
+
+.story-book .book-wrap {
+  width: 80%;
+  height: auto;
+  max-width: 400px;
+  aspect-ratio: 4 / 5.9;
+  filter: contrast(0.95);
+  transition: all 0.4s ease;
+  border-radius: 40px;
+}
+
+.story-book .book-wrap.book-opened {
+  width: 85%;
+  border-radius: 0px;
+  max-width: 400px;
+}
+
+/* ==========================================================================
+   Typography & Text Elements
+   ========================================================================== */
+
+.story-title {
+  width: 100%;
+  font-size: min(9vw, 50px);
+  font-family: "Indie Flower", sans-serif;
+  margin-top: min(14%, 100px);
+}
+
+.story-description {
+  width: 75%;
+  max-width: 400px;
+  font-size: min(4vw, 22px);
+  font-family: "Open Sans", sans-serif;
+  margin: clamp(20px, 5%, 100px) 0 clamp(20px, 25%, 100px) 0;
+}
+
+/* ==========================================================================
+   Lock Screen
+   ========================================================================== */
+
+.story-book .lock {
+  gap: 15%;
+  opacity: 0.001;
+  position: absolute;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  transition: 0.6s linear;
+  background: var(--locked-background);
+}
+
+.story-book .lock-thumbnail {
+  display: none;
+  width: 45%;
+  height: auto;
+  max-width: 400px;
+  aspect-ratio: 1 / 1;
+  filter: hue-rotate(100deg);
+  transition: opacity 0.5s linear;
+}
+
+.story-book .lock-thumbnail img {
+  width: 100%;
+  height: auto;
+  box-shadow: 0 0 70px 2px black;
+  background: var(--color-bg-primary);
+}
+
+.story-book .lock-title {
+  font-size: min(6.5vw, 34px);
+  font-family: "Indie Flower", sans-serif;
+  color: #888;
+  font-weight: bold;
+}
+
+.story-book .lock-thumbnail.see-saw-anim {
+  animation: 5s map_steer infinite;
+}
+
+.story-book .lock-thumbnail.closing-image {
+  transition: transform 1s ease !important;
+  transform: scale(0) rotate(80deg) !important;
+}
+
+/* ==========================================================================
+   Secret Map & Zoom
+   ========================================================================== */
+
+.story-book .the-map {
+  z-index: 200;
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+}
+
+.story-book .map-content {
+  aspect-ratio: 4 / 6;
+  opacity: 0;
+  transform: scale(0);
+  filter: saturate(0.8);
+  transition: transform 2s ease;
+  cursor: grab;
+}
+
+.story-book .map-content.opening-map {
+  animation: opening_map 2s 1;
+  animation-fill-mode: forwards;
+  transition: 2s ease-in-out 1;
+}
+
+.story-book .zoom-container {
+  aspect-ratio: 4 / 6;
+  background: var(--color-bg-surface);
+}
+
+.story-book .zoom-container img {
+  aspect-ratio: 4 / 6;
+  filter: saturate(0.9);
+}
+
+.lens {
+  position: absolute;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border: 0.25em solid black;
+  border-radius: 100%;
+  background-repeat: no-repeat;
+  z-index: 300;
+
+  transform-style: preserve-3d;
+}
+
+.lens::after {
+  content: "";
+  width: 17%;
+  height: 60%;
+
+  position: absolute;
+
+  bottom: -55%;
+  right: 20%;
+  transform: rotate(-15deg) translateZ(-1px);
+
+  border-radius: 0 0 30px 30px;
+  background: black;
+}
+
+/* ==========================================================================
+   Code Input Section
+   ========================================================================== */
+
+.story-book .code-section {
+  margin-top: 8%;
+  height: 60px;
+  gap: min(5%, 10px);
+}
+
+.story-book .code-input {
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  width: 70%;
+  height: calc(100% - 4px);
+  font-size: min(5vw, 25px);
+  font-family: "Open Sans", sans-serif;
+  text-align: center;
+  padding: 0% 5%;
+  border: 2px solid var(--color-text-muted);
+  outline: none;
+  border-radius: 40px;
+}
+
+.story-book .code-submit {
+  background: var(--submit-code-button-color);
+  color: var(--color-text-primary);
+  border-radius: 40px;
+  /* width: 30%; */
+  aspect-ratio: 1 / 0.7;
+  border: none;
+  font-family: "Open Sans", sans-serif;
+  font-size: min(5vw, 20px);
+  font-weight: bold;
+  padding: 0 5%;
+  outline: none;
+}
+
+/* ==========================================================================
+   Navigation Buttons
+   ========================================================================== */
+
+.back-button {
+  width: 18vw;
+  max-width: 90px;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: none;
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-size: min(8vw, 28px);
+  transition: transform 1s ease;
+  position: absolute;
+  z-index: 1001;
+  top: 5%;
+  left: 5%;
+}
+
+.back-button:hover {
+  opacity: 0.8;
+  background: var(--color-bg-surface-two);
+}
+
+.back-button svg {
+  width: 35%;
+}
+
+.back-button__path {
+  fill: var(--color-text-primary);
+  opacity: 0.65;
+}
+
+/* ==========================================================================
+   Animations & Keyframes
+   ========================================================================== */
+
+@keyframes portal_spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes opening_map {
+  to {
+    transform: scale(0.75);
+    opacity: 1;
+  }
+}
+
+@keyframes map_float {
+  0% {
+    transform: rotateZ(4deg);
+  }
+  50% {
+    transform: rotateZ(-4deg);
+  }
+  100% {
+    transform: rotateZ(4deg);
+  }
+}
+
+/* ==========================================================================
+   Responsive Overrides (Min-Width Progression)
+   ========================================================================== */
+
+/* Tablet and Desktop Screens (>= 768px) */
+@media (min-width: 768px) {
+  .story-title {
+    font-size: min(7.5vw, 50px);
+  }
+}
+
+/* Large Screens / Reset Layout Direction (>= 900px) */
+@media (min-width: 900px) {
+  .story-book {
+    flex-direction: row;
+  }
+}

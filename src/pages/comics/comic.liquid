@@ -1,0 +1,29 @@
+---
+pagination:
+  addAllPagesToCollections: true
+  data: published-comics
+  size: 1
+  alias: comic
+
+layout: layouts/post.liquid
+
+eleventyComputed:
+  title: "{{ comic.title }}"
+  image: "{{ site.url }}/media/thumbnails/{{ comic | seoImageName }}.webp"
+  description: "{{ comic.search_index }}"
+tags:
+  - comics
+
+type: comic
+permalink: "/comics/{{ comic.title | slugify }}/"
+---
+<img
+  class="image-background comic-image"
+  src="/media/comics/{{ comic | seoImageName }}.webp"
+  alt="{{ comic.search_index }}"
+  title="{{ comic.search_index }}"
+  style="aspect-ratio: {{ comic.aspect_ratio }}; "
+  fetchpriority="high"
+  loading="eager"
+  decoding="async"
+/>

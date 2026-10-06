@@ -1,0 +1,233 @@
+.sketches {
+  max-width: 1100px;
+  /* min-height: 100vh;
+    min-height: 100svh; */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.desktop-menu {
+  display: none !important;
+}
+
+/* Sketch viewer */
+
+.sketch-viewer {
+  width: 75vw;
+  height: auto;
+  aspect-ratio: 390/540;
+  max-width: 380px;
+
+  margin-top: clamp(10px, 3%, 50px);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: height 3s ease;
+}
+
+.sketch-cover {
+  width: 100%;
+  transition: transform 3s ease;
+}
+
+.sketch-pdf {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  z-index: 11;
+
+  scrollbar-width: none;
+}
+
+.sketch-pdf::-webkit-scrollbar {
+  display: none;
+}
+
+/* Sketch content */
+
+.sketch-menu {
+  width: 100%;
+  margin-top: min(10%, 60px);
+}
+
+.sketch-title {
+  width: 100%;
+  padding: 0;
+  line-height: 1.2;
+  font-family: "Acme", sans-serif;
+  font-size: min(8vw, 45px);
+}
+
+.sketch-subtitle {
+  padding-top: 5%;
+  margin-bottom: min(8%, 60px);
+  font-family: "Open Sans", sans-serif;
+  font-size: min(4.5vw, 25px);
+  font-style: italic;
+}
+
+/* Sketch tags */
+
+.sketch-tags-wrapper {
+  width: min(100%, 800px);
+  position: relative;
+  overflow: hidden;
+}
+
+.sketch-tags {
+  width: 100%;
+  position: relative;
+  overflow-x: auto;
+  overflow-y: visible;
+  padding: 2% 0;
+
+  scrollbar-width: none;
+}
+
+.sketch-tags::-webkit-scrollbar {
+  display: none;
+}
+
+.sketch-tags-wrapper::after {
+  content: "";
+  width: 50px;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(to right, transparent, var(--color-bg-primary));
+}
+
+.sketch-list {
+  width: max-content;
+  height: 100%;
+  display: flex;
+  gap: min(5%, 30px);
+  padding: 0 12% 0 8%;
+}
+
+.sketch-tag {
+  width: auto;
+  height: 100%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.4em 2em;
+  appearance: none;
+  border: none;
+  border-radius: 30vw;
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-family: "Open Sans", sans-serif;
+  font-size: min(4.2vw, 21px);
+  cursor: pointer;
+}
+
+.sketch-tag:hover {
+  opacity: 1;
+  background: var(--color-bg-surface-two);
+}
+
+.sketch-tag > span {
+  width: auto;
+  height: 30px;
+  aspect-ratio: 1 / 1;
+  margin-right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Acme", sans-serif;
+  font-size: min(4.6vw, 21px);
+  text-align: center;
+}
+
+.sketch-tag.active {
+  background: var(--color-text-primary);
+  color: var(--color-bg-primary);
+}
+
+/* Scroll controls */
+
+.scroll-controls {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-top: 35px;
+}
+
+.scroll-button {
+  width: 75px;
+  height: 75px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-bg-surface);
+  color: var(--color-text-primary);
+  font-size: 30px;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s;
+}
+
+.scroll-button:active {
+  transform: scale(0.85);
+}
+
+/* Back button */
+
+.back-button {
+  width: 18vw;
+  max-width: 90px;
+  aspect-ratio: 1 / 1;
+  position: absolute;
+  top: 5%;
+  left: 2%;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 50%;
+  color: var(--color-text-primary);
+  font-size: min(5.5vw, 25px);
+  cursor: pointer;
+}
+
+.back-button:hover {
+  opacity: 0.8;
+  background: var(--color-bg-surface-two);
+}
+
+.back-button-icon {
+  width: 35%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  fill: var(--color-text-primary);
+  opacity: 0.65;
+}
+
+@media (min-width: 768px) {
+  .sketch-viewer {
+    margin-top: 0px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .sketches {
+    width: 90%;
+    flex-direction: row;
+    gap: 5%;
+  }
+  .sketch-menu {
+    width: 50%;
+  }
+}

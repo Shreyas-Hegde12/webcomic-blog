@@ -1,26 +1,26 @@
-const js = require("@eslint/js");
-const globals = require("globals");
-const prettier = require("eslint-config-prettier");
+import js from "@eslint/js";
+import globals from "globals";
+import prettier from "eslint-config-prettier";
 
-module.exports = [
-  { ignores: ["_site/**", "node_modules/**"] },
-  js.configs.recommended,
+export default [
   {
-    files: ["scripts/**/*.js", ".eleventy.js", "eslint.config.js", "src/_data/**/*.js"],
-    languageOptions: {
-      sourceType: "commonjs",
-      globals: { ...globals.node },
-    },
+    ignores: ["_site/**", "node_modules/**"],
   },
+
+  js.configs.recommended,
+
   {
-    files: ["src/assets/js/**/*.js"],
+    files: ["**/*.js"],
     languageOptions: {
-      sourceType: "script",
+      ecmaVersion: "latest",
+      sourceType: "module",
       globals: {
         ...globals.browser,
-        domtoimage: "readonly", // third-party lib loaded via <script>
+        ...globals.node,
+        domtoimage: "readonly",
       },
     },
   },
+
   prettier,
 ];

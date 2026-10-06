@@ -1,5 +1,11 @@
 ---
 layout: layouts/base.liquid
+
+assets:
+  styles: 
+    - "/layouts/post.css"
+  scripts:
+    - "/layouts/post.js"
 ---
 {% assign currentCollection = collections.comics %}
 {% assign previousComic = currentCollection | getPreviousCollectionItem %}
@@ -19,6 +25,7 @@ layout: layouts/base.liquid
         <a
           id="prev-comic-link"
           href="{{ previousComic.url }}"
+          data-navigation-delay="600"
         >
           <img
             alt="Previous Comic"
@@ -44,6 +51,7 @@ layout: layouts/base.liquid
         <a
           id="next-comic-link"
           href="{{ nextComic.url }}"
+          data-navigation-delay="600"
         >
           <img
             alt="Next"
@@ -78,130 +86,10 @@ layout: layouts/base.liquid
   <br />
 </div>
 
-<style>
-  #comic-title {
-    margin-top: min(5%, 40px);
-    margin-bottom: min(5%, 20px);
-    font-size: 9vw;
-    font-family: 'Acme', sans-serif;
-    width: 80%;
-  }
-
-  .nav-controls {
-    max-width: 37.5rem; /* 600px */
-    gap: 5%;
-  }
-
-  .nav-button--prev,
-  .nav-button--next {
-    width: 18vw;
-    max-width: 5.9375rem; /* 95px */
-    aspect-ratio: 16 / 14;
-    position: relative;
-    top: 10px;
-    background-color: transparent;
-  }
-
-  .nav-button--prev {
-    transform: rotate(180deg);
-  }
-
-  .nav-button--random {
-    position: relative;
-    top: 10px;
-  }
-
-  .random-die-img {
-    width: 29vw;
-    max-width: 10rem; /* 160px */
-    height: auto;
-    aspect-ratio: 16 / 11;
-    padding: 0 5%;
-  }
-
-  .toggle-comments {
-    background-color: var(--color-neutral-990);
-    padding-block: min(3%, 10px);
-  }
-
-  .toggle-comments > p {
-    font-size: min(6.5vw, 30px);
-    font-family: 'Acme', sans-serif;
-  }
-
-  .comments-wrapper {
-    width: 90%;
-    max-width: 40rem; /* 650px */
-  }
-
-  .loading-cat {
-    width: min(60%, 16rem);
-  }
-
-  .animate-arrow-left {
-    animation: arrow_go_left 1.2s 1;
-  }
-
-  .animate-arrow-right {
-    animation: arrow_go_right 1.2s 1;
-  }
-
-  .animate-shake {
-    animation: shake_effect 0.45s 2;
-  }
-
-  /* Keyframe Animations */
-  @keyframes arrow_go_right {
-    10% {
-      transform: translateX(40%);
-    }
-    40% {
-      transform: translateX(0);
-    }
-  }
-
-  @keyframes arrow_go_left {
-    10% {
-      transform: rotate(180deg) translateX(40%);
-    }
-    40% {
-      transform: rotate(180deg) translateX(0);
-    }
-  }
-
-  @keyframes shake_effect {
-    0% {
-      transform: translate(0, 0) rotate(0deg);
-    }
-    10% {
-      transform: translate(-1px, -6px) rotate(-1deg);
-    }
-    15% {
-      transform: translate(-3px, 0) rotate(1deg);
-    }
-    30% {
-      transform: translate(4px, 5px) rotate(0deg);
-    }
-    40% {
-      transform: translate(1px, -1px) rotate(1deg);
-    }
-    45% {
-      transform: translate(-1px, 4px) rotate(-3deg);
-    }
-    55% {
-      transform: translate(-4px, 1px) rotate(0deg);
-    }
-    65% {
-      transform: translate(2px, 1px) rotate(-1deg);
-    }
-    70% {
-      transform: translate(-2px, -1px) rotate(1deg);
-    }
-    80% {
-      transform: translate(-1px, -1px) rotate(1deg);
-    }
-    95% {
-      transform: translate(0, 0) rotate(0deg);
-    }
-  }
-</style>
+<script type="application/json" id="comic-links-data">
+  [
+    {% for comic in collections.comics %}
+      "{{ comic.url }}"{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+</script>

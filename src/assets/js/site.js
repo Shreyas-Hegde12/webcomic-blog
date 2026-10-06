@@ -1,5 +1,5 @@
-window.theme = window.matchMedia("(prefers-color-scheme: dark)").matches;
-window.isMobile = window.innerWidth <= 650;
+import { playAnimation, navigateTo, copyToClipboard } from "./utils/helpers.js";
+import { toggleReveal, closeReveal } from "./utils/liquid-reveal-effect.js";
 
 const CUSTOM_EMOJIS = {
   shy: {
@@ -78,7 +78,8 @@ function toEmoji(container = document) {
         const img = document.createElement("img");
 
         img.src = CUSTOM_EMOJIS[name.toLowerCase()]["url"];
-        img.style.aspectRatio = CUSTOM_EMOJIS[name.toLowerCase()]["url"];
+        img.style.aspectRatio =
+          CUSTOM_EMOJIS[name.toLowerCase()]["aspectRatio"];
         img.classList.add("settings-emoji");
 
         img.alt = `emoji ${name}`;
@@ -100,183 +101,6 @@ function toEmoji(container = document) {
 }
 
 toEmoji();
-
-// Animation Liquid reveal
-const revealRegistry = new WeakMap();
-
-function liquidReveal(element, action = "toggle", options = {}) {
-  const target =
-    typeof element === "string" ? document.querySelector(element) : element;
-  if (!target) return;
-
-  // 1. Get or initialize internal state for this element
-  let state = revealRegistry.get(target);
-
-  if (!state) {
-    state = {
-      isOpen: false,
-      currentRadius: 0,
-      animationFrame: null,
-      animationId: 0,
-      config: {
-        originX: 50,
-        originY: 50,
-        speed: 1,
-        easing: (t) => t * t * (3 - 2 * t),
-      },
-    };
-
-    revealRegistry.set(target, state);
-
-    // Throttled window resize listener
-    let resizeScheduled = false;
-    window.addEventListener(
-      "resize",
-      () => {
-        if (!state.isOpen || resizeScheduled) return;
-        resizeScheduled = true;
-
-        requestAnimationFrame(() => {
-          const { maxRadius, originPxX, originPxY } = calculateGeometry(
-            target,
-            state.config.originX,
-            state.config.originY,
-          );
-          applyStyles(target, state, maxRadius, originPxX, originPxY);
-          resizeScheduled = false;
-        });
-      },
-      { passive: true },
-    );
-  }
-
-  // 2. Update runtime configuration options
-  state.config = { ...state.config, ...options };
-
-  // 3. Geometry Calculator
-  function calculateGeometry(el, originX, originY) {
-    const rect = el.getBoundingClientRect();
-    const width = rect.width;
-    const height = rect.height;
-
-    const originPxX = width * (originX / 100);
-    const originPxY = height * (originY / 100);
-
-    const distTopLeft = Math.hypot(originPxX, originPxY);
-    const distTopRight = Math.hypot(width - originPxX, originPxY);
-    const distBottomLeft = Math.hypot(originPxX, height - originPxY);
-    const distBottomRight = Math.hypot(width - originPxX, height - originPxY);
-
-    // Safety buffer (+10px) guarantees corner coverage on wide/high-DPI screens
-    const maxRadius =
-      Math.ceil(
-        Math.max(distTopLeft, distTopRight, distBottomLeft, distBottomRight),
-      ) + 10;
-
-    return { originPxX, originPxY, maxRadius };
-  }
-
-  // 4. Style Applicator
-  function applyStyles(el, currentState, radius, originPxX, originPxY) {
-    currentState.currentRadius = radius;
-    el.style.setProperty("--origin-x-px", `${originPxX}px`);
-    el.style.setProperty("--origin-y-px", `${originPxY}px`);
-    el.style.setProperty("--reveal-radius", `${radius}px`);
-  }
-
-  // 5. Determine Target State
-  const shouldOpen = action === "toggle" ? !state.isOpen : action === "open";
-
-  // Guard clause: avoid re-animating if already in target state (except toggle)
-  if (state.isOpen === shouldOpen && action !== "toggle") return;
-
-  state.isOpen = shouldOpen;
-
-  // 6. Setup layout state
-  target.classList.add("open");
-  if (shouldOpen) {
-    document.body.style.overflow = "hidden";
-  }
-
-  const { originPxX, originPxY, maxRadius } = calculateGeometry(
-    target,
-    state.config.originX,
-    state.config.originY,
-  );
-
-  // Accessibility check for reduced motion
-  const prefersReducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)",
-  ).matches;
-  if (prefersReducedMotion) {
-    applyStyles(
-      target,
-      state,
-      shouldOpen ? maxRadius : 0,
-      originPxX,
-      originPxY,
-    );
-    if (!shouldOpen) {
-      target.classList.remove("open");
-      document.body.style.overflow = "";
-    }
-    return;
-  }
-
-  // 7. Animation Loop
-  cancelAnimationFrame(state.animationFrame);
-  const currentAnimationId = ++state.animationId;
-
-  const startRadius = state.currentRadius;
-  const targetRadius = shouldOpen ? maxRadius : 0;
-  const distance = Math.abs(targetRadius - startRadius);
-
-  const duration = Math.max(
-    400,
-    Math.min(850, (distance * 1.35) / state.config.speed),
-  );
-  const startTime = performance.now();
-
-  function frame(now) {
-    if (state.animationId !== currentAnimationId) return;
-
-    const elapsed = now - startTime;
-    let progress = Math.min(elapsed / duration, 1);
-    progress = state.config.easing(progress);
-
-    const radius = startRadius + (targetRadius - startRadius) * progress;
-    applyStyles(target, state, radius, originPxX, originPxY);
-
-    if (progress < 1) {
-      state.animationFrame = requestAnimationFrame(frame);
-    } else {
-      applyStyles(target, state, targetRadius, originPxX, originPxY);
-
-      if (!shouldOpen) {
-        target.classList.remove("open");
-        document.body.style.overflow = "";
-      }
-    }
-  }
-
-  state.animationFrame = requestAnimationFrame(frame);
-}
-
-/* =========================================================
-   Public Utility API Functions
-   ========================================================= */
-
-function toggleReveal(element, options) {
-  liquidReveal(element, "toggle", options);
-}
-
-function openReveal(element, options) {
-  liquidReveal(element, "open", options);
-}
-
-function closeReveal(element, options) {
-  liquidReveal(element, "close", options);
-}
 
 // hide selective items of menu based on screen aspect ratio
 function updateMenuLayout() {
@@ -300,133 +124,6 @@ function updateMenuLayout() {
 }
 updateMenuLayout();
 window.addEventListener("resize", updateMenuLayout, { passive: true });
-
-// Delay
-function sleep(ms) {
-  return new Promise((resolve) => setTimeout(resolve, ms));
-}
-
-// Load a script
-function loadScript(src) {
-  return new Promise((resolve, reject) => {
-    const script = document.createElement("script");
-
-    script.src = src;
-    script.onload = resolve;
-    script.onerror = reject;
-
-    document.head.appendChild(script);
-  });
-}
-
-// Navigate after a delay
-function navigateTo(url, ms, target = "") {
-  sleep(ms).then(() => {
-    if (target === "_blank") {
-      window.open(url, "_blank");
-    } else {
-      window.location.href = url;
-    }
-  });
-}
-
-// Apply and remove animation class
-function playAnimation(applyTo, animationClass) {
-  const el =
-    applyTo instanceof Element ? applyTo : document.querySelector(applyTo);
-
-  if (!el) return;
-
-  el.classList.remove(animationClass);
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      el.classList.add(animationClass);
-
-      el.addEventListener(
-        "animationend",
-        () => {
-          el.classList.remove(animationClass);
-        },
-        { once: true },
-      );
-    });
-  });
-}
-
-// Copy to clipboard
-function copyToClipboard(text) {
-  if (text === "copyURL") text = window.location.href;
-  navigator.clipboard.writeText(text);
-}
-
-// Navigate to the previous page
-function navigateToPreviousPage() {
-  const referrer = document.referrer;
-
-  const sameSite =
-    referrer && new URL(referrer).origin === window.location.origin;
-
-  sleep(700).then(() => {
-    if (sameSite && referrer !== window.location.href) {
-      window.location.href = referrer;
-    } else {
-      window.location.href = "/";
-    }
-  });
-}
-
-function handleBackButtonClick(button) {
-  navigator.vibrate?.(15);
-  button.classList.remove("tooltip");
-  playAnimation(button, "animate-soft-touch");
-  navigateToPreviousPage();
-}
-
-// Preload an image
-function preloadImage(url) {
-  const link = document.createElement("link");
-
-  link.href = url;
-  link.rel = "preload";
-  link.as = "image";
-
-  document.head.appendChild(link);
-}
-
-// Download a file
-async function downloadFile(resource) {
-  const response = await fetch(resource);
-
-  if (!response.ok) {
-    throw new Error(`Download failed: ${response.status}`);
-  }
-
-  const blob = await response.blob();
-  const url = URL.createObjectURL(blob);
-
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = "downloaded-file"; // important
-  document.body.appendChild(link);
-
-  link.click();
-
-  link.remove();
-  URL.revokeObjectURL(url);
-}
-
-// helper to save discovered easter eggs in local
-function setDiscoveredEgg(index, imgUrl) {
-  const STORAGE_KEY = "easter_cards";
-  const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]").filter(
-    (e) => e.index !== index,
-  );
-
-  stored.push({ index, img: imgUrl, download: imgUrl });
-
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
-}
 
 // Search elements
 const searchBar = document.querySelector(".search");
@@ -690,12 +387,13 @@ function showSearchResults(searchResults) {
     const thumbnail = result.thumbnail;
 
     const matchedTagHTML = result.matchedTag
-      ? `<p class="matched-tag" style="font-size: min(3.5vw,18px); opacity:0.8;"># ${result.matchedTag}</p>`
+      ? `<p class="matched-tag" style="font-size: min(3.5vw,18px); opacity:0.6;">${result.matchedTag}</p>`
       : "";
 
     const comicHTML = `
 			<a class="search-result flex justify-start items-center"
 				href="${link}"
+        data-navigation-delay="800"
 			>
 				<div class="search-result__thumbnail">
           <img
@@ -717,12 +415,8 @@ function showSearchResults(searchResults) {
     const searchResult = event.target.closest(".search-result");
 
     if (!searchResult) return;
-    event.preventDefault();
-
-    const link = searchResult.getAttribute("href");
 
     playAnimation(searchResult, "animate-soft-touch");
-    navigateTo(link, 1100);
   });
 }
 
@@ -772,12 +466,42 @@ document.querySelectorAll("[data-action]").forEach((element) => {
   }
 });
 
-document.querySelectorAll("[data-social-navigation]").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
+document.body.addEventListener("click", (event) => {
+  const link = event.target.closest("[data-navigation-delay]");
+  if (!link) return;
 
-    const url = link.dataset.socialNavigation;
+  event.preventDefault();
 
-    navigateTo(url, 600, "_blank");
-  });
+  const url = link.getAttribute("href") || link.dataset.navigation || "/";
+  const target = link.getAttribute("target");
+
+  let delay = Number(link.dataset.navigationDelay);
+
+  if (screen.width < 768) delay += Number(link.dataset.add || 0);
+
+  navigateTo(url, delay, target);
 });
+
+document.body.addEventListener(
+  "click",
+  (event) => {
+    const element = event.target.closest("[data-clipboard-copy]");
+    if (!element) return;
+
+    // Prevent both default navigation AND mailto protocol triggering
+    event.preventDefault();
+    event.stopPropagation();
+
+    const text = element.dataset.clipboardCopy || " ";
+    copyToClipboard(text);
+
+    element.setAttribute("data-tooltip", "Copied!");
+    element.setAttribute("data-top", "");
+
+    clearTimeout(element._tooltipTimeout);
+    // element._tooltipTimeout = setTimeout(() => {
+    //   element.setAttribute("data-tooltip", "Click to copy");
+    // }, 2000);
+  },
+  true, // <-- Setting capture to true intercepts before default protocol handling
+);

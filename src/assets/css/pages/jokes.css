@@ -1,0 +1,73 @@
+.this-is-fine {
+  width: 80%;
+  height: auto;
+  aspect-ratio: 16 / 9.5;
+  max-width: 500px;
+}
+
+.joke-card {
+  width: 80%;
+  height: auto;
+  position: relative;
+  border: #111111;
+  max-width: 500px !important;
+  background: var(--color-bg-surface);
+}
+
+.joke-card p {
+  font-size: min(5vw, 26px);
+  margin-top: 20px;
+  width: 80%;
+  max-width: 550px;
+  height: auto;
+  font-family: "Open Sans", sans-serif;
+  padding: 25px 0;
+}
+
+.note {
+  margin: 2%;
+  width: 75%;
+  max-width: 500px;
+  font-family: "Open Sans", sans-serif;
+  padding: 5px;
+  font-size: min(4.2vw, 18px);
+}
+
+.mobile-headr,
+.desktop-men {
+  display: none !important;
+}
+
+.joke-card:last-of-type {
+  background-color: black !important;
+  color: white !important;
+}
+
+#bee::before {
+  content: "";
+  width: min(45%, 180px);
+  height: auto;
+  aspect-ratio: 2 / 1;
+  background: url("/media/images/bee-path.webp") no-repeat center/cover;
+  position: absolute;
+  bottom: -10%;
+  right: -10%;
+  z-index: 10;
+  display: inline-block;
+}
+
+#electric::before {
+  content: "😲";
+  font-size: 7vw;
+  padding: 5%;
+  border-radius: 50%;
+  box-shadow: 0 0 50px 10px var(--clr-bg);
+  background: var(--clr-bg);
+  transform: rotate(-20deg);
+  aspect-ratio: 1 / 1;
+  position: absolute;
+  bottom: -10%;
+  left: -5%;
+  z-index: 10;
+  display: none;
+}

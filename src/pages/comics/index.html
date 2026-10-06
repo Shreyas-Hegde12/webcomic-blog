@@ -1,0 +1,37 @@
+---
+title: "Comic List"
+
+layout: layouts/base.liquid
+permalink: "/comics/"
+
+type: page
+image: "/media/images/see-my-comic.webp"
+
+assets:
+  styles:
+    - "/pages/comics.css"
+  scripts:
+    - "/pages/comics.js"
+---
+
+<div class="content flex flex-wrap justify-center mx-auto">
+  {% for post in collections.comics reversed %}
+  <a
+    href="{{post.url}}"
+    data-navigation-delay="500"
+    class="comic-card flex flex-col items-center no-underline uppercase"
+  >
+    <img
+      class="image-background comic-thumb transition-opacity duration-200 ease-in-out"
+      src="/media/thumbnails/{{ post.data.comic | seoImageName }}.webp"
+      alt="{{ post.data.title }}"
+      title="{{ post.data.title }}"
+    />
+    <span
+      class="comic-title w-full flex items-center justify-center text-center"
+    >
+      <span class="comic-title-inner">{{ post.data.title }}</span>
+    </span>
+  </a>
+  {% endfor %}
+</div>
