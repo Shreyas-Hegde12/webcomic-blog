@@ -25,6 +25,14 @@ const DOM = {
 };
 
 let scrollAnimation;
+let scrollVelocity = 0;
+let isPointerDown = false;
+
+const SCROLL_ACCELERATION = 0.35;
+const MAX_SCROLL_SPEED = 8;
+const FRICTION = 0.95;
+const MIN_VELOCITY = 0.1;
+
 let isFirstSketch = true;
 
 DOM.backButton.addEventListener("click", () => {
@@ -82,10 +90,24 @@ DOM.sketchList.addEventListener("click", (event) => {
 });
 
 function startScroll(direction) {
-  stopScroll();
+  isPointerDown = true;
+
+  cancelAnimationFrame(scrollAnimation);
 
   const scroll = () => {
-    DOM.sketchTags.scrollLeft += direction * 3;
+    if (!isPointerDown) {
+      return;
+    }
+
+    scrollVelocity += direction * SCROLL_ACCELERATION;
+
+    scrollVelocity = Math.max(
+      -MAX_SCROLL_SPEED,
+      Math.min(MAX_SCROLL_SPEED, scrollVelocity),
+    );
+
+    DOM.sketchTags.scrollLeft += scrollVelocity;
+
     scrollAnimation = requestAnimationFrame(scroll);
   };
 
@@ -93,23 +115,39 @@ function startScroll(direction) {
 }
 
 function stopScroll() {
+  isPointerDown = false;
+
   cancelAnimationFrame(scrollAnimation);
-  scrollAnimation = null;
+
+  const momentum = () => {
+    DOM.sketchTags.scrollLeft += scrollVelocity;
+
+    scrollVelocity *= FRICTION;
+
+    if (Math.abs(scrollVelocity) < MIN_VELOCITY) {
+      scrollVelocity = 0;
+      scrollAnimation = null;
+      return;
+    }
+
+    scrollAnimation = requestAnimationFrame(momentum);
+  };
+
+  scrollAnimation = requestAnimationFrame(momentum);
 }
 
-DOM.leftScrollButton.addEventListener("pointerdown", () => {
+DOM.leftScrollButton.addEventListener("pointerdown", (event) => {
+  event.currentTarget.setPointerCapture(event.pointerId);
   startScroll(-1);
 });
 
-DOM.rightScrollButton.addEventListener("pointerdown", () => {
+DOM.rightScrollButton.addEventListener("pointerdown", (event) => {
+  event.currentTarget.setPointerCapture(event.pointerId);
   startScroll(1);
 });
 
 DOM.leftScrollButton.addEventListener("pointerup", stopScroll);
 DOM.rightScrollButton.addEventListener("pointerup", stopScroll);
-
-DOM.leftScrollButton.addEventListener("pointerleave", stopScroll);
-DOM.rightScrollButton.addEventListener("pointerleave", stopScroll);
 
 DOM.leftScrollButton.addEventListener("pointercancel", stopScroll);
 DOM.rightScrollButton.addEventListener("pointercancel", stopScroll);

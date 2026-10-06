@@ -42,7 +42,7 @@ function createCard(index, discoveredMap) {
   const closeButton = document.querySelector(".close-button");
 
   const card = document.createElement("div");
-  card.classList.add("card", "bg-(--color-bg-muted)");
+  card.classList.add("card", "bg-(--color-bg-surface)");
 
   const entry = discoveredMap.get(index);
 

@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
           top: "45%",
           left: "7%",
 
-          size: "65px",
+          size: "min(6vw, 65px)",
 
           animation: "float",
           filter: "squigglevision",
@@ -62,7 +62,7 @@ document.addEventListener("DOMContentLoaded", () => {
           top: "10%",
           left: "80%",
 
-          size: "115px",
+          size: "min(10vw, 100px)",
 
           animation: "spring",
           filter: "squigglevision",
@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
           top: "4%",
           left: "5%",
 
-          size: "100px",
+          size: "clamp(75px, 7.5vw, 100px)",
 
           animation: "float",
 
@@ -94,7 +94,7 @@ document.addEventListener("DOMContentLoaded", () => {
           top: "15%",
           left: "18%",
 
-          size: "130px",
+          size: "clamp(70px, 8vw, 130px)",
 
           animation: "hover",
 
@@ -108,7 +108,7 @@ document.addEventListener("DOMContentLoaded", () => {
           top: "40%",
           left: "8%",
 
-          size: "95px",
+          size: "clamp(70px, 7vw, 95px)",
 
           animation: "spring",
 
@@ -121,7 +121,7 @@ document.addEventListener("DOMContentLoaded", () => {
           top: "20%",
           left: "85%",
 
-          size: "105px",
+          size: "clamp(85px, 10vw, 105px)",
 
           animation: "spin",
 
@@ -171,7 +171,7 @@ document.addEventListener("DOMContentLoaded", () => {
           top: "5%",
           left: "3%",
 
-          size: "150px",
+          size: "min(13vw, 150px)",
 
           animation: "float",
 
@@ -184,7 +184,7 @@ document.addEventListener("DOMContentLoaded", () => {
           top: "10%",
           left: "18%",
 
-          size: "150px",
+          size: "min(13vw, 150px)",
 
           animation: "hover",
 
@@ -197,7 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
           top: "40%",
           left: "7%",
 
-          size: "140px",
+          size: "min(13vw, 140px)",
 
           animation: "hover",
 
@@ -211,7 +211,7 @@ document.addEventListener("DOMContentLoaded", () => {
           top: "5%",
           left: "80%",
 
-          size: "130px",
+          size: "min(12vw, 130px)",
 
           animation: "spring",
 
@@ -404,10 +404,6 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderStickers(stickersData, animate = true) {
     const isMobile = window.innerWidth <= 768;
 
-    /*
-      Remove previous stickers.
-    */
-
     const oldStickers = stickersContainer.querySelectorAll(".sticker-wrapper");
 
     oldStickers.forEach((sticker) => {
@@ -446,11 +442,13 @@ document.addEventListener("DOMContentLoaded", () => {
         wrapper.style.top = data.top;
 
         wrapper.style.left = data.left;
+
+        wrapper.style.width = data.size || "80px";
+
+        wrapper.style.height = data.size || "80px";
+      } else {
+        wrapper.classList.add("flex-row");
       }
-
-      wrapper.style.width = data.size || "80px";
-
-      wrapper.style.height = data.size || "80px";
 
       if (Array.isArray(data.hide)) {
         data.hide.forEach((device) => {
@@ -494,6 +492,7 @@ document.addEventListener("DOMContentLoaded", () => {
         content.classList.add(`anim-${data.animation}`);
       }
 
+      
       wrapper.appendChild(content);
 
       stickersContainer.appendChild(wrapper);
@@ -701,7 +700,7 @@ document.addEventListener("DOMContentLoaded", () => {
      INITIALIZATION
      ======================================================= */
 
-  updateState(0, false);
+  updateState(0, true);
 });
 
 /* =========================================================
@@ -1198,13 +1197,13 @@ function hideCollector() {
       collector.state.opacity = 0;
       collector.state.nameOpacity = 0;
 
-      document.getElementById("gallery").classList.remove("collector-active");
-
       collector.frame = null;
       collector.hideTimer = null;
 
       renderCollector();
     }, 500);
+
+    document.getElementById("gallery").classList.remove("collector-active");
   }
 
   collector.frame = requestAnimationFrame(hide);

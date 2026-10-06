@@ -18,7 +18,7 @@ js_path: "games.js"
 
     <div class="game-find-image">
       <img
-        class="back img-stars-sky"
+        class="image-background aspect-square"
         src="/media/images/stars-in-sky.webp"
         alt="stars in sky"
       />
@@ -34,10 +34,12 @@ js_path: "games.js"
     <h2 class="font-bold">Bet on which horse?</h2>
     <p>One character runs like rocket!</p>
 
-    <div class="game-character-betting flex flex-col justify-start items-start">
+    <div
+      class="game-character-betting flex flex-col justify-start items-start text-left"
+    >
       <img
         class="img-egg cursor-pointer"
-        src="/media/images/egg.webp"
+        src="/media/images/stickers/egg.webp"
         alt="egg"
         data-animation="move-egg"
       />
@@ -52,7 +54,7 @@ js_path: "games.js"
       <p>Police Car</p>
 
       <img
-        class="img-frog-stars cursor-pointer"
+        class="img-frog cursor-pointer"
         src="/media/images/frog-dead.webp"
         alt="dead frog"
         data-animation="move-frog"
@@ -60,8 +62,8 @@ js_path: "games.js"
       <p>Cute Frog</p>
 
       <img
-        class="img-frog-stars cursor-pointer"
-        src="/media/images/stars.webp"
+        class="aspect-square cursor-pointer"
+        src="/media/images/stickers/stars.webp"
         alt="stars"
         data-animation="move-stars"
       />
@@ -84,10 +86,9 @@ js_path: "games.js"
 </div>
 
 <style>
-
   /* Structural Containers */
   .games {
-    width: 95%;
+    width: 90%;
     max-width: 550px;
   }
 
@@ -97,37 +98,20 @@ js_path: "games.js"
   }
 
   .game-card h2 {
-    font-family: open sans;
+    font-family: "Open Sans", sans-serif;
     width: 90%;
     font-size: min(8vw, 40px);
     padding: 0 0 min(3%, 12px) 0;
   }
 
   .game-card p {
-    font-family: open sans;
+    font-family: "Open Sans", sans-serif;
     font-size: min(5vw, 18px);
     margin-bottom: min(5%, 50px);
   }
 
-  /* Images & Arbitrary Dimensions */
-  .img-stars-sky {
-    width: 90%;
-    aspect-ratio: 1 / 1;
-  }
-
-  .img-egg {
-    aspect-ratio: 17.5 / 16;
-    height: min(30vw, 150px);
-    max-height: 150px;
-  }
-
-  .img-car {
-    max-height: 7.5rem;
-  }
-
-  .img-frog-stars {
-    aspect-ratio: 16.2 / 16;
-    height: min(35vw, 180px);
+  .game-find-image img {
+    width: min(95%, 500px);
   }
 
   /* Game - Find Image */
@@ -145,6 +129,7 @@ js_path: "games.js"
     aspect-ratio: 1 / 1;
     max-width: 300px;
     perspective: 1000px;
+    -webkit-perspective: 1000px;
     cursor: pointer;
   }
 
@@ -153,39 +138,70 @@ js_path: "games.js"
     width: 100%;
     height: 100%;
     text-align: center;
-    transition: transform 0.6s;
+    transition: transform 0.6s ease-in-out;
+    -webkit-transition: -webkit-transform 0.6s ease-in-out;
     transform-style: preserve-3d;
+    -webkit-transform-style: preserve-3d;
   }
 
   .rotate > .tile-inner {
     transform: rotateY(180deg);
+    -webkit-transform: rotateY(180deg);
   }
 
   .tile-front,
   .tile-back {
     position: absolute;
+    top: 0;
+    left: 0;
     width: 100%;
     height: 100%;
+
     backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+
     display: flex;
     justify-content: center;
     align-items: center;
+
+    /* Transition visibility strictly at the halfway point (0.3s) of the 0.6s turn */
+    transition: visibility 0s 0.3s;
+    -webkit-transition: visibility 0s 0.3s;
   }
 
   .tile-front {
     background-color: var(--gray-bg-element);
+    z-index: 2;
+    transform: rotateY(0deg) translateZ(1px);
+    -webkit-transform: rotateY(0deg) translateZ(1px);
   }
 
   .tile-back {
     background-color: var(--gray-bg-element);
     color: white;
-    transform: rotateY(180deg);
+    z-index: 1;
+    transform: rotateY(180deg) translateZ(1px);
+    -webkit-transform: rotateY(180deg) translateZ(1px);
+    visibility: hidden;
+  }
+
+  /* Smooth transition triggers */
+  .rotate .tile-front {
+    visibility: hidden;
+  }
+
+  .rotate .tile-back {
+    visibility: visible;
   }
 
   .tile img {
     width: 100% !important;
     height: auto;
+    object-fit: cover;
     aspect-ratio: 1 / 1;
+    display: block;
+
+    pointer-events: none;
   }
 
   /* Game - Character Betting */
@@ -194,7 +210,7 @@ js_path: "games.js"
   }
 
   .game-character-betting p {
-    font-family: open sans;
+    font-family: "Open Sans", sans-serif;
     font-size: min(4.5vw, 20px);
     margin-left: min(4%, 40px);
     margin-bottom: 40px;
@@ -202,8 +218,22 @@ js_path: "games.js"
 
   .game-character-betting img {
     width: auto;
+    height: clamp(20px, 25vw, 140px);
     margin: min(5%, 20px) 0;
     transition: transform ease;
+  }
+
+  .img-egg {
+    aspect-ratio: 20 / 17;
+  }
+
+  .img-car {
+    aspect-ratio: 200 / 91;
+  }
+
+  .img-frog {
+    aspect-ratio: 1;
+    height: clamp(20px, 32vw, 140px)!important;
   }
 
   .move-egg {

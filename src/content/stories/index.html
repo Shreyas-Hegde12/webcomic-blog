@@ -5,7 +5,7 @@ layout: layouts/base.liquid
 permalink: "/stories/"
 
 type: page
-image: "/media/images/book.webp"
+image: "/media/images/papa-coffee.webp"
 
 has_pdf: true
 js_path: "stories.js"
@@ -13,7 +13,7 @@ js_path: "stories.js"
 
 <!-- Back button -->
 <button
-  class="hide-mobile back-button tooltip flex justify-center items-center h-auto cursor-pointer aspect-square"
+  class="only-desktop back-button tooltip flex justify-center items-center h-auto cursor-pointer aspect-square"
   data-tool-desc="Back"
   data-position="bottom"
   aria-label="Go back"
@@ -40,11 +40,11 @@ js_path: "stories.js"
   <!-- Book -->
   <div class="book-wrap overflow-hidden relative select-none">
     <!-- PDF -->
-    <img
+    <!-- <img
       src="/media/images/book-first-page.webp"
       class="image-background first-page hidden"
-      alt="book first page"
-    />
+      alt="book first page" eleventy:ignore
+    /> -->
     <pdf-viewer class="w-full h-full"></pdf-viewer>
 
     <!-- Lock screen -->
@@ -69,10 +69,10 @@ js_path: "stories.js"
             src="/media/images/map1.webp"
             data-src="/media/images/map2.webp"
             alt="map"
-            class="w-full h-auto"
+            class="w-full h-auto image-background"
           />
 
-          <div class="lens"></div>
+          <!-- <div class="lens"></div> -->
         </div>
 
         <!-- Code box -->
@@ -85,7 +85,7 @@ js_path: "stories.js"
           />
 
           <button class="code-submit h-full cursor-pointer" type="submit">
-            Enter
+            Try
           </button>
         </form>
       </div>
@@ -108,19 +108,19 @@ js_path: "stories.js"
 
 <style>
   /* ==========================================================================
-     Story Book
-     ========================================================================== */
+   Story Book - Mobile-First Stylesheet
+   ========================================================================== */
 
   :root {
     --locked-background: rgba(255, 255, 255, 0.8);
-    --locked-background-focus: rgba(22, 22, 22, 0.2);
+    --locked-background-focus: #d1d1d1;
     --submit-code-button-color: #f8f8f8;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
       --locked-background: #202020;
-      --locked-background-focus: #151515;
+      --locked-background-focus: #111;
       --submit-code-button-color: #333;
     }
 
@@ -129,17 +129,18 @@ js_path: "stories.js"
     }
   }
 
-  ::-webkit-scrollbar {
-    display: none !important;
-  }
+  /* ==========================================================================
+   Layout & Core Containers
+   ========================================================================== */
 
   .desktop-menu {
     display: none !important;
   }
 
-  /* ==========================================================================
-     Book
-     ========================================================================== */
+  .story-book {
+    display: flex;
+    flex-direction: column;
+  }
 
   .story-book .book-wrap {
     width: 80%;
@@ -157,8 +158,27 @@ js_path: "stories.js"
   }
 
   /* ==========================================================================
-     Lock Screen
-     ========================================================================== */
+   Typography & Text Elements
+   ========================================================================== */
+
+  .story-title {
+    width: 100%;
+    font-size: min(9vw, 50px);
+    font-family: "Indie Flower", sans-serif;
+    margin-top: min(14%, 100px);
+  }
+
+  .story-description {
+    width: 75%;
+    max-width: 400px;
+    font-size: min(4vw, 22px);
+    font-family: "Open Sans", sans-serif;
+    margin: clamp(20px, 5%, 100px) 0 clamp(20px, 25%, 100px) 0;
+  }
+
+  /* ==========================================================================
+   Lock Screen
+   ========================================================================== */
 
   .story-book .lock {
     gap: 15%;
@@ -190,7 +210,7 @@ js_path: "stories.js"
 
   .story-book .lock-title {
     font-size: min(6.5vw, 34px);
-    font-family: indie flower;
+    font-family: "Indie Flower", sans-serif;
     color: #888;
     font-weight: bold;
   }
@@ -205,8 +225,8 @@ js_path: "stories.js"
   }
 
   /* ==========================================================================
-     Secret Map
-     ========================================================================== */
+   Secret Map & Zoom
+   ========================================================================== */
 
   .story-book .the-map {
     z-index: 200;
@@ -225,13 +245,15 @@ js_path: "stories.js"
     cursor: grab;
   }
 
-  /* ==========================================================================
-     Map Zoom
-     ========================================================================== */
+  .story-book .map-content.opening-map {
+    animation: opening_map 2s 1;
+    animation-fill-mode: forwards;
+    transition: 2s ease-in-out 1;
+  }
 
   .story-book .zoom-container {
     aspect-ratio: 4 / 6;
-    background: var(--color-bg-muted);
+    background: var(--color-bg-surface);
   }
 
   .story-book .zoom-container img {
@@ -239,25 +261,40 @@ js_path: "stories.js"
     filter: saturate(0.9);
   }
 
-  .story-book .lens {
+  .lens {
     position: absolute;
     height: auto;
     aspect-ratio: 1 / 1;
-    border: 5px solid black;
+    border: 0.25em solid black;
     border-radius: 100%;
     background-repeat: no-repeat;
     z-index: 300;
+    /* width: 40%;
+    top: 55%;
+    left: 70%;
+    background-position: 92% 67%; */
+
+    transform-style: preserve-3d;
   }
 
-  .story-book .map-content.opening-map {
-    animation: opening_map 2s 1;
-    animation-fill-mode: forwards;
-    transition: 2s ease-in-out 1;
+  .lens::after {
+    content: "";
+    width: 17%;
+    height: 60%;
+
+    position: absolute;
+
+    bottom: -55%;
+    right: 20%;
+    transform: rotate(-15deg) translateZ(-1px);
+
+    border-radius: 0 0 30px 30px;
+    background: black;
   }
 
   /* ==========================================================================
-     Code Input
-     ========================================================================== */
+   Code Input Section
+   ========================================================================== */
 
   .story-book .code-section {
     margin-top: 8%;
@@ -271,7 +308,7 @@ js_path: "stories.js"
     width: 70%;
     height: calc(100% - 4px);
     font-size: min(5vw, 25px);
-    font-family: open sans;
+    font-family: "Open Sans", sans-serif;
     text-align: center;
     padding: 0% 5%;
     border: 2px solid var(--color-text-muted);
@@ -283,51 +320,19 @@ js_path: "stories.js"
     background: var(--submit-code-button-color);
     color: var(--color-text-primary);
     border-radius: 40px;
-    width: 30%;
+    /* width: 30%; */
     aspect-ratio: 1 / 0.7;
     border: none;
-    font-family: open sans;
-    font-size: min(5vw, 25px);
-    font-weight: normal;
+    font-family: "Open Sans", sans-serif;
+    font-size: min(5vw, 20px);
+    font-weight: bold;
     padding: 0 5%;
     outline: none;
   }
 
   /* ==========================================================================
-     Text
-     ========================================================================== */
-
-  .story-title {
-    width: 100%;
-    font-size: min(9vw, 50px);
-    font-family: "indie flower";
-    margin-top: min(14%, 100px);
-  }
-
-  .story-description {
-    width: 75%;
-    max-width: 400px;
-    font-size: min(4.5vw, 22px);
-    font-family: "open sans";
-    margin: clamp(20px, 5%, 100px) 0;
-  }
-
-  /* Desktop Overrides */
-  @media (min-width: 768px) {
-    .story-title {
-      font-size: min(7.5vw, 50px);
-    }
-
-    .story-description {
-      width: 78%;
-      font-size: min(5vw, 22px);
-      margin: min(10%, 50px) 0 0 0;
-    }
-  }
-
-  /* ==========================================================================
-     Back Button
-     ========================================================================== */
+   Navigation Buttons
+   ========================================================================== */
 
   .back-button {
     width: 18vw;
@@ -335,7 +340,7 @@ js_path: "stories.js"
     aspect-ratio: 1 / 1;
     border-radius: 50%;
     border: none;
-    background: var(--color-bg-muted);
+    background: var(--color-bg-surface);
     color: var(--color-text-primary);
     font-size: min(8vw, 28px);
     transition: transform 1s ease;
@@ -347,7 +352,7 @@ js_path: "stories.js"
 
   .back-button:hover {
     opacity: 0.8;
-    background: var(--color-bg-subtle);
+    background: var(--color-bg-surface-two);
   }
 
   .back-button svg {
@@ -359,32 +364,9 @@ js_path: "stories.js"
     opacity: 0.65;
   }
 
-  .story-book .lens {
-    width: 40%;
-    top: 55%;
-    left: 70%;
-    background-position: 92% 67%;
-  }
-
   /* ==========================================================================
-     Pseudo Elements
-     ========================================================================== */
-
-  .story-book .lens::after {
-    content: "";
-    width: 20%;
-    height: 65%;
-    position: absolute;
-    transform: rotate(-8deg);
-    bottom: -65%;
-    right: 25%;
-    border-radius: 0 0 30px 30px;
-    background: black;
-  }
-
-  /* ==========================================================================
-     Keyframes
-     ========================================================================== */
+   Animations & Keyframes
+   ========================================================================== */
 
   @keyframes portal_spin {
     to {
@@ -394,18 +376,8 @@ js_path: "stories.js"
 
   @keyframes opening_map {
     to {
-      transform: scale(0.7);
+      transform: scale(0.75);
       opacity: 1;
-    }
-  }
-
-  /* ==========================================================================
-     Responsive
-     ========================================================================== */
-
-  @media (max-width: 900px) {
-    .story-book {
-      flex-direction: column;
     }
   }
 
@@ -418,6 +390,24 @@ js_path: "stories.js"
     }
     100% {
       transform: rotateZ(4deg);
+    }
+  }
+
+  /* ==========================================================================
+   Responsive Overrides (Min-Width Progression)
+   ========================================================================== */
+
+  /* Tablet and Desktop Screens (>= 768px) */
+  @media (min-width: 768px) {
+    .story-title {
+      font-size: min(7.5vw, 50px);
+    }
+  }
+
+  /* Large Screens / Reset Layout Direction (>= 900px) */
+  @media (min-width: 900px) {
+    .story-book {
+      flex-direction: row;
     }
   }
 </style>

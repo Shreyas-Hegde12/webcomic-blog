@@ -84,7 +84,9 @@ js_path: "extras.js"
       </h1> -->
 
       <h2 class="easter-title">Easter Cards</h2>
-<p class="text-left description-text">Don't doom scroll. Find easter cards instead.</p>
+      <p class="text-left description-text">
+        Don't doom scroll. Find easter cards instead.
+      </p>
       <div class="cards-grid grid">
         <!-- JS injects cards -->
       </div>
@@ -110,7 +112,9 @@ js_path: "extras.js"
       </p>
 
       <div class="hint-wrapper relative">
-        <div class="hint-overlay absolute flex items-center justify-center cursor-pointer">
+        <div
+          class="hint-overlay absolute flex items-center justify-center cursor-pointer"
+        >
           <div class="hint-label">Show Hints</div>
         </div>
 
@@ -170,11 +174,10 @@ js_path: "extras.js"
     </button>
   </div>
 </div>
-
 <style>
-  ::-webkit-scrollbar {
-    display: none;
-  }
+  /* =========================================================
+   Layout / Navigation
+   ========================================================= */
 
   .mobile-header,
   .desktop-menu {
@@ -185,27 +188,11 @@ js_path: "extras.js"
     line-height: 1.6;
   }
 
-  ul li p {
-    display: inline-block;
-  }
-
   .nav-container {
-    margin-left: auto;
-    margin-right: auto;
+    gap: 2em;
     max-width: 1200px;
+    margin-inline: auto;
     padding: 1rem 1.5rem;
-  }
-
-  @media (max-width: 650px) {
-    .nav-container {
-      gap: 2rem;
-    }
-  }
-
-  @media (min-width: 650px) {
-    .nav-container {
-      flex-direction: row;
-    }
   }
 
   .nav-links {
@@ -214,51 +201,27 @@ js_path: "extras.js"
     gap: 1.125rem;
   }
 
-  @media (min-width: 650px) {
-    .nav-links {
-      gap: 1.75rem;
-    }
-  }
-
-  .main-section {
-    margin-top: min(5%, 50px);
-    max-width: 1100px;
-    padding: 1.75rem;
-  }
-
-  .svg-path {
-    fill: var(--color-text-primary);
-    opacity: 0.65;
-  }
-
-  .back-button {
-    width: 10vw;
-    height: auto;
-    max-width: 80px;
-    aspect-ratio: 1 / 1;
-    background-color: var(--color-bg-muted);
+  .nav-tab {
+    font-family: "Indie Flower", sans-serif;
+    font-size: min(3.8vw, 16px);
+    font-weight: bold;
     color: var(--color-text-primary);
-    transition: transform 1s ease;
-    position: absolute;
-    top: 0;
-    left: 5%;
+    text-decoration: none;
+    opacity: 0.85;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+
+    --underline-offset: 5px;
   }
 
-  .back-button svg {
-    width: 35%;
+  .nav-tab:hover,
+  .nav-tab.active {
+    opacity: 1;
   }
 
-  .back-button:hover {
-    background: var(--color-bg-subtle);
-    opacity: 0.8;
-  }
-
-  @media (min-width: 650px) {
-    .back-button {
-      position: relative !important;
-      top: 5% !important;
-      left: 2% !important;
-    }
+  .nav-tab.active {
+    text-decoration: underline;
+    text-underline-offset: var(--underline-offset);
   }
 
   .nav-logo {
@@ -270,86 +233,110 @@ js_path: "extras.js"
     transform: translateY(-10%);
   }
 
-  .nav-tab {
-    font-family: "indie flower", sans-serif;
-    font-weight: bold;
-    text-decoration: none;
+  .back-button {
+    position: absolute;
+    top: 0;
+    left: 5%;
+
+    width: 10vw;
+    max-width: 80px;
+    height: auto;
+    aspect-ratio: 1;
+
     color: var(--color-text-primary);
-    font-size: min(3.8vw, 16px);
-    opacity: 0.85;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
+    background-color: var(--color-bg-surface);
 
-    --underline-offset: 5px;
+    transition: transform 1s ease;
   }
 
-  @media (min-width: 650px) {
-    .nav-tab {
-      --underline-offset: 8px;
-    }
+  .back-button svg {
+    width: 35%;
   }
 
-  .nav-tab:hover {
-    opacity: 1;
+  .back-button:hover {
+    background: var(--color-bg-surface-two);
+    opacity: 0.8;
   }
 
-  .nav-tab.active {
-    opacity: 1;
-    text-decoration: underline;
-    text-underline-offset: var(--underline-offset);
+  /* =========================================================
+   Main Content
+   ========================================================= */
+
+  .main-section {
+    max-width: 1100px;
+    margin-top: min(5%, 50px);
+    padding: 1.75rem;
   }
 
   .description-text {
-    font-family: "open sans", sans-serif;
-    font-size: min(3.5vw, 15px);
     margin: min(10%, 30px) 0 min(7%, 30px);
+
+    font-family: "Open Sans", sans-serif;
+    font-size: min(3.5vw, 15px);
   }
 
   .hint-list .description-text {
     margin: 0;
   }
 
-  .easter-title {
-    font-family: "gloria hallelujah", sans-serif;
-    font-weight: bold;
-    font-size: min(6vw, 25px);
-    text-align: left;
-    margin-bottom: min(5%, 40px);
-  }
-
   .intro-text {
     margin: 0 0 min(15%, 60px);
   }
 
+  .easter-title {
+    margin-bottom: min(5%, 40px);
+
+    font-family: "Gloria Hallelujah", sans-serif;
+    font-size: min(6vw, 25px);
+    font-weight: bold;
+    text-align: left;
+  }
+
+  .help-description {
+    margin: min(10%, 50px) 0 min(15%, 60px);
+
+    font-size: min(3.8vw, 18px);
+    text-align: left;
+  }
+
+  ul li p {
+    display: inline-block;
+  }
+
+  /* =========================================================
+   Cards
+   ========================================================= */
+
   .cards-grid {
+    display: grid;
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
     gap: 16px;
   }
 
-  @media (min-width: 650px) {
-    .cards-grid {
-      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    }
-  }
-
   .card {
     position: relative;
-    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     aspect-ratio: 2.5 / 3.5;
     overflow: hidden;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    border-radius: 12px;
   }
 
   .card::before {
     content: "?";
+
     position: absolute;
     inset: 0;
+
     display: grid;
     place-items: center;
+
     font-size: 48px;
     opacity: 0.35;
+
     pointer-events: none;
   }
 
@@ -359,26 +346,36 @@ js_path: "extras.js"
 
   .card.discovered::after {
     content: "";
+
     position: absolute;
     top: 15px;
     right: 15px;
+
     width: 28px;
     height: 28px;
+
     background-color: rgba(255, 255, 255, 0.85);
     background-image: url('data:image/svg+xml;utf8,<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="black"><path d="M1.5 1a.5.5 0 0 0-.5.5v4a.5.5 0 0 1-1 0v-4A1.5 1.5 0 0 1 1.5 0h4a.5.5 0 0 1 0 1h-4zM10 .5a.5.5 0 0 1 .5-.5h4A1.5 1.5 0 0 1 16 1.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 1-.5-.5zM.5 10a.5.5 0 0 1 .5.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 1 0 1h-4A1.5 1.5 0 0 1 0 14.5v-4a.5.5 0 0 1 .5-.5zm15 0a.5.5 0 0 1 .5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a.5.5 0 0 1 0-1h4a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 1 .5-.5z"/></svg>');
+
     background-repeat: no-repeat;
     background-position: center;
     border-radius: 20px;
-    pointer-events: none;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+    pointer-events: none;
   }
 
   .card canvas,
   .card img {
+    display: block;
+
     width: 100%;
     height: 100%;
-    display: block;
   }
+
+  /* =========================================================
+   Progress
+   ========================================================= */
 
   .progress-wrapper {
     margin-top: min(5%, 40px);
@@ -386,17 +383,21 @@ js_path: "extras.js"
 
   .progress-bar {
     height: 12px;
-    background: var(--color-bg-muted);
+
+    background: var(--color-bg-surface);
     border-radius: 999px;
     filter: saturate(0.8);
   }
 
   .progress-bar span {
     display: block;
-    height: 100%;
+
     width: 0%;
-    border-radius: 999px;
+    height: 100%;
+
     background: linear-gradient(90deg, #e8e6db, #bebcae, #878a7f);
+    border-radius: 999px;
+
     transition: width 0.3s ease;
   }
 
@@ -406,25 +407,33 @@ js_path: "extras.js"
     opacity: 0.7;
   }
 
+  /* =========================================================
+   Hints
+   ========================================================= */
+
   .hint-wrapper {
     padding: min(5%, 10px);
   }
 
   .hint-overlay {
     inset: 0;
+    z-index: 10;
+
     max-width: 600px;
     backdrop-filter: blur(5px);
-    transition: all 0.5s linear;
-    z-index: 10;
+
+    transition: all 0.6s linear;
   }
 
   .hint-label {
     padding: min(4%, 15px) min(6%, 25px);
+
+    font-family: "Acme", sans-serif;
     font-size: min(5vw, 16px);
-    font-family: "acme", sans-serif;
-    background: color-mix(in srgb, var(--color-bg-muted), transparent 40%);
-    box-shadow: 0 0 1px var(--color-text-primary);
+
+    background: color-mix(in srgb, var(--color-bg-surface), transparent 40%);
     border-radius: 45px;
+    box-shadow: 0 0 1px var(--color-text-primary);
   }
 
   .hint-list {
@@ -437,44 +446,50 @@ js_path: "extras.js"
   }
 
   .hint-note {
-    opacity: 0.8;
     margin-top: min(8%, 40px) !important;
+    opacity: 0.8;
   }
 
-  .help-description {
-    font-size: min(3.8vw, 18px);
-    text-align: left;
-    margin: min(10%, 50px) 0 min(15%, 60px);
-  }
+  /* =========================================================
+   Modal
+   ========================================================= */
 
   .modal {
     display: none;
     inset: 0;
-    background: #121212;
-    backdrop-filter: blur(20px);
     z-index: 1000;
+
+    background: #121212;
   }
 
   .modal img {
     max-width: 90%;
-    max-height: 80vh;
+    max-height: 80svh;
   }
 
   .close-button {
     top: 20px;
     right: 30px;
+
     font-size: 40px;
   }
 
   .download-button {
     margin-top: 20px;
     padding: 12px 24px;
-    background: #555;
+
     font-family: "Open Sans", sans-serif;
+
+    background: #555;
+
     transition:
       background 0.2s ease,
       transform 0.1s ease;
   }
+
+  /* =========================================================
+   Tabs
+   ========================================================= */
 
   .tab-section {
     display: none;
@@ -482,5 +497,42 @@ js_path: "extras.js"
 
   .tab-section.active {
     display: block;
+  }
+
+  /* =========================================================
+   Utilities
+   ========================================================= */
+
+  .svg-path {
+    fill: var(--color-text-primary);
+    opacity: 0.65;
+  }
+
+  /* =========================================================
+   Responsive — 650px+
+   ========================================================= */
+
+  @media (min-width: 650px) {
+    .nav-container {
+      flex-direction: row;
+    }
+
+    .nav-links {
+      gap: 1.75rem;
+    }
+
+    .nav-tab {
+      --underline-offset: 8px;
+    }
+
+    .back-button {
+      position: relative;
+      top: 5%;
+      left: 2%;
+    }
+
+    .cards-grid {
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    }
   }
 </style>

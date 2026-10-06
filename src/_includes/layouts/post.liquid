@@ -61,21 +61,18 @@ layout: layouts/base.liquid
 <!-- Comments Trigger -->
 <div
   type="button"
-  class="open-comments my-10 w-full cursor-pointer select-none"
+  class="toggle-comments my-10 w-full cursor-pointer select-none"
 >
   <p class="text-white">Show Comments</p>
 </div>
 
 <!-- Comments Section -->
 <div id="comments" class="comments-wrapper relative hidden items-center">
-  <video
-    src="/media/videos/cat-loading.webm"
-    autoplay
-    loop
-    muted
-    playsinline
-    class="loading-cat-video"
-  ></video>
+  <img
+    src="/media/images/nyan-cat.webp"
+    class="loading-cat"
+    alt="loading cat animated"
+  />
 
   <div id="disqus_thread"></div>
   <br />
@@ -86,7 +83,7 @@ layout: layouts/base.liquid
     margin-top: min(5%, 40px);
     margin-bottom: min(5%, 20px);
     font-size: 9vw;
-    font-family: 'acme', sans-serif;
+    font-family: 'Acme', sans-serif;
     width: 80%;
   }
 
@@ -122,14 +119,14 @@ layout: layouts/base.liquid
     padding: 0 5%;
   }
 
-  .open-comments {
-    background-color: #151515;
+  .toggle-comments {
+    background-color: var(--color-neutral-990);
     padding-block: min(3%, 10px);
   }
 
-  .open-comments > p {
-    font-size: min(6.5vw, 35px);
-    font-family: 'acme', sans-serif;
+  .toggle-comments > p {
+    font-size: min(6.5vw, 30px);
+    font-family: 'Acme', sans-serif;
   }
 
   .comments-wrapper {
@@ -137,9 +134,8 @@ layout: layouts/base.liquid
     max-width: 40rem; /* 650px */
   }
 
-  .loading-cat-video {
-    width: 70%;
-    max-width: 24rem; /* 380px */
+  .loading-cat {
+    width: min(60%, 16rem);
   }
 
   .animate-arrow-left {

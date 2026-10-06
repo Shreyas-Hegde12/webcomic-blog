@@ -17,11 +17,11 @@ const VIDEO_IDS = [
   "eRCSrBXMto0?rel=0",
 ];
 
-const COFFEE_MENU_HIDE_THRESHOLD = 0.83;
+const COFFEE_CUP_HIDE_THRESHOLD = 0.9;
 
 const ICONS = {
   PLAY: `
-    <svg xmlns="http://www.w3.org/2000/svg" class="play-button" fill="#aebddf" width="800px" height="800px" style="width: 38%; height: auto; min-width: 20px; aspect-ratio: 1/1;" viewBox="0 0 56 56">
+    <svg xmlns="http://www.w3.org/2000/svg" class="tv-btn-icon" fill="#aebddf" width="800px" height="800px" style="width: 38%; height: auto; min-width: 20px; aspect-ratio: 1/1;" viewBox="0 0 56 56">
       <path d="M 13.0937 47.8398 C 14.0313 47.8398 14.8281 47.4648 15.7656 46.9258 L 43.0937 31.1289 C 45.0391 29.9805 45.7187 29.2305 45.7187 27.9883 C 45.7187 26.7461 45.0391 25.9961 43.0937 24.8711 L 15.7656 9.0508 C 14.8281 8.5118 14.0313 8.1602 13.0937 8.1602 C 11.3594 8.1602 10.2813 9.4727 10.2813 11.5118 L 10.2813 44.4649 C 10.2813 46.5039 11.3593 47.8398 13.0937 47.8398 Z"/>
     </svg>`,
   PAUSE: `
@@ -86,35 +86,6 @@ function handleComicClick(element) {
   }
 }
 
-
-// ---------------------------------------------------------
-// Open-Close Coffee Cup Menu for big screens
-// ---------------------------------------------------------
-
-let spillMenuOpen = false;
-
-const spillReveal = createLiquidReveal({
-  element: ".spill-menu",
-  originX: 90,
-  originY: 90,
-
-  speed: 2,
-});
-
-function spillMenu() {
-  if (!spillReveal) return;
-
-  spillMenuOpen = !spillMenuOpen;
-
-  if (spillMenuOpen) {
-    spillReveal.open();
-  } else {
-    spillReveal.close();
-  }
-
-  playAnimation(".coffee-cup-menu", "animate-soft-touch");
-}
-
 /* -------------------------------------------------------------------------- */
 /* Frog Animation & Easter Egg                                               */
 /* -------------------------------------------------------------------------- */
@@ -132,15 +103,15 @@ function startFrogImageCycle() {
 const EASTER_EGG_ACTIONS = {
   1: () => {
     const textEl = document.querySelector(".easter-text");
-    if (textEl) textEl.textContent = "Welcome to the easter egg. Keep tapping.";
+    if (textEl) textEl.textContent = "HE WANTS TO TALK";
   },
   2: () => {
     const textEl = document.querySelector(".easter-text");
-    if (textEl) textEl.textContent = "Frog died when you tapped it.";
+    if (textEl) textEl.textContent = "I want your blood";
   },
   3: () => {
     const textEl = document.querySelector(".easter-text");
-    if (textEl) textEl.textContent = "Welcome to our killers gang.";
+    if (textEl) textEl.textContent = "You killed me!!";
 
     const player = document.querySelector(".easter__music");
     if (player) {
@@ -174,23 +145,24 @@ function handleFrogClick() {
 
   if (state.frogTapCount === 0) {
     state.isFrogAnimating = true;
-    triggerVibration([10, 80, 15, 100, 10]);
+    triggerVibration([3, 80, 2, 100, 1, 70, 1]);
 
-    if (frogImg) frogImg.classList.add("frog-die");
-    if (frogText) frogText.innerText = "Oh no.. you killed him.";
+    if (frogImg) {
+      frogImg.classList.add("frog-die");
+      frogText.innerHTML = "Oh no.. you killed him.";
+    }
 
     setTimeout(() => {
       clearInterval(state.frogIntervalId);
 
       if (frogImg) {
         frogImg.classList.remove("frog-die");
-        frogImg.classList.add("animate-fade-in");
-        frogImg.style.filter = "contrast(1) saturate(0) opacity(0.7)";
+        frogImg.classList.add("animate-fade-in", "frog-haunt");
       }
 
       if (frogText) {
         frogText.classList.add("animate-fade-in");
-        frogText.innerText = "He's back?";
+        frogText.innerText = "Wait.. he's back?";
       }
 
       state.isFrogAnimating = false;
@@ -232,18 +204,18 @@ function updateScrollUi() {
     const scrollProgress =
       scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
 
-    const coffeeMenu = document.querySelector(".coffee-cup-menu");
-    if (coffeeMenu) {
-      const shouldHide = scrollProgress > COFFEE_MENU_HIDE_THRESHOLD;
-      coffeeMenu.style.opacity = shouldHide ? "0" : "1";
-      coffeeMenu.style.pointerEvents = shouldHide ? "none" : "auto";
+    const coffeeCup = document.querySelector(".coffee-cup-menu");
+    if (coffeeCup) {
+      const shouldHide = scrollProgress > COFFEE_CUP_HIDE_THRESHOLD;
+      coffeeCup.style.opacity = shouldHide ? "0" : "1";
+      coffeeCup.style.pointerEvents = shouldHide ? "none" : "auto";
     }
   });
 }
 
 function initializeHoverBoxes() {
-  if(window.isMobile) return;
-  
+  // if (window.isMobile) return;
+
   document.querySelectorAll(".hover-box").forEach((hoverBox) => {
     let boxRect = hoverBox.getBoundingClientRect();
 
@@ -256,7 +228,7 @@ function initializeHoverBoxes() {
         Math.min(event.clientX - boxRect.left - boxRect.width / 2, 115),
         -30,
       );
-      const offsetY = Math.max(Math.min(event.clientY - boxRect.top, 90), 10);
+      const offsetY = boxRect.height / 3; //Math.max(Math.min(event.clientY - boxRect.top - boxRect.height / 2, 45), -45,);
 
       hoverBox.style.setProperty("--x", `${offsetX / 2}px`);
       hoverBox.style.setProperty("--y", `${offsetY / 2}px`);
@@ -277,22 +249,18 @@ function initializeHoverBoxes() {
 /* TV & Video Player Controls                                                 */
 /* -------------------------------------------------------------------------- */
 
-function triggerTvScanlineAnimation() {
-  const bars = [
-    [".bar1", "animate-bar-one"],
-    [".bar2", "animate-bar-two"],
-    [".bar3", "animate-bar-three"],
-  ];
+// Query container ONCE outside the function
+const tvLoader = document.querySelector(".tv-loader");
 
-  setTimeout(() => {
-    bars.forEach(([selector, className]) => {
-      document.querySelectorAll(selector).forEach((el) => {
-        el.classList.remove(className);
-        void el.offsetWidth; // Force reflow
-        el.classList.add(className);
-      });
+function triggerTvScanlineAnimation() {
+  if (!tvLoader) return;
+
+  requestAnimationFrame(() => {
+    tvLoader.classList.remove("is-animating");
+    requestAnimationFrame(() => {
+      tvLoader.classList.add("is-animating");
     });
-  }, 0);
+  });
 }
 
 function postIframeCommand(iframe, command) {
@@ -302,46 +270,12 @@ function postIframeCommand(iframe, command) {
   );
 }
 
-function watchVideo() {
-  if (state.isTvSwitchedOn) {
-    togglePlayPause();
-    return;
-  }
-
-  state.isTvSwitchedOn = true;
-
-  const embed = document.querySelector(".tv-embed");
-  const embedImg = document.querySelector(".tv-embed img");
-  const ytVideo = document.querySelector(".yt-video");
-  const scanOverlay = document.querySelector(".scan-overlay");
-  const watchButton = document.querySelector(".watch");
-
-  if (!embed || !embedImg || !ytVideo || !scanOverlay || !watchButton) return;
-
-  watchButton.innerHTML = ICONS.PLAY;
-
-  sleep(100).then(() => {
-    embedImg.style.width = "100%";
-    // embedImg.classList.add("animate-fade-in");
-  });
-
-  // embed.style.background = "black";
-
-  scanOverlay.style.width = "100%";
-  ytVideo.style.display = "block";
-
-  playAnimation(watchButton, "animate-bubbly-touch");
-  triggerTvScanlineAnimation();
-
-  // sleep(1000).then(togglePlayPause);
-}
-
 function togglePlayPause() {
-  triggerVibration(10);
+  triggerVibration([3, 150, 3]);
   state.isVideoPlaying = !state.isVideoPlaying;
 
-  const ytVideo = document.querySelector(".yt-video");
-  const watchButton = document.querySelector(".watch");
+  const ytVideo = document.querySelector(".tv-video");
+  const watchButton = document.querySelector(".tv-btn");
   if (!ytVideo || !watchButton) return;
 
   const isInitialUnloadedState =
@@ -360,7 +294,7 @@ function togglePlayPause() {
 }
 
 function handleInitialVideoLoad(iframe) {
-  const watchButton = document.querySelector(".watch");
+  const watchButton = document.querySelector(".tv-btn");
   if (!watchButton) return;
 
   watchButton.innerHTML = ICONS.LOADING;
@@ -377,19 +311,19 @@ function changeVideo() {
   triggerTvScanlineAnimation();
 
   const videoUrl = `https://www.youtube-nocookie.com/embed/${VIDEO_IDS[state.activeVideoIndex]}&rel=0&enablejsapi=1`;
-  const watchButton = document.querySelector(".watch");
-  const changeButton = document.querySelector(".change");
-  const embed = document.querySelector(".tv-embed");
+  const watchButton = document.querySelector(".tv-btn");
+  const changeButton = document.querySelector(".tv-btn.next");
+  const embed = document.querySelector(".tv-screen");
 
   if (!watchButton || !changeButton || !embed) return;
 
-  triggerVibration([10, 100, 10]);
+  triggerVibration([3, 150, 3]);
   playAnimation(changeButton, "animate-bubbly-touch");
   watchButton.innerHTML = ICONS.PLAY;
 
   embed.innerHTML = `
     <iframe
-      class="yt-video"
+      class="tv-video"
       src="${videoUrl}"
       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture;"
     ></iframe>
@@ -406,24 +340,32 @@ function changeVideo() {
 
   state.activeVideoIndex = (state.activeVideoIndex + 1) % VIDEO_IDS.length;
 }
-
 function initializeVideoLazyLoad() {
-  const videoThumbnail = document.querySelector(".tv-embed img");
-  const videoChangeElement = document.querySelector(".change");
+  const tvScreen = document.querySelector(".tv-screen");
+  const scanLine = document.querySelector(".tv-scanline");
+  const videoThumbnail = document.querySelector(".tv-thumb");
 
-  if (!videoThumbnail || !videoChangeElement) return;
+  if (!tvScreen || !videoThumbnail) return;
 
   preloadImage(videoThumbnail.src);
 
-  const videoObserver = new IntersectionObserver(([entry], observer) => {
-    if (!entry.isIntersecting) return;
+  const videoObserver = new IntersectionObserver(
+    ([entry], observer) => {
+      if (!entry.isIntersecting) return;
 
-    watchVideo();
-    observer.disconnect();
-  });
+      observer.disconnect();
 
-  videoObserver.observe(videoChangeElement);
+      requestAnimationFrame(() => {
+        // tvScreen.classList.add("active");
+        if (scanLine) scanLine.classList.add("active");
+      });
+    },
+    {
+      rootMargin: "100px 0px",
+    },
+  );
 
+  videoObserver.observe(tvScreen);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -482,8 +424,8 @@ function bindGlobalEvents() {
   document.querySelector(".tv-controls")?.addEventListener("click", (event) => {
     const button = event.target.closest("button");
     if (!button) return;
-    if (button.classList.contains("watch")) watchVideo();
-    if (button.classList.contains("change")) changeVideo();
+    if (button.classList.contains("play")) togglePlayPause();
+    if (button.classList.contains("next")) changeVideo();
   });
 
   // Frog Easter Egg
@@ -496,7 +438,7 @@ function bindGlobalEvents() {
     .querySelector(".more-section-button")
     ?.addEventListener("click", () => {
       toggleMoreSection();
-      playAnimation(".more-section-button", "animate-soft-touch");
+      playAnimation(".more-section-button", "animate-bubbly-touch");
     });
 
   // More Section Links
@@ -509,19 +451,27 @@ function bindGlobalEvents() {
       navigateTo(link.href, 500);
     });
 
-  // Coffee Menu
-  document
-    .querySelector(".coffee-cup-menu")
-    ?.addEventListener("click", spillMenu);
+  // Coffee Cup Menu
+  const coffeeCup = document.querySelector(".coffee-cup-menu");
+  coffeeCup?.addEventListener("click", () => {
+    toggleReveal(".menu-nav", { originX: 90, originY: 82 });
+    playAnimation(coffeeCup, "animate-soft-touch");
+  });
 }
 
 function initializeApp() {
   initializeFeaturedComics();
   startFrogImageCycle();
 
-  const animatedCar = document.querySelector(".animated-car");
-  if (animatedCar) {
-    preloadImage(animatedCar.src);
+  // const animatedCar = document.querySelector(".animated-car");
+  // if (animatedCar) {
+  //   preloadImage(animatedCar.src);
+  // }
+  const heroImage = document.querySelector(".hero-image");
+  const heroBg = document.querySelector(".hero-background");
+  if (heroImage && heroBg) {
+    preloadImage(heroImage.src);
+    preloadImage(heroBg.getAttribute("data-bg-url"));
   }
 
   initializeVideoLazyLoad();

@@ -5,14 +5,14 @@ layout: layouts/base.liquid
 permalink: "/sketches/"
 
 type: page
-image: "/media/images/call-ambulance.webp"
+image: "/media/images/stickers/dog.webp"
 
 has_pdf: true
 js_path: "sketches.js"
 ---
 
 <button
-  class="hide-mobile back-button flex-centered bg-(--color-bg-muted) tooltip"
+  class="only-desktop back-button flex-centered bg-(--color-bg-surface) tooltip"
   data-tool-desc="Back"
   data-position="bottom"
   aria-label="Go back"
@@ -30,7 +30,9 @@ js_path: "sketches.js"
   </svg>
 </button>
 
-<div class="content sketches">
+<div class="only-desktop"><br /><br /></div>
+
+<div class="content sketches flex flex-col justify-center items-center">
   <div class="sketch-viewer">
     <img
       class="sketch-cover"
@@ -42,14 +44,12 @@ js_path: "sketches.js"
     <pdf-viewer class="sketch-pdf"></pdf-viewer>
   </div>
 
-  <div class="mona-text sketch-content">
+  <div class="sketch-menu">
     <div class="sketch-intro">
-      <h1 class="hide-desktop sketch-title">
-        Mona Lisa Likes <br />
+      <h1 class="sketch-title">
+        Mona Lisa Likes <span class="hide-desktop"><br /></span>
         my sketches
       </h1>
-
-      <h1 class="only-desktop sketch-title">Mona Lisa Likes my sketches</h1>
 
       <p class="sketch-subtitle">Nah, she always smiles</p>
     </div>
@@ -60,7 +60,7 @@ js_path: "sketches.js"
       </div>
     </div>
 
-    <div class="scroll-controls hide-mobile">
+    <div class="scroll-controls only-desktop">
       <button
         class="scroll-button left"
         type="button"
@@ -78,12 +78,15 @@ js_path: "sketches.js"
       </button>
     </div>
   </div>
+
+  <div class="hide-desktop"><br /><br /></div>
 </div>
 
 <style>
   .sketches {
     max-width: 1100px;
-    min-height: 100vh;
+    /* min-height: 100vh;
+    min-height: 100svh; */
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -98,15 +101,14 @@ js_path: "sketches.js"
 
   .sketch-viewer {
     width: 75vw;
-    height: 95vw;
+    height: auto;
+    aspect-ratio: 390/540;
     max-width: 380px;
-    max-height: 530px;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    border-radius: 30px;
     transition: height 3s ease;
   }
 
@@ -123,7 +125,6 @@ js_path: "sketches.js"
     z-index: 11;
 
     scrollbar-width: none;
-    -ms-overflow-style: none;
   }
 
   .sketch-pdf::-webkit-scrollbar {
@@ -132,22 +133,23 @@ js_path: "sketches.js"
 
   /* Sketch content */
 
-  .sketch-content {
+  .sketch-menu {
     width: 100%;
+    margin-top: min(10%, 60px);
   }
 
   .sketch-title {
-    width: 85%;
+    width: 100%;
     padding: 0;
     line-height: 1.2;
-    font-family: acme;
+    font-family: "Acme", sans-serif;
     font-size: min(8vw, 45px);
   }
 
   .sketch-subtitle {
     padding-top: 5%;
     margin-bottom: min(8%, 60px);
-    font-family: open sans;
+    font-family: "Open Sans", sans-serif;
     font-size: min(4.5vw, 25px);
     font-style: italic;
   }
@@ -155,7 +157,7 @@ js_path: "sketches.js"
   /* Sketch tags */
 
   .sketch-tags-wrapper {
-    width: 100%;
+    width: min(100%, 800px);
     position: relative;
     overflow: hidden;
   }
@@ -168,7 +170,6 @@ js_path: "sketches.js"
     padding: 2% 0;
 
     scrollbar-width: none;
-    -ms-overflow-style: none;
   }
 
   .sketch-tags::-webkit-scrollbar {
@@ -202,19 +203,20 @@ js_path: "sketches.js"
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 4.5% 6% 4.5% 7%;
+    padding: 1.4em 2em;
     appearance: none;
     border: none;
     border-radius: 30vw;
-    background: var(--color-bg-muted);
+    background: var(--color-bg-surface);
     color: var(--color-text-primary);
-    font-family: open sans;
+    font-family: "Open Sans", sans-serif;
     font-size: min(4.2vw, 21px);
     cursor: pointer;
   }
 
   .sketch-tag:hover {
-    opacity: 0.8;
+    opacity: 1;
+    background: var(--color-bg-surface-two);
   }
 
   .sketch-tag > span {
@@ -225,13 +227,13 @@ js_path: "sketches.js"
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: acme;
+    font-family: "Acme", sans-serif;
     font-size: min(4.6vw, 21px);
     text-align: center;
   }
 
   .sketch-tag.active {
-    background: var(--color-text-primary);
+    background: var(--color-text-muted);
     color: var(--color-bg-primary);
   }
 
@@ -251,7 +253,7 @@ js_path: "sketches.js"
     place-items: center;
     border: none;
     border-radius: 50%;
-    background: var(--color-bg-muted);
+    background: var(--color-bg-surface);
     color: var(--color-text-primary);
     font-size: 30px;
     cursor: pointer;
@@ -271,7 +273,7 @@ js_path: "sketches.js"
     aspect-ratio: 1 / 1;
     position: absolute;
     top: 5%;
-    left: 5%;
+    left: 2%;
     z-index: 1001;
     display: flex;
     align-items: center;
@@ -285,7 +287,7 @@ js_path: "sketches.js"
 
   .back-button:hover {
     opacity: 0.8;
-    background: var(--color-bg-subtle);
+    background: var(--color-bg-surface-two);
   }
 
   .back-button-icon {
@@ -296,67 +298,20 @@ js_path: "sketches.js"
     opacity: 0.65;
   }
 
-  /* Mobile */
-
   @media (max-width: 650px) {
-    .sketch-cover {
-      transform: translateY(7%);
-    }
-
-    .sketch-content {
-      margin-top: min(10%, 150px);
-    }
-
-    .sketch-tag {
-      padding: 5% 6%;
-    }
+    /* .sketch-tag {
+      padding: 1.4em 2em;
+    } */
   }
 
-  @media (max-width: 650px) and (prefers-color-scheme: light) {
-    .back-button {
-      width: 30vw;
-      max-width: 400px;
-      aspect-ratio: 16 / 9;
-      gap: 8%;
-      border-radius: 40px;
-      opacity: 0.9;
-    }
-
-    .back-button-icon {
-      height: 100%;
-      margin-left: -5%;
-    }
-
-    .back-button p,
-    .back-button span {
-      font-size: clamp(10px, 4.5vw, 200px);
-    }
-  }
-
-  /* Tablet / desktop */
-
-  @media (min-width: 650px) {
-    .sketch-title {
-      width: 100%;
-    }
-
-    .back-button {
-      position: fixed;
-      top: 5%;
-    }
-  }
-
-  @media (min-width: 900px) {
+  @media (min-width: 1024px) {
     .sketches {
       width: 90%;
       flex-direction: row;
       gap: 5%;
-      margin: 0 3%;
     }
-
-    .sketch-content {
-      width: 80%;
-      overflow: hidden;
+    .sketch-menu {
+      width: 50%;
     }
   }
 </style>

@@ -7,7 +7,7 @@ let comicLinks = comicLinksElement
 comicLinks = comicLinks.filter((link) => link !== window.location.pathname);
 
 const randomButton = document.querySelector(".nav-button--random");
-const commentsButton = document.querySelector(".open-comments");
+const commentsButton = document.querySelector(".toggle-comments");
 const prevLink = document.querySelector("#prev-comic-link");
 const nextLink = document.querySelector("#next-comic-link");
 
@@ -36,7 +36,7 @@ randomButton?.addEventListener("click", () => {
   if (!url) return;
 
   if ("vibrate" in navigator) {
-    navigator.vibrate([10, 80, 15, 100, 10]);
+    navigator.vibrate([3, 120, 3]); //[3, 120, 2, 70, 2, 140, 3, 90, 4]
   }
   playAnimation(".nav-button--random", "animate-shake", 900);
   navigateTo(url, 1000);
@@ -55,19 +55,27 @@ function setupKeyboardNavigation() {
   document.addEventListener("keydown", (event) => {
     const currentPath = window.location.pathname;
 
-    if (event.key === "ArrowLeft" && prevLink && prevLink.pathname !== currentPath) {
+    if (
+      event.key === "ArrowLeft" &&
+      prevLink &&
+      prevLink.pathname !== currentPath
+    ) {
       window.location.href = prevLink.href;
       return;
     }
 
-    if (event.key === "ArrowRight" && nextLink && nextLink.pathname !== currentPath) {
+    if (
+      event.key === "ArrowRight" &&
+      nextLink &&
+      nextLink.pathname !== currentPath
+    ) {
       window.location.href = nextLink.href;
     }
   });
 }
 
 function loadDisqus() {
-  const disqusLoader = document.querySelector(".loading-cat-video");
+  const disqusLoader = document.querySelector(".loading-cat");
 
   if (disqusLoaded) {
     disqusLoader?.classList.add("hidden");
@@ -98,7 +106,7 @@ function toggleCommentsSection() {
   const commentsSection = document.querySelector("#comments");
   if (!commentsSection) return;
 
-  const commentsButtonText = document.querySelector(".open-comments p");
+  const commentsButtonText = document.querySelector(".toggle-comments p");
   const disqusLoader = document.querySelector(".loading-cat-video");
   const isOpen = !commentsSection.classList.contains("hidden");
 

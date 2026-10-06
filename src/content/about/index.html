@@ -14,10 +14,40 @@ js_path: "about.js"
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Title -->
-    <title>About : Short Comix</title>
+    <title>{{ title }} : Short Comix</title>
 
-    <!-- Fonts used by the original UI -->
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+
+    <meta
+      name="description"
+      content="{{ description | default: 'ShortComix is a big shining webcomic by Shreyas Hegde. Made using Microsoft Paint and 2 hands. This makes the comics very cute and presentable.' }}"
+    />
+    <meta name="author" content="Shreyas Hegde" />
+    <meta
+      name="google-site-verification"
+      content="xnLtKTwpI6mKC-QVWhFnYv4NFrgLFGVo_XYneF6QP0o"
+    />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content="#ffffff"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#121212"
+      media="(prefers-color-scheme: dark)"
+    />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,15 +57,11 @@ js_path: "about.js"
 
     <link rel="stylesheet" href=" {{ css_path | assetUrl }}" />
 
-    <meta
-      name="description"
-      content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and 2 hands. This makes the comics very cute and presentable.' }}"
-    />
-    <meta name="author" content="Shreyas Hegde" />
+    <!-- OpenGraph (Facebook, Discord, LinkedIn) -->
+    {% assign default_img = site.url | append: '/media/images/wow.webp' %} {% if
+    image %} {% assign share_img = site.url | append: image %} {% else %} {%
+    assign share_img = default_img %} {% endif %}
 
-    <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
-
-    <!-- OpenGraph -->
     <meta property="og:site_name" content="ShortComix" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
@@ -45,10 +71,9 @@ js_path: "about.js"
     />
     <meta
       property="og:description"
-      content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable.' }}"
+      content="{{ description | default: 'ShortComix is a big shining webcomic by Shreyas Hegde. Made using Microsoft Paint and 2 hands. This makes the comics very cute and presentable.' }}"
     />
-    {% assign default_img = site.url | append: '/media/images/wow.webp' %}
-    <meta property="og:image" content="{{ image | default: default_img }}" />
+    <meta property="og:image" content="{{ share_img }}" />
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -60,10 +85,11 @@ js_path: "about.js"
     />
     <meta
       name="twitter:description"
-      content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable.' }}"
+      content="{{ description | default: 'ShortComix is a big shining webcomic by Shreyas Hegde. Made using Microsoft Paint and 2 hands. This makes the comics very cute and presentable.' }}"
     />
-    <meta name="twitter:image" content="{{ image | default: default_img }}" />
+    <meta name="twitter:image" content="{{ share_img }}" />
 
+    <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -93,18 +119,6 @@ js_path: "about.js"
         ]
       }
     </script>
-
-    <meta
-      name="google-site-verification"
-      content="xnLtKTwpI6mKC-QVWhFnYv4NFrgLFGVo_XYneF6QP0o"
-    />
-
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="shortcut icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="msapplication-navbutton-color" content="#ffffff" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   </head>
 
   <body>
@@ -132,6 +146,19 @@ js_path: "about.js"
           focusable="false"
         >
           <defs>
+            <style>
+              .memory-pond-text {
+                font-family: "Caveat", "Segoe Print", cursive, sans-serif;
+                font-size: 35px;
+                font-weight: 500;
+                /* Normalizes cross-browser baseline positioning */
+                dominant-baseline: alphabetic;
+                /* Prevents Safari from artificially fattening custom fonts */
+                -webkit-font-smoothing: antialiased;
+                font-synthesis: none;
+              }
+            </style>
+
             <marker
               id="arrow"
               viewBox="0 0 12 12"
@@ -164,11 +191,10 @@ js_path: "about.js"
           />
 
           <text
-            class="draw-text"
+            class="draw-text memory-pond-text"
             x="135"
             y="166"
             fill="var(--primary-text, white)"
-            font-family="'Caveat', 'Segoe Print', cursive"
           >
             memory pond
           </text>
@@ -335,10 +361,10 @@ js_path: "about.js"
 
     <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
 
-    <script>
+    <!-- <script>
       VanillaTilt.init(document.querySelectorAll(".vanilla-tilt"), {
         max: 8,
-        perspective: 1300,
+        perspective: 1400,
         scale: 1,
         speed: 450,
         easing: "cubic-bezier(.03,.98,.52,.99)",
@@ -352,6 +378,6 @@ js_path: "about.js"
         // better touch behavior
         gyroscope: true,
       });
-    </script>
+    </script> -->
   </body>
 </html>

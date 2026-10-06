@@ -4,32 +4,50 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Title -->
     <title>
       {% if page.url == '/' %}
-        {{ title }}
+        {{ title | default: 'ShortComix : Cute Webcomics' }}
       {% else %}
         {{ title }} : Short Comix
       {% endif %}
     </title>
 
+    <!-- Canonical URL -->
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+
+    <meta
+      name="description"
+      content="{{ description | default: 'ShortComix is a big shining webcomic by Shreyas Hegde. Made using Microsoft Paint and 2 hands. This makes the comics very cute and presentable.' }}"
+    />
+    <meta name="author" content="Shreyas Hegde" />
+    <meta name="google-site-verification" content="xnLtKTwpI6mKC-QVWhFnYv4NFrgLFGVo_XYneF6QP0o" />
+
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
     <!-- Fonts Preload -->
+
+    <!-- Fonts -->
     <link rel="preload" href="/media/fonts/gloria-hallelujah.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/media/fonts/indie-flower.woff2" as="font" type="font/woff2" crossorigin />
 
     {% if isDevelopment %}
-      <link rel="stylesheet" href="{{ 'site.css' | assetUrl }}">
+      <link rel="stylesheet" href="{{ 'site.css' | assetUrl }}" />
     {% endif %}
 
-    <meta
-      name="description"
-      content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and 2 hands. This makes the comics very cute and presentable.' }}"
-    />
-    <meta name="author" content="Shreyas Hegde" />
+    <!-- OpenGraph (Facebook, Discord, LinkedIn) -->
+    {% assign default_img = site.url | append: '/media/images/wow.webp' %}
+    {% if image %}
+      {% assign share_img = site.url | append: image %}
+    {% else %}
+      {% assign share_img = default_img %}
+    {% endif %}
 
-    <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
-
-    <!-- OpenGraph -->
     <meta property="og:site_name" content="ShortComix" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
@@ -39,10 +57,9 @@
     />
     <meta
       property="og:description"
-      content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable.' }}"
+      content="{{ description | default: 'ShortComix is a big shining webcomic by Shreyas Hegde. Made using Microsoft Paint and 2 hands. This makes the comics very cute and presentable.' }}"
     />
-    {% assign default_img = site.url | append: '/media/images/wow.webp' %}
-    <meta property="og:image" content="{{ image | default: default_img }}" />
+    <meta property="og:image" content="{{ share_img }}" />
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -54,13 +71,11 @@
     />
     <meta
       name="twitter:description"
-      content="{{ description | default: 'ShortComix is a big shining webcomic made to last many centuries. It is made using Microsoft Paint and two hands. This makes the comics very cute and presentable.' }}"
+      content="{{ description | default: 'ShortComix is a big shining webcomic by Shreyas Hegde. Made using Microsoft Paint and 2 hands. This makes the comics very cute and presentable.' }}"
     />
-    <meta
-      name="twitter:image"
-      content="{{ image | default: default_img }}"
-    />
+    <meta name="twitter:image" content="{{ share_img }}" />
 
+    <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -91,15 +106,6 @@
       }
     </script>
 
-    <meta name="google-site-verification" content="xnLtKTwpI6mKC-QVWhFnYv4NFrgLFGVo_XYneF6QP0o" />
-
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="shortcut icon" type="image/png" href="/favicon.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
-    <meta name="theme-color" content="#ffffff" />
-    <meta name="msapplication-navbutton-color" content="#ffffff" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-
     {% if isDevelopment == false %}
       <style>
         {{ 'site.css' | assetUrl | assetContent }}
@@ -108,11 +114,11 @@
   </head>
 
   <body>
-    <div class="mobile-header hide-desktop w-full relative">
+    <div class="mobile-header w-full relative hide-desktop">
       <div class="mobile-header__inner flex items-center justify-between w-full h-full">
         <div
           class="mobile-header__brand h-full flex items-center justify-center"
-          data-action="home"
+          data-action="nav-home"
         >
           {% comment %}
             <img
@@ -187,6 +193,7 @@
     <!-- Search bar -->
     <div class="search">
       <input
+        name="search input"
         class="search-input"
         data-action="search-input"
         placeholder="Search "
@@ -200,7 +207,21 @@
         data-action="close-search"
         aria-label="Close search"
       >
-        <span class="search__close-icon"> &#10006; </span>
+        <svg
+          class="search__close-icon"
+          xmlns="http://www.w3.org/2000/svg"
+          width="190"
+          height="197"
+          viewBox="0 0 190 197"
+        >
+          <circle cx="97" cy="98" r="88" fill="#000000"/><path
+          d="M78 81 L116 119
+             M116 81 L78 119"
+          stroke="#ffffff"
+          stroke-width="8"
+          stroke-linecap="square"
+          fill="none"/>
+        </svg>
       </button>
     </div>
 
@@ -211,55 +232,55 @@
     ></div>
 
     <div
-      class="search-backdrop w-full h-full"
+      class="search-background w-full h-full"
       aria-hidden="true"
     ></div>
 
-    <!-- Mobile Menu -->
-    <div class="mobile-menu only-mobile flex items-center justify-center w-full h-full">
+    <!-- Menu -->
+    <div class="menu-nav liquid-mask flex flex-col items-center justify-center w-full h-full">
       <!-- Liquid reveal canvas -->
       <canvas
-        class="mobile-menu__liquid"
+        class="menu-nav__liquid"
         aria-hidden="true"
       ></canvas>
 
       <!-- Menu background -->
       <div
-        class="menu-backdrop flex items-center justify-center w-full"
-        data-action="toggle-mobile-menu"
+        class="menu-background flex items-center justify-center w-full"
+        data-action="close-menu"
       ></div>
 
       <!-- Home tag -->
       <div
-        class="mobile-menu__home"
-        data-action="mobile-home"
+        class="menu-nav__home"
+        data-action="menu-home"
       >
-        <p class="mobile-menu__home-tick">#</p>
+        <p class="menu-nav__home-tick">#</p>
       </div>
 
       <!-- Menu links -->
       <ul class="flex flex-col items-center justify-center">
         <li>
           <a href="/comics/">
-            <p data-emoji>Comic List !egg</p>
+            <p data-emoji>Comic List !wow</p>
           </a>
         </li>
 
         <li>
-          <a href="/games/">
-            <p data-emoji>Fun Game !stars</p>
+          <a href="/sketches/">
+            <p data-emoji>Art Gallery !stars</p>
           </a>
         </li>
 
         <li>
           <a href="/stories/">
-            <p data-emoji>Story Time !wow</p>
+            <p data-emoji>Story Book !omg</p>
           </a>
         </li>
       </ul>
 
       <!-- Social icons -->
-      <div class="mobile-menu__socials flex justify-center items-center">
+      <div class="menu-nav__socials flex justify-center items-center">
         <a
           aria-label="Instagram"
           class="bubbly-touch flex items-center justify-center"
@@ -295,21 +316,6 @@
       </div>
     </div>
 
-    <!-- Spill Menu -->
-    <div class="spill-menu flex justify-center items-center">
-      <ul class="spill-menu__list flex justify-center items-center flex-col">
-        <li>
-          <a href="/comics/" data-emoji>Comic List !egg</a>
-        </li>
-        <li>
-          <a href="/games/" data-emoji>Fun Game !stars</a>
-        </li>
-        <li>
-          <a href="/stories/" data-emoji>Story Time !wow</a>
-        </li>
-      </ul>
-    </div>
-
     <!-- Desktop Menu -->
     <div class="desktop-menu only-desktop">
       <div class="desktop-menu__inner flex items-center justify-center">
@@ -341,7 +347,7 @@
     />
 
     <main>
-      <div class="content-wrapper" align="center">
+      <div class="content-wrapper overflow-auto" align="center">
         {{ content }}
       </div>
     </main>

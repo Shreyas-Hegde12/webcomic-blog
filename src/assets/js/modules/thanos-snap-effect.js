@@ -15,7 +15,7 @@ async function bringThanosHandToView() {
   `;
   container.insertAdjacentHTML("beforeend", snapContent);
 
-  text.innerHTML = "Snap the hand and kill half the website.";
+  text.innerText = "Send the ghost away";
 }
 
 // Thanos Snap Effect
@@ -27,7 +27,7 @@ function thanosSnap() {
   new Audio("/media/music/sfx/thanos-snap-sound.mp3").play();
 
   thanosHandEle.classList.add("animate-thanos-hand");
-  navigator.vibrate([15, 150, 10, 10, 15, 40, 10]);
+  navigator.vibrate([5, 100, 8, 50, 3, 120, 2]);
 
   sleep(2000).then(vanishAfterSnap);
 
@@ -138,21 +138,6 @@ function vanishAfterSnap() {
       "
       class="txt"
     >
-      <p
-        style="
-          width: 85%;
-          max-width: 500px;
-          font-family: acme;
-          font-size: min(5.5vw, 26px);
-          text-align: center;
-          margin-top: clamp(10px, 5%, 60px);
-        "
-      >
-        "Hope you liked the easter egg."<br>
-        <span style="font-size: 0.8em; opacity: 0.8;">
-          — Shreyas
-        </span>
-      </p>
 
       <div
         style="
@@ -163,15 +148,15 @@ function vanishAfterSnap() {
         "
       >
         <p
-          style="
+          style='
             width: 100%;
             text-align: center;
-            font-family: sedan;
+            font-family: "Open Sans", sans-serif;
             font-style: italic;
-            font-size: min(5vw, 22px);
-            margin: 0 0 min(15%, 70px) 0;
+            font-size: min(4.7vw, 22px);
+            margin: 0 0 min(10%, 50px) 0;
             opacity: 0.9;
-          "
+          '
         >
           Collectible Easter Card
         </p>
@@ -188,7 +173,7 @@ function vanishAfterSnap() {
           <img
             src="https://res.cloudinary.com/dzss5ged8/image/upload/c4_klzsa9.png"
             style="
-              width: min(75vw, 300px);
+              width: min(70vw, 280px);
               height: auto;
               aspect-ratio: 16/22.3;
               border-radius: 6px;
@@ -203,15 +188,15 @@ function vanishAfterSnap() {
 
         <p
           onclick="window.location.href='/extras/#reward-reveal';"
-          style="
-            font-family: sedan;
+          style='
+            font-family: "Open Sans", sans-serif;
             font-style: italic;
             font-size: min(4vw, 18px);
             margin: min(10%, 40px) 0 min(10%, 60px) 0;
             text-align: center;
             opacity: 0.7;
             cursor: pointer;
-          "
+          '
         >
           (Tap to reveal)
         </p>

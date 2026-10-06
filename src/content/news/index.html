@@ -36,16 +36,14 @@ image: "/media/images/newspaper-brain.webp"
   <p class="news-tagline">Only Newspaper covering me</p>
 </header>
 
+<div class="top-tracker"></div>
+
 <div class="news-content">
-  <video
+  <img
     class="news-hero"
-    src="/media/videos/newspaper-brain.webm"
-    autoplay
-    loop
-    muted
-    playsinline
-    aria-label="Animated brain"
-  ></video>
+    src="/media/images/newspaper-brain-animated.webp"
+    alt="Animated brain"
+  />
 
   <article class="news-article" id="article-0">
     <header class="news-article-header">
@@ -73,24 +71,24 @@ image: "/media/images/newspaper-brain.webp"
       </p>
     </div>
 
-    <div class="instagram-embed">
-      <blockquote
-        class="instagram-media"
-        data-instgrm-permalink="https://www.instagram.com/p/CONpAqGr9Ma/"
-        data-instgrm-version="14"
-      ></blockquote>
+    <div
+      class="instagram-embed"
+      data-instagram-url="https://www.instagram.com/p/CONpAqGr9Ma/"
+      aria-label="Instagram post"
+    >
+      <div class="instagram-placeholder" aria-hidden="true"></div>
     </div>
 
     <p class="news-body news-appearance">
       This is the comic I am in. I mean my character is in. Such a pleasure.
     </p>
 
-    <div class="instagram-embed">
-      <blockquote
-        class="instagram-media"
-        data-instgrm-permalink="https://www.instagram.com/p/CONCBP9LmsR/"
-        data-instgrm-version="14"
-      ></blockquote>
+    <div
+      class="instagram-embed"
+      data-instagram-url="https://www.instagram.com/p/CONCBP9LmsR/"
+      aria-label="Instagram post"
+    >
+      <div class="instagram-placeholder" aria-hidden="true"></div>
     </div>
   </article>
 </div>
@@ -111,9 +109,11 @@ image: "/media/images/newspaper-brain.webp"
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
+  }
 
+  .news-header.scrolled {
     background: var(--color-bg-primary);
-    border-bottom: 2px solid var(--color-bg-subtle);
+    border-bottom: 2px solid var(--color-bg-surface-two);
   }
 
   .news-header-main {
@@ -126,13 +126,13 @@ image: "/media/images/newspaper-brain.webp"
 
   .news-publication {
     margin: 0;
-    font-family: open sans;
+    font-family: "Open Sans", sans-serif;
     font-size: min(4vw, 35px);
   }
 
   .news-tagline {
     margin: 0 5%;
-    font-family: open sans;
+    font-family: "Open Sans", sans-serif;
     font-size: min(2vw, 25px);
     font-style: italic;
   }
@@ -150,7 +150,7 @@ image: "/media/images/newspaper-brain.webp"
     border: none;
     border-radius: 50%;
 
-    background: var(--color-bg-muted);
+    background: var(--color-bg-surface);
     color: var(--color-text-primary);
 
     cursor: pointer;
@@ -162,7 +162,7 @@ image: "/media/images/newspaper-brain.webp"
 
   .news-back-button:hover {
     opacity: 0.8;
-    background: var(--color-bg-subtle);
+    background: var(--color-bg-surface-two);
   }
 
   .news-back-icon {
@@ -178,6 +178,7 @@ image: "/media/images/newspaper-brain.webp"
   .news-content {
     width: 100%;
     min-height: 100vh;
+    min-height: 100svh;
 
     display: flex;
     flex-direction: column;
@@ -187,8 +188,7 @@ image: "/media/images/newspaper-brain.webp"
   }
 
   .news-hero {
-    width: 75%;
-    max-width: 380px;
+    width: min(75%, 380px);
     height: auto;
     aspect-ratio: 1;
   }
@@ -197,6 +197,7 @@ image: "/media/images/newspaper-brain.webp"
 
   .news-article {
     width: 100%;
+    max-width: 800px;
     position: relative;
 
     display: flex;
@@ -205,8 +206,7 @@ image: "/media/images/newspaper-brain.webp"
   }
 
   .news-article-header {
-    width: 90%;
-    max-width: 700px;
+    width: min(90%, 800px);
 
     display: flex;
     flex-direction: column;
@@ -217,21 +217,20 @@ image: "/media/images/newspaper-brain.webp"
 
   .news-date {
     margin: 0 0 min(5%, 20px);
-    padding-left: 3%;
+    padding-left: min(3%, 20px);
 
-    font-family: open sans;
+    font-family: "Open Sans", sans-serif;
     font-size: min(5vw, 25px);
 
     opacity: 0.8;
-    transform: rotate(-2deg);
   }
 
   .news-title {
-    margin: 0 0 40px;
-    padding-left: 3%;
+    margin: 0 0 min(8%, 70px);
+    padding-left: min(3%, 20px);
 
-    font-family: monospace;
-    font-size: min(10.5vw, 50px);
+    font-family: "Open Sans", sans-serif;
+    font-size: min(9vw, 50px);
     font-weight: 500;
     line-height: 1;
 
@@ -242,15 +241,14 @@ image: "/media/images/newspaper-brain.webp"
 
   .news-body {
     width: 90%;
-    max-width: 800px;
 
     margin: 0;
-    padding-left: 5%;
+    padding: 0 min(5%, 30px) 0 min(5%, 30px);
 
     overflow: hidden;
 
-    font-family: open sans;
-    font-size: min(4.4vw, 22px);
+    font-family: "Open Sans", sans-serif;
+    font-size: min(4.4vw, 20px);
     line-height: 1.5;
 
     text-align: justify;
@@ -258,22 +256,51 @@ image: "/media/images/newspaper-brain.webp"
   }
 
   .news-appearance {
-    margin-top: 60px;
-    margin-bottom: 60px;
+    margin-top: min(3%, 60px);
+    margin-bottom: min(3%, 60px);
   }
 
   /* Instagram */
 
   .instagram-embed {
-    width: 85%;
-    max-width: 540px;
+    position: relative;
+
+    width: clamp(100px, 85%, 520px);
+    aspect-ratio: 4 / 5;
+
     margin: 40px auto;
+
+    background: var(--color-bg-surface);
+    overflow: hidden;
   }
 
-  .instagram-media {
-    width: 100% !important;
+  .instagram-placeholder {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+      110deg,
+      var(--color-bg-surface-two) 30%,
+      var(--color-bg-primary) 45%,
+      var(--color-bg-surface-two) 60%
+    );
+
+    background-size: 200% 100%;
+    animation: instagram-skeleton 1.4s linear infinite;
+  }
+
+  @keyframes instagram-skeleton {
+    to {
+      background-position: -200% 0;
+    }
+  }
+
+  .instagram-embed .instagram-media {
+    position: relative;
+    z-index: 1;
+
+    width: clamp(100px, 100%, 540px) !important;
     min-width: 0 !important;
-    max-width: 540px !important;
     margin: 0 auto !important;
   }
 
@@ -344,13 +371,95 @@ image: "/media/images/newspaper-brain.webp"
   }
 </style>
 
-<script async src="https://www.instagram.com/embed.js"></script>
 <script type="module">
-  const DOM = {
-    backButton: document.querySelector(".news-back-button"),
+  const backButton = document.querySelector(".news-back-button");
+  const header = document.querySelector(".news-header");
+  const topTracker = document.querySelector(".top-tracker");
+  const instagramBlocks = document.querySelectorAll(".instagram-embed");
+
+  backButton?.addEventListener("click", () => {
+    handleBackButtonClick(backButton);
+  });
+
+  if (header && topTracker) {
+    new IntersectionObserver(([entry]) => {
+      header.classList.toggle("scrolled", !entry.isIntersecting);
+    }).observe(topTracker);
+  }
+
+  let instagramScript;
+
+  const loadInstagram = () =>
+    (instagramScript ||= new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+
+      script.src = "https://www.instagram.com/embed.js";
+      script.async = true;
+      script.onload = resolve;
+      script.onerror = reject;
+
+      document.body.appendChild(script);
+    }));
+
+  const loadEmbed = (block) => {
+    if (block.dataset.loaded) return;
+
+    block.dataset.loaded = "true";
+
+    const embed = document.createElement("blockquote");
+
+    embed.className = "instagram-media";
+    embed.dataset.instgrmPermalink = block.dataset.instagramUrl;
+    embed.dataset.instgrmVersion = "14";
+
+    block.appendChild(embed);
+
+    loadInstagram()
+      .then(() => {
+        window.instgrm?.Embeds?.process();
+
+        const check = setInterval(() => {
+          if (embed.querySelector("iframe")) {
+            clearInterval(check);
+            block.querySelector(".instagram-placeholder")?.remove();
+          }
+        }, 100);
+
+        setTimeout(() => clearInterval(check), 10000);
+      })
+      .catch(() => {
+        delete block.dataset.loaded;
+      });
   };
 
-  DOM.backButton.addEventListener("click", () => {
-    handleBackButtonClick(DOM.backButton);
-  });
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+
+          observer.unobserve(entry.target);
+          loadEmbed(entry.target);
+        });
+      },
+      { rootMargin: "100px 0px" },
+    );
+
+    instagramBlocks.forEach((block) => observer.observe(block));
+  } else {
+    const check = () => {
+      instagramBlocks.forEach((block) => {
+        if (
+          !block.dataset.loaded &&
+          block.getBoundingClientRect().top < innerHeight + 100
+        ) {
+          loadEmbed(block);
+        }
+      });
+    };
+
+    addEventListener("scroll", check, { passive: true });
+    addEventListener("resize", check);
+    check();
+  }
 </script>

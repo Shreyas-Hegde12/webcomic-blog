@@ -31,7 +31,7 @@ function areBoxesSameSize() {
 
   return (
     Math.abs(blue.width - red.width) <= 1 &&
-    Math.abs(blue.height - red.height) <= 2
+    Math.abs(blue.height - red.height) <= 8
   );
 }
 

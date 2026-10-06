@@ -2,11 +2,9 @@
 @import "tailwindcss/utilities.css";
 
 @theme {
-  /* Absolute Base */
   --color-white: #ffffff;
   --color-black: #000000;
 
-  /* Neutrals (50 - 990) */
   --color-neutral-50: #f8f8f8;
   --color-neutral-100: #f5f5f5;
   --color-neutral-200: #eeeeee;
@@ -16,8 +14,9 @@
   --color-neutral-900: #222222;
   --color-neutral-925: #202020;
   --color-neutral-950: #1a1a1a;
-  --color-neutral-975: #121212;
-  --color-neutral-980: #171717;
+  --color-neutral-975: #171717;
+  --color-neutral-980: #141414;
+  --color-neutral-985: #121212;
   --color-neutral-990: #070707;
 
   /* Accents */
@@ -67,23 +66,39 @@
 * {
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent !important;
+  -webkit-touch-callout: none;
+}
+
+*,
+*::before,
+*::after {
   box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  display: none;
 }
 
 html {
   scroll-behavior: smooth;
+  scrollbar-width: none;
 }
 
 body {
   background-color: var(--color-bg-primary);
   color: var(--color-text-primary);
   word-wrap: break-word;
-}
 
-html,
-body,
-main {
-  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  background-image:
+    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+
+  background-size: 25.6vw 25.4vw;
+  background-position: 0 -20px;
 }
 
 img {
@@ -112,6 +127,10 @@ iframe {
   border: none;
 }
 
+:root {
+  color-scheme: light dark;
+}
+
 ::placeholder {
   color: currentColor;
   opacity: 1;
@@ -129,32 +148,30 @@ button {
   border: 0;
 }
 
-div {
-  -webkit-tap-highlight-color: transparent;
-}
-
 /* utils */
-.content-wrapper, .content {
+.content-wrapper,
+.content {
   min-height: 100%;
 }
 
 .content {
   position: relative;
-  box-sizing: border-box;
-  padding-top: clamp(5px, 10%, 75px);
+
+  margin-top: clamp(5px, 10%, 75px);
 }
 
 .image-background {
-  background-color: var(--color-bg-subtle);
+  background-color: var(--color-bg-surface-two);
 }
 
 .no-scroll {
   height: 100vh;
+  height: 100svh;
   overflow: hidden;
 }
 
 /* Mobile: < 768px */
-@media (max-width: 649px) {
+@media (max-width: 650px) {
   .hide-mobile {
     display: none !important;
   }
@@ -165,7 +182,7 @@ div {
 }
 
 /* Tablet: 768px–1023px */
-@media (min-width: 649px) and (max-width: 1023px) {
+@media (min-width: 650px) and (max-width: 1023.5px) {
   .hide-tablet {
     display: none !important;
   }
@@ -186,13 +203,35 @@ div {
   }
 }
 
+.liquid-mask {
+  --origin-x-px: 0px;
+  --origin-y-px: 0px;
+  --reveal-radius: 0px;
+
+  -webkit-mask-image: radial-gradient(
+    circle at var(--origin-x-px) var(--origin-y-px),
+    #000 0px,
+    #000 var(--reveal-radius),
+    transparent calc(var(--reveal-radius) + 0px)
+  );
+
+  mask-image: radial-gradient(
+    circle at var(--origin-x-px) var(--origin-y-px),
+    #000 0px,
+    #000 var(--reveal-radius),
+    transparent calc(var(--reveal-radius) + 0px)
+  );
+
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
 /* ==========================================================================
    Comic
    ========================================================================== */
 
 .comic-image {
-  width: 87vw;
-  max-width: 580px;
+  width: clamp(100px, 87vw, 580px);
   height: auto;
   filter: saturate(0.75);
 }
@@ -243,7 +282,7 @@ div {
   color: white;
   border-radius: 6px;
 
-  font-family: "Open Sans";
+  font-family: "Open Sans", sans-serif;
   font-size: min(4vw, 16px);
   white-space: nowrap;
 
@@ -311,7 +350,6 @@ div {
    ========================================================================== */
 
 .search {
-  box-sizing: border-box;
   position: absolute;
   top: 0;
   left: 0;
@@ -324,7 +362,7 @@ div {
 
   padding: 2%;
   background: var(--color-bg-primary);
-  border-bottom: 2px solid var(--color-bg-subtle);
+  border-bottom: 2px solid var(--color-bg-surface-two);
 }
 
 .search__close {
@@ -333,31 +371,25 @@ div {
   right: 0;
 
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
+  align-items: center;
 
   height: 100%;
-  aspect-ratio: 1.25 / 1;
+  aspect-ratio: 1.15 / 1;
 
   padding: 0;
   border: 0;
 
   background: transparent;
-  color: white;
 
   font-size: min(3vw, 30px) !important;
   cursor: pointer;
 }
 
 .search__close-icon {
-  display: grid;
-  place-items: center;
-
-  height: 100%;
+  width: auto;
+  height: 60%;
   aspect-ratio: 1 / 1;
-
-  background: black;
-  border-radius: 500px;
-  clip-path: circle(25%);
 }
 
 .search-input {
@@ -365,17 +397,15 @@ div {
   flex: 1;
   padding-inline: 5%;
   font-size: min(4.5vw, 20px);
+  font-family: "Open Sans", sans-serif;
   color: var(--color-text-primary);
   background: var(--color-bg-primary);
   outline: none;
 }
 
 /* Search results */
-
 .search-result {
   position: relative;
-
-  box-sizing: border-box;
 
   display: flex;
 
@@ -387,7 +417,7 @@ div {
 
   width: 100%;
 
-  height: clamp(140px, 17vh ,200px);
+  height: clamp(120px, 17vh, 200px);
 
   margin: 0;
 
@@ -440,7 +470,7 @@ div {
 
   text-align: left;
 
-  font-family: acme;
+  font-family: "Acme", sans-serif;
 }
 
 .search-result::after {
@@ -456,7 +486,7 @@ div {
 
   height: 2px;
 
-  background: var(--color-bg-muted);
+  background: var(--color-bg-surface);
 
   border-radius: 80px;
 }
@@ -479,6 +509,7 @@ div {
   height: auto;
 
   max-height: 70vh;
+  max-height: 70svh;
 
   overflow-x: hidden;
 
@@ -487,16 +518,17 @@ div {
   background: var(--color-bg-primary);
 }
 
-.search-backdrop {
+.search-background {
   position: fixed;
-
+  inset: 0;
   z-index: 1003;
-
   display: none;
+}
 
-  backdrop-filter: blur(0);
+.search-background.active {
+  display: block;
 
-  transition: backdrop-filter linear 0.4s;
+  backdrop-filter: blur(8px);
 }
 
 /* ==========================================================================
@@ -536,7 +568,7 @@ div {
 }
 
 .mobile-header__name {
-  font-family: indie flower;
+  font-family: "Indie Flower", sans-serif;
   font-size: clamp(10px, 6vw, 30px);
   font-weight: bold;
 }
@@ -572,14 +604,14 @@ div {
    Mobile Menu
    ========================================================================== */
 
-.mobile-menu {
+.menu-nav {
   position: fixed;
   inset: 0;
   z-index: 1005;
 
   pointer-events: none;
 
-  --reveal-radius: 0px;
+  /* --reveal-radius: 0px;
 
   -webkit-mask-image: radial-gradient(
     circle at 50% 90%,
@@ -600,22 +632,25 @@ div {
 
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
+ */
 }
 
-.mobile-menu.open {
+.menu-nav.open {
   pointer-events: auto;
 }
 
-.mobile-menu .menu-backdrop {
+.menu-nav .menu-background {
   position: fixed;
   inset: 0;
   z-index: 0;
   height: 100vh;
+  height: 100dvh;
+
   overflow: hidden;
   background-color: black;
 }
 
-.mobile-menu__liquid {
+.menu-nav__liquid {
   position: fixed;
   inset: 0;
   z-index: 10;
@@ -624,160 +659,86 @@ div {
 
   width: 100%;
   height: 100vh;
+  height: 100dvh;
 
   pointer-events: none;
 }
 
-.mobile-menu .mobile-menu__home {
+.menu-nav .menu-nav__home {
   position: fixed;
   top: 2%;
   left: 3%;
   z-index: 2;
 
-  display: block;
-
   width: 35vw;
-  height: 38vw;
+  height: 45vw;
 
   color: white;
 
-  font-family: "Gloria Hallelujah";
+  font-family: "Gloria Hallelujah", sans-serif;
   font-weight: 400;
   font-size: min(14.8vw, 70px);
   text-align: center;
 }
 
-.mobile-menu .mobile-menu__home-tick {
+.menu-nav .menu-nav__home-tick {
   position: absolute;
-  top: 4%;
+  top: 8%;
   left: 13%;
 
   animation: tick_tick steps(2) 1s infinite;
 }
 
-.mobile-menu .mobile-menu__home:hover {
+.menu-nav .menu-nav__home:hover {
   color: var(--color-yellow-400) !important;
 }
 
-.mobile-menu ul {
+.menu-nav ul {
   z-index: 2;
   width: 95%;
   gap: 0;
 }
 
-.mobile-menu ul li {
+.menu-nav ul li {
   width: 100%;
   max-width: 650px;
   height: auto;
 
   list-style: none;
 
-  font-family: "Gloria Hallelujah";
-  font-size: min(9.7vw, 56px);
-  aspect-ratio: 30 / 7.8;
+  font-family: "Gloria Hallelujah", sans-serif;
+  font-size: min(9vw, 45px);
+  aspect-ratio: 30 / 9;
 }
 
-.mobile-menu li a {
+.menu-nav li a {
   display: flex;
   align-items: center;
   justify-content: center;
 
   width: 100%;
-  gap: min(6vw, 15px);
-  padding-bottom: 8vw;
+  padding: min(4.5vw, 20px);
 
   color: white !important;
 }
 
-.mobile-menu li a:hover {
+.menu-nav li a:hover {
   color: var(--color-yellow-400) !important;
 }
 
-.mobile-menu .mobile-menu__socials {
+.menu-nav .menu-nav__socials {
   position: absolute;
-  bottom: 10%;
+  bottom: min(8%, 80px);
   z-index: 2;
 
   width: 48%;
 }
 
-.mobile-menu__socials > a {
+.menu-nav__socials > a {
   width: 100%;
   aspect-ratio: 1 / 1;
 
   fill: white !important;
-}
-
-/* ==========================================================================
-   Spill Menu
-   ========================================================================== */
-
-.spill-menu {
-  position: fixed;
-  inset: 0;
-  z-index: 1005;
-  overflow: hidden;
-
-  background: var(--color-neutral-990);
-
-  --reveal-radius: 0px;
-
-  -webkit-mask-image: radial-gradient(
-    circle at 90% 85%,
-    var(--color-black) 0,
-    var(--color-black) var(--reveal-radius),
-    transparent calc(var(--reveal-radius) + 0px)
-  );
-
-  mask-image: radial-gradient(
-    circle at 90% 85%,
-    var(--color-black) 0,
-    var(--color-black) var(--reveal-radius),
-    transparent calc(var(--reveal-radius) + 0px)
-  );
-
-  -webkit-mask-repeat: no-repeat;
-  mask-repeat: no-repeat;
-
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
-
-  pointer-events: none;
-}
-
-.spill-menu.open {
-  pointer-events: auto;
-}
-
-.spill-menu__list {
-  gap: min(4vw, 40px);
-}
-
-.spill-menu__list li {
-  width: 100%;
-  max-width: 650px;
-  height: auto;
-
-  overflow: hidden;
-  list-style: none;
-
-  font-family: "Gloria Hallelujah";
-  font-size: clamp(40px, 3.3vw, 65px) !important;
-}
-
-.spill-menu__list a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  width: 100%;
-  gap: min(2vw, 30px);
-
-  color: white !important;
-}
-
-.spill-menu__list a:hover {
-  color: var(--color-yellow-400) !important;
 }
 
 /* ==========================================================================
@@ -803,7 +764,7 @@ div {
   left: 0;
   z-index: 1002;
 
-  background: var(--color-black);
+  background: var(--color-neutral-990);
 }
 
 .desktop-menu a {
@@ -823,7 +784,7 @@ div {
 
   height: 100%;
 
-  font-family: "Gloria Hallelujah";
+  font-family: "Gloria Hallelujah", sans-serif;
   font-size: 2vw;
   font-weight: 600;
 
@@ -872,7 +833,7 @@ div {
   left: 0;
   z-index: -1;
 
-  filter: saturate(0) contrast(1.04);
+  filter: saturate(0) contrast(1.1);
 }
 
 .settings-emoji {
@@ -883,29 +844,30 @@ div {
   vertical-align: middle;
 
   width: 19vw;
-  max-width: 240px;
+  max-width: 90px;
   transform: translateY(-15%);
 }
 
 /* ==========================================================================
    Min-Width Breakpoints (Desktop Scalings & Swaps)
    ========================================================================== */
-
-@media (min-width: 561px) {
-  .settings-emoji {
-    min-width: 80px;
-    width: 8vw;
-    max-width: 95px;
-    transform: translateY(-7%);
+@media (min-width: 450px) {
+  .menu-nav ul li {
+    aspect-ratio: auto !important;
   }
 }
-
 @media (min-width: 650px) {
+  .comic-image {
+    width: clamp(100px, 65vw, 550px);
+  }
   #comic-title {
     font-size: clamp(45px, 3.1vw, 65px) !important;
   }
   .mobile-header {
     margin-bottom: 0px !important;
+  }
+  body {
+    background-size: 150px 150px !important;
   }
 }
 
@@ -915,20 +877,19 @@ div {
 
 @media (prefers-color-scheme: light) {
   :root {
-    --color-bg-base: var(--color-white);
+    --color-bg-theme: var(--color-white);
     --color-bg-primary: var(--color-white);
+    --color-bg-surface: var(--color-neutral-50);
+    --color-bg-surface-two: var(--color-neutral-200);
+
     --color-text-primary: var(--color-black);
-    --color-bg-muted: var(--color-neutral-50);
-    --color-bg-subtle: var(--color-neutral-200);
     --color-text-muted: var(--color-neutral-900);
+
+    --color-grid-line: rgba(0, 0, 0, 0.035);
   }
 
   .only-dark {
     display: none !important;
-  }
-
-  .comic-image.image-background {
-    background: var(--color-neutral-200);
   }
 
   .search-result::after {
@@ -942,12 +903,16 @@ div {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --color-bg-base: var(--color-black);
-    --color-bg-primary: var(--color-neutral-925);
+    --color-bg-theme: var(--color-black);
+    --color-bg-primary: var(--color-neutral-950);
+    /* var(--color-neutral-925); */
+
     --color-text-primary: var(--color-white);
-    --color-bg-muted: var(--color-neutral-980);
-    --color-bg-subtle: var(--color-neutral-800);
+    --color-bg-surface: var(--color-neutral-980);
+    --color-bg-surface-two: var(--color-neutral-925);
     --color-text-muted: var(--color-neutral-200);
+
+    --color-grid-line: rgba(255, 255, 255, 0.035);
   }
 
   .only-light {

@@ -22,9 +22,13 @@ const CUSTOM_EMOJIS = {
     url: "/media/images/egg-w200.webp",
     aspectRatio: "200 / 170",
   },
+  sad: {
+    url: "/media/images/what-w200.webp",
+    aspectRatio: "200 / 170",
+  },
 };
 
-const EMOJI_REGEX = /!(shy|omg|stars|wow|egg)\b/gi;
+const EMOJI_REGEX = /!(shy|omg|stars|wow|egg|sad)\b/gi;
 
 function toEmoji(container = document) {
   const elements = container.matches?.("[data-emoji]")
@@ -98,228 +102,204 @@ function toEmoji(container = document) {
 toEmoji();
 
 // Animation Liquid reveal
+const revealRegistry = new WeakMap();
 
-function createLiquidReveal({
-  element,
-  originX = 50,
-  originY = 90,
-  speed = 1,
-  easing = (t) => t * t * (3 - 2 * t),
-} = {}) {
-  const revealElement =
+function liquidReveal(element, action = "toggle", options = {}) {
+  const target =
     typeof element === "string" ? document.querySelector(element) : element;
+  if (!target) return;
 
-  if (!revealElement) return null;
+  // 1. Get or initialize internal state for this element
+  let state = revealRegistry.get(target);
 
-  let animationFrame = null;
-  let animationId = 0;
+  if (!state) {
+    state = {
+      isOpen: false,
+      currentRadius: 0,
+      animationFrame: null,
+      animationId: 0,
+      config: {
+        originX: 50,
+        originY: 50,
+        speed: 1,
+        easing: (t) => t * t * (3 - 2 * t),
+      },
+    };
 
-  let currentRadius = 0;
-  let isOpen = false;
+    revealRegistry.set(target, state);
 
-  // ---------------------------------------------------------
-  // Get the radius required to completely cover the viewport
-  // ---------------------------------------------------------
+    // Throttled window resize listener
+    let resizeScheduled = false;
+    window.addEventListener(
+      "resize",
+      () => {
+        if (!state.isOpen || resizeScheduled) return;
+        resizeScheduled = true;
 
-  function getMaximumRadius() {
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-
-    const centerX = width * (originX / 100);
-    const centerY = height * (originY / 100);
-
-    return Math.max(
-      Math.hypot(centerX, centerY),
-      Math.hypot(width - centerX, centerY),
-      Math.hypot(centerX, height - centerY),
-      Math.hypot(width - centerX, height - centerY),
+        requestAnimationFrame(() => {
+          const { maxRadius, originPxX, originPxY } = calculateGeometry(
+            target,
+            state.config.originX,
+            state.config.originY,
+          );
+          applyStyles(target, state, maxRadius, originPxX, originPxY);
+          resizeScheduled = false;
+        });
+      },
+      { passive: true },
     );
   }
 
-  // ---------------------------------------------------------
-  // Apply the liquid boundary
-  // ---------------------------------------------------------
+  // 2. Update runtime configuration options
+  state.config = { ...state.config, ...options };
 
-  function setRadius(radius) {
-    currentRadius = radius;
+  // 3. Geometry Calculator
+  function calculateGeometry(el, originX, originY) {
+    const rect = el.getBoundingClientRect();
+    const width = rect.width;
+    const height = rect.height;
 
-    revealElement.style.setProperty("--reveal-radius", `${radius}px`);
+    const originPxX = width * (originX / 100);
+    const originPxY = height * (originY / 100);
+
+    const distTopLeft = Math.hypot(originPxX, originPxY);
+    const distTopRight = Math.hypot(width - originPxX, originPxY);
+    const distBottomLeft = Math.hypot(originPxX, height - originPxY);
+    const distBottomRight = Math.hypot(width - originPxX, height - originPxY);
+
+    // Safety buffer (+10px) guarantees corner coverage on wide/high-DPI screens
+    const maxRadius =
+      Math.ceil(
+        Math.max(distTopLeft, distTopRight, distBottomLeft, distBottomRight),
+      ) + 10;
+
+    return { originPxX, originPxY, maxRadius };
   }
 
-  // ---------------------------------------------------------
-  // Animate the liquid
-  // ---------------------------------------------------------
-
-  function animateLiquid(opening) {
-    cancelAnimationFrame(animationFrame);
-
-    const thisAnimation = ++animationId;
-
-    const startRadius = currentRadius;
-
-    const targetRadius = opening ? getMaximumRadius() : 0;
-
-    const distance = Math.abs(targetRadius - startRadius);
-
-    const duration = Math.max(500, Math.min(850, (distance * 1.35) / speed));
-
-    const startTime = performance.now();
-
-    function frame(now) {
-      if (thisAnimation !== animationId) {
-        return;
-      }
-
-      const elapsed = now - startTime;
-
-      let progress = Math.min(elapsed / duration, 1);
-
-      progress = easing(progress);
-
-      const radius = startRadius + (targetRadius - startRadius) * progress;
-
-      setRadius(radius);
-
-      if (progress < 1) {
-        animationFrame = requestAnimationFrame(frame);
-      } else {
-        setRadius(targetRadius);
-
-        if (!opening) {
-          /*
-           * Fully closed.
-           * Remove the open state only AFTER the
-           * liquid has completely disappeared.
-           */
-          revealElement.classList.remove("open");
-
-          document.body.style.overflow = "";
-        }
-      }
-    }
-
-    animationFrame = requestAnimationFrame(frame);
+  // 4. Style Applicator
+  function applyStyles(el, currentState, radius, originPxX, originPxY) {
+    currentState.currentRadius = radius;
+    el.style.setProperty("--origin-x-px", `${originPxX}px`);
+    el.style.setProperty("--origin-y-px", `${originPxY}px`);
+    el.style.setProperty("--reveal-radius", `${radius}px`);
   }
 
-  // ---------------------------------------------------------
-  // Open / close
-  // ---------------------------------------------------------
+  // 5. Determine Target State
+  const shouldOpen = action === "toggle" ? !state.isOpen : action === "open";
 
-  function open() {
-    isOpen = true;
+  // Guard clause: avoid re-animating if already in target state (except toggle)
+  if (state.isOpen === shouldOpen && action !== "toggle") return;
 
-    /*
-     * Make the full-screen element exist FIRST.
-     *
-     * Its contents are already at their final positions.
-     */
-    revealElement.classList.add("open");
+  state.isOpen = shouldOpen;
 
+  // 6. Setup layout state
+  target.classList.add("open");
+  if (shouldOpen) {
     document.body.style.overflow = "hidden";
-
-    /*
-     * Start exactly from wherever the liquid currently is.
-     * This preserves interrupted-animation behavior.
-     */
-    animateLiquid(true);
   }
 
-  function close() {
-    isOpen = false;
-
-    /*
-     * Keep the element open while the liquid flows back out.
-     */
-    revealElement.classList.add("open");
-
-    document.body.style.overflow = "hidden";
-
-    animateLiquid(false);
-  }
-
-  // ---------------------------------------------------------
-  // Initial state
-  // ---------------------------------------------------------
-
-  setRadius(0);
-
-  revealElement.classList.remove("open");
-
-  // ---------------------------------------------------------
-  // Recalculate correctly when viewport changes
-  // ---------------------------------------------------------
-
-  window.addEventListener(
-    "resize",
-    function () {
-      if (!isOpen) {
-        return;
-      }
-
-      /*
-       * If the menu is currently open and the device rotates,
-       * preserve the current visual progress.
-       */
-      const maximumRadius = getMaximumRadius();
-
-      if (currentRadius > maximumRadius) {
-        setRadius(maximumRadius);
-      }
-    },
-    { passive: true },
+  const { originPxX, originPxY, maxRadius } = calculateGeometry(
+    target,
+    state.config.originX,
+    state.config.originY,
   );
 
-  // ---------------------------------------------------------
-  // Public controls
-  // ---------------------------------------------------------
+  // Accessibility check for reduced motion
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  if (prefersReducedMotion) {
+    applyStyles(
+      target,
+      state,
+      shouldOpen ? maxRadius : 0,
+      originPxX,
+      originPxY,
+    );
+    if (!shouldOpen) {
+      target.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+    return;
+  }
 
-  return {
-    open,
-    close,
+  // 7. Animation Loop
+  cancelAnimationFrame(state.animationFrame);
+  const currentAnimationId = ++state.animationId;
 
-    toggle() {
-      if (isOpen) {
-        close();
-      } else {
-        open();
+  const startRadius = state.currentRadius;
+  const targetRadius = shouldOpen ? maxRadius : 0;
+  const distance = Math.abs(targetRadius - startRadius);
+
+  const duration = Math.max(
+    400,
+    Math.min(850, (distance * 1.35) / state.config.speed),
+  );
+  const startTime = performance.now();
+
+  function frame(now) {
+    if (state.animationId !== currentAnimationId) return;
+
+    const elapsed = now - startTime;
+    let progress = Math.min(elapsed / duration, 1);
+    progress = state.config.easing(progress);
+
+    const radius = startRadius + (targetRadius - startRadius) * progress;
+    applyStyles(target, state, radius, originPxX, originPxY);
+
+    if (progress < 1) {
+      state.animationFrame = requestAnimationFrame(frame);
+    } else {
+      applyStyles(target, state, targetRadius, originPxX, originPxY);
+
+      if (!shouldOpen) {
+        target.classList.remove("open");
+        document.body.style.overflow = "";
       }
-    },
+    }
+  }
 
-    isOpen() {
-      return isOpen;
-    },
-  };
+  state.animationFrame = requestAnimationFrame(frame);
 }
 
 /* =========================================================
-   MOBILE MENU
+   Public Utility API Functions
    ========================================================= */
 
-const mobileReveal = createLiquidReveal({
-  element: ".mobile-menu",
+function toggleReveal(element, options) {
+  liquidReveal(element, "toggle", options);
+}
 
-  // EXACT same origin as the original
-  originX: 50,
-  originY: 90,
-});
+function openReveal(element, options) {
+  liquidReveal(element, "open", options);
+}
 
-/* =========================================================
-   KEEP EXISTING MOBILE MENU API
-   ========================================================= */
+function closeReveal(element, options) {
+  liquidReveal(element, "close", options);
+}
 
-let mobileMenuOpen = false;
+// hide selective items of menu based on screen aspect ratio
+function updateMenuLayout() {
+  const menu = document.querySelector(".menu-nav");
 
-function toggleMobileMenu() {
-  if (!mobileReveal) return;
-
-  mobileMenuOpen = !mobileMenuOpen;
-
-  if (mobileMenuOpen) {
-    mobileReveal.open();
-  } else {
-    mobileReveal.close();
+  if (menu?.checkVisibility()) {
+    if (screen.width / screen.height > 0.64) {
+      document
+        .querySelectorAll(".menu-nav__socials, .menu-nav__home")
+        .forEach((el) => {
+          el.classList.add("hidden");
+        });
+    } else {
+      document
+        .querySelectorAll(".menu-nav__socials, .menu-nav__home")
+        .forEach((el) => {
+          el.classList.remove("hidden");
+        });
+    }
   }
 }
+updateMenuLayout();
+window.addEventListener("resize", updateMenuLayout, { passive: true });
 
 // Delay
 function sleep(ms) {
@@ -452,20 +432,19 @@ function setDiscoveredEgg(index, imgUrl) {
 const searchBar = document.querySelector(".search");
 const searchInput = document.querySelector(".search-input");
 const searchResults = document.querySelector(".search-results");
-const searchBackground = document.querySelector(".search-backdrop");
+const searchBackground = document.querySelector(".search-background");
 
 function openSearch() {
   document.body.classList.add("no-scroll");
 
   searchBar.style.display = "flex";
   searchResults.style.display = "flex";
-  searchBackground.style.display = "block";
 
   searchInput.focus();
 
   requestAnimationFrame(() => {
     requestAnimationFrame(() => {
-      searchBackground.style.backdropFilter = "blur(8px)";
+      searchBackground.classList.add("active");
     });
   });
 }
@@ -476,15 +455,7 @@ function closeSearch() {
   searchBar.style.display = "none";
   searchResults.style.display = "none";
 
-  searchBackground.style.backdropFilter = "blur(0px)";
-
-  searchBackground.addEventListener(
-    "transitionend",
-    () => {
-      searchBackground.style.display = "none";
-    },
-    { once: true },
-  );
+  searchBackground.classList.remove("active");
 }
 
 let searchData = [];
@@ -702,7 +673,7 @@ function showSearchResults(searchResults) {
     resultsDiv.style.justifyContent = "center";
     resultsDiv.style.alignItems = "center";
     resultsDiv.innerHTML = `
-			<p style="font-family:open sans; text-align: center; width: 100%; margin: 0;" data-emoji> !omg  &nbsp; No comics found. </p>
+			<p style='font-family: "Open Sans", sans-serif; text-align: center; width: 100%; margin: 0;' data-emoji> !omg  &nbsp; No comics found. </p>
 		`;
     toEmoji(resultsDiv);
     return;
@@ -755,66 +726,49 @@ function showSearchResults(searchResults) {
   });
 }
 
-const actions = {
-  home() {
-    window.location.href = "/#comics";
-  },
-
-  openSearch() {
-    openSearch();
-  },
-
-  closeSearch() {
-    closeSearch();
-  },
-
-  toggleMobileMenu() {
-    toggleMobileMenu();
-  },
-
-  searchInput(event) {
-    searchQuery(event);
-  },
-
-  mobileHome() {
-    if (window.location.pathname === "/") {
-      toggleMobileMenu();
-    } else {
-      window.location.href = "/#comics";
-    }
-  },
-};
-
 document.querySelectorAll("[data-action]").forEach((element) => {
   const action = element.dataset.action;
 
-  if (action === "search-input") {
-    element.addEventListener("input", actions.searchInput);
-    return;
-  }
+  switch (action) {
+    case "search-input":
+      element.addEventListener("input", searchQuery);
+      break;
 
-  if (action === "home") {
-    element.addEventListener("click", actions.home);
-    return;
-  }
+    case "nav-home":
+      element.addEventListener("click", () => {
+        window.location.href = "/#comics";
+      });
+      break;
 
-  if (action === "open-search") {
-    element.addEventListener("click", actions.openSearch);
-    return;
-  }
+    case "open-search":
+      element.addEventListener("click", openSearch);
+      break;
 
-  if (action === "close-search") {
-    element.addEventListener("click", actions.closeSearch);
-    return;
-  }
+    case "close-search":
+      element.addEventListener("click", closeSearch);
+      break;
 
-  if (action === "toggle-mobile-menu") {
-    element.addEventListener("click", actions.toggleMobileMenu);
-    return;
-  }
+    case "toggle-mobile-menu":
+      element.addEventListener("click", () => {
+        toggleReveal(".menu-nav", { originX: 50, originY: 90 });
+      });
+      break;
 
-  if (action === "mobile-home") {
-    element.addEventListener("click", actions.mobileHome);
+    case "close-menu":
+      element.addEventListener("click", () => {
+        closeReveal(".menu-nav");
+      });
+      break;
+
+    case "menu-home":
+      element.addEventListener("click", () => {
+        if (window.location.pathname === "/") {
+          toggleReveal(".menu-nav", { originX: 50, originY: 90 });
+        } else {
+          window.location.href = "/#comics";
+        }
+      });
+      break;
   }
 });
 
@@ -824,10 +778,6 @@ document.querySelectorAll("[data-social-navigation]").forEach((link) => {
 
     const url = link.dataset.socialNavigation;
 
-    if (typeof window.navigateTo === "function") {
-      window.navigateTo(url, 600, "_blank");
-    } else {
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
+    navigateTo(url, 600, "_blank");
   });
 });

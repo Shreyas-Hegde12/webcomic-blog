@@ -4,4 +4,5 @@ node_modules/
 
 src/robots.txt.liquid
 src/search.json.liquid
-sitemap.liquid
+src/sitemap.liquid
+src/site.webmanifest.liquid

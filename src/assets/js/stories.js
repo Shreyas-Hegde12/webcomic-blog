@@ -1,109 +1,3 @@
-function magnifier({ image, lens, container, zoom = 1.8 }) {
-  if (!image || !lens || !container) return;
-
-  lens.style.backgroundImage = `url(${image.getAttribute("data-src")})`;
-
-  let startPointerX = 0;
-  let startPointerY = 0;
-  let startLensX = 0;
-  let startLensY = 0;
-
-  let containerWidth = 0;
-  let containerHeight = 0;
-  let lensWidth = 0;
-  let lensHeight = 0;
-
-  function updateDimensions() {
-    containerWidth = container.offsetWidth;
-    containerHeight = container.offsetHeight;
-    lensWidth = lens.offsetWidth;
-    lensHeight = lens.offsetHeight;
-
-    lens.style.backgroundSize = `${zoom * image.offsetWidth}px ${
-      zoom * image.offsetHeight
-    }px`;
-  }
-
-  function startZoom(event) {
-    if (
-      event.target.tagName === "INPUT" ||
-      event.target.tagName === "TEXTAREA" ||
-      (event.touches && event.touches.length > 1)
-    ) {
-      return;
-    }
-
-    event.preventDefault();
-    updateDimensions();
-
-    const pointer = event.touches ? event.touches[0] : event;
-
-    startPointerX = pointer.clientX;
-    startPointerY = pointer.clientY;
-
-    startLensX =
-      parseInt(lens.style.left, 10) ||
-      parseInt(window.getComputedStyle(lens).left, 10) ||
-      0;
-
-    startLensY =
-      parseInt(lens.style.top, 10) ||
-      parseInt(window.getComputedStyle(lens).top, 10) ||
-      0;
-
-    container.style.cursor = "grabbing";
-    window.document.body.style.cursor = "grabbing";
-
-    window.addEventListener("mousemove", moveLens);
-    window.addEventListener("mouseup", endZoom);
-    window.addEventListener("touchmove", moveLens, { passive: false });
-    window.addEventListener("touchend", endZoom);
-  }
-
-  function moveLens(event) {
-    event.preventDefault();
-
-    const pointer = event.touches ? event.touches[0] : event;
-
-    const deltaX = pointer.clientX - startPointerX;
-    const deltaY = pointer.clientY - startPointerY;
-
-    const newLensX = Math.max(
-      0,
-      Math.min(startLensX + deltaX, containerWidth - lensWidth),
-    );
-
-    const newLensY = Math.max(
-      0,
-      Math.min(startLensY + deltaY, containerHeight - lensHeight),
-    );
-
-    lens.style.left = `${newLensX}px`;
-    lens.style.top = `${newLensY}px`;
-
-    lens.style.backgroundPosition = `-${zoom * newLensX}px -${
-      zoom * newLensY
-    }px`;
-  }
-
-  function endZoom() {
-    container.style.cursor = "grab";
-    window.document.body.style.cursor = "default";
-
-    window.removeEventListener("mousemove", moveLens);
-    window.removeEventListener("mouseup", endZoom);
-    window.removeEventListener("touchmove", moveLens);
-    window.removeEventListener("touchend", endZoom);
-  }
-
-  container.addEventListener("mousedown", startZoom);
-  container.addEventListener("touchstart", startZoom, { passive: false });
-
-  window.addEventListener("resize", updateDimensions);
-
-  updateDimensions();
-}
-
 // Story Page
 const StoryBook = (() => {
   const config = {
@@ -116,7 +10,7 @@ const StoryBook = (() => {
 
   function cacheElements() {
     const q = (selector) => document.querySelector(selector);
-    
+
     elements.lock = q(".story-book .lock");
     elements.lockThumbnail = q(".story-book .lock-thumbnail");
     elements.lockImage = q(".story-book .lock-thumbnail img");
@@ -156,15 +50,27 @@ const StoryBook = (() => {
     elements.map.style.display = "flex";
     elements.mapContent?.classList.add("opening-map");
 
-    magnifier({
-      image: elements.mapImage,
-      lens: elements.lens,
-      container: elements.zoomContainer,
-      zoom: config.mapZoom,
+    loadScript("/assets/js/modules/magnifier.js").then(() => {
+      createMagnifier({
+        source: "/media/images/map2.webp",
+        area: ".zoom-container",
+        interaction: ".the-map",
+        zoom: 1.8,
+        overflow: 30,
+
+        lens: {
+          size: "40%",
+          posX: "70%",
+          posY: "55%",
+          outside: "var(--color-bg-surface)",
+        },
+      });
     });
 
     if (elements.lock) {
-      elements.lock.style.background = getComputedStyle(elements.map).getPropertyValue("--locked-background-focus");
+      elements.lock.style.background = getComputedStyle(
+        elements.map,
+      ).getPropertyValue("--locked-background-focus");
     }
   }
 
@@ -177,7 +83,8 @@ const StoryBook = (() => {
     button.classList.add("animate-bubbly-touch");
     setTimeout(() => button.classList.remove("animate-bubbly-touch"), 1100);
 
-    const isSuccess = input.value.replace(/\s+/g, "").toLowerCase() === config.code;
+    const isSuccess =
+      input.value.replace(/\s+/g, "").toLowerCase() === config.code;
 
     button.style.background = isSuccess ? "green" : "red";
     button.style.color = "white";
@@ -185,15 +92,19 @@ const StoryBook = (() => {
 
     setTimeout(() => {
       if (isSuccess) {
-        [elements.firstPage, elements.map, elements.lock, elements.lockThumbnail]
-          .forEach(el => el && (el.style.display = "none"));
+        [
+          elements.firstPage,
+          elements.map,
+          elements.lock,
+          elements.lockThumbnail,
+        ].forEach((el) => el && (el.style.display = "none"));
 
         elements.bookWrap?.classList.add("book-opened");
         elements.pdfViewer?.setAttribute("src", config.pdfUrl);
       } else {
-        button.style.background = "var(--color-bg-muted)";
+        button.style.background = "var(--color-bg-surface)";
         button.style.color = "var(--color-text-primary)";
-        button.innerHTML = "Enter";
+        button.innerHTML = "Try";
       }
     }, 500);
   }
@@ -203,7 +114,9 @@ const StoryBook = (() => {
 
     elements.lock?.addEventListener("click", openMap);
 
-    elements.passInput?.addEventListener("touchstart", (e) => e.stopPropagation());
+    elements.passInput?.addEventListener("touchstart", (e) =>
+      e.stopPropagation(),
+    );
 
     elements.passSubmitButton?.addEventListener("touchstart", (e) => {
       e.stopPropagation();
