@@ -69,19 +69,19 @@
 }
 
 .animate-arrow-left {
-  animation: arrow_go_left 1.2s 1;
+  animation: arrow-go-left 1.2s 1;
 }
 
 .animate-arrow-right {
-  animation: arrow_go_right 1.2s 1;
+  animation: arrow-go-right 1.2s 1;
 }
 
 .animate-shake {
-  animation: shake_effect 0.45s 2;
+  animation: shake-effect 0.45s 2;
 }
 
 /* Keyframe Animations */
-@keyframes arrow_go_right {
+@keyframes arrow-go-right {
   10% {
     transform: translateX(40%);
   }
@@ -90,7 +90,7 @@
   }
 }
 
-@keyframes arrow_go_left {
+@keyframes arrow-go-left {
   10% {
     transform: rotate(180deg) translateX(40%);
   }
@@ -99,7 +99,7 @@
   }
 }
 
-@keyframes shake_effect {
+@keyframes shake-effect {
   0% {
     transform: translate(0, 0) rotate(0deg);
   }

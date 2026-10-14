@@ -149,19 +149,19 @@
 }
 
 .move-egg {
-  animation: character_run 7s 1;
+  animation: character-run 7s 1;
 }
 
 .move-car {
-  animation: character_run 0.4s 1;
+  animation: character-run 0.4s 1;
 }
 
 .move-frog {
-  animation: character_hop 0.5s 1;
+  animation: character-hop 0.5s 1;
 }
 
 .move-stars {
-  animation: character_run 3s 1;
+  animation: character-run 3s 1;
 }
 
 /* Game - Same Size Boxes */
@@ -196,7 +196,7 @@
 }
 
 /* Keyframes */
-@keyframes character_run {
+@keyframes character-run {
   0% {
     transform: translate(0px, 0px);
   }
@@ -206,7 +206,7 @@
   }
 }
 
-@keyframes character_hop {
+@keyframes character-hop {
   0% {
     transform: translateY(0px);
   }

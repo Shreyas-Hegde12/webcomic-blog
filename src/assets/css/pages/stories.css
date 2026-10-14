@@ -108,7 +108,7 @@
 }
 
 .story-book .lock-thumbnail.see-saw-anim {
-  animation: 5s map_steer infinite;
+  animation: 5s map-steer infinite;
 }
 
 .story-book .lock-thumbnail.closing-image {
@@ -138,7 +138,7 @@
 }
 
 .story-book .map-content.opening-map {
-  animation: opening_map 2s 1;
+  animation: opening-map 2s 1;
   animation-fill-mode: forwards;
   transition: 2s ease-in-out 1;
 }
@@ -256,20 +256,20 @@
    Animations & Keyframes
    ========================================================================== */
 
-@keyframes portal_spin {
+@keyframes portal-spin {
   to {
     transform: rotate(360deg);
   }
 }
 
-@keyframes opening_map {
+@keyframes opening-map {
   to {
     transform: scale(0.75);
     opacity: 1;
   }
 }
 
-@keyframes map_float {
+@keyframes map-float {
   0% {
     transform: rotateZ(4deg);
   }

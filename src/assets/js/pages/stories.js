@@ -34,7 +34,7 @@ function showLock() {
   elements.lock.style.opacity = "1";
   elements.lock.style.pointerEvents = "auto";
   if (elements.lockThumbnail) {
-    elements.lockThumbnail.style.animation = "8s map_float infinite";
+    elements.lockThumbnail.style.animation = "8s map-float infinite";
   }
 }
 

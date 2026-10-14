@@ -219,6 +219,11 @@ button {
   height: auto;
   /* background-color: var(--color-bg-primary); */ /* #ffffff */
 }
+.preview-delay {
+  opacity: 0;
+  animation: fade-in 0.1s forwards;
+  animation-delay: 1s;
+}
 
 /* Mobile: < 768px */
 @media (max-width: 650px) {
@@ -291,25 +296,25 @@ button {
    ========================================================================== */
 
 .animate-soft-touch {
-  animation: soft_touch 1.2s 1;
+  animation: soft-touch 1.2s 1;
 }
 
 .animate-bubbly-touch {
-  animation: bubbly_touch 1.1s 1;
+  animation: bubbly-touch 1.1s 1;
 }
 
 .animate-fade-in {
-  animation: fade_in 1s 1;
+  animation: fade-in 1s 1;
   animation-fill-mode: forwards;
 }
 
 .animate-fade-out {
-  animation: fade_out 1s 1;
+  animation: fade-out 1s 1;
   animation-fill-mode: forwards;
 }
 
 .bubbly-touch:hover {
-  animation: bubbly_touch 1.1s 1;
+  animation: bubbly-touch 1.1s 1;
 }
 
 /* ==========================================================================
@@ -719,7 +724,7 @@ button {
   top: 8%;
   left: 13%;
 
-  animation: tick_tick steps(2) 1s infinite;
+  animation: tick-tick steps(2) 1s infinite;
 }
 
 .menu-nav .menu-nav__home:hover {
@@ -1116,7 +1121,7 @@ button {
    Keyframes
    ========================================================================== */
 
-@keyframes tick_tick {
+@keyframes tick-tick {
   from {
     transform: rotateZ(9deg);
   }
@@ -1125,7 +1130,7 @@ button {
   }
 }
 
-@keyframes soft_touch {
+@keyframes soft-touch {
   13% {
     transform: scale(0.9);
   }
@@ -1137,7 +1142,7 @@ button {
   }
 }
 
-@keyframes squishy_touch {
+@keyframes squishy-touch {
   13% {
     transform: scale(0.7);
   }
@@ -1149,7 +1154,7 @@ button {
   }
 }
 
-@keyframes bubbly_touch {
+@keyframes bubbly-touch {
   16% {
     transform: scale(1.18);
   }
@@ -1161,7 +1166,7 @@ button {
   }
 }
 
-@keyframes bubbly_touch_weak {
+@keyframes bubbly-touch-weak {
   18% {
     transform: scale(1.1);
   }
@@ -1173,7 +1178,7 @@ button {
   }
 }
 
-@keyframes fade_in {
+@keyframes fade-in {
   from {
     opacity: 0;
   }
@@ -1182,7 +1187,7 @@ button {
   }
 }
 
-@keyframes fade_out {
+@keyframes fade-out {
   from {
     opacity: 1;
   }

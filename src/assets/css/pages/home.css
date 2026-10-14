@@ -83,7 +83,7 @@ body {
 }
 
 .more-section img:hover {
-  animation: soft_touch 1.2s 1;
+  animation: soft-touch 1.2s 1;
 }
 
 .more-section .papa-coffee {
@@ -267,7 +267,7 @@ body {
   will-change: transform;
   transform: translate3d(0, 0, 0);
 
-  animation: road_scroll 0.8s linear infinite;
+  animation: road-scroll 0.8s linear infinite;
 }
 
 .animated-car {
@@ -280,7 +280,7 @@ body {
 
   transform: translate(11%, 15.8%) rotate(16.5deg);
 
-  animation: moving_car 3.7s ease 0s infinite normal none running;
+  animation: moving-car 3.7s ease 0s infinite normal none running;
 }
 
 /* ==========================================================================
@@ -333,7 +333,7 @@ body {
 }
 
 /* .tv-screen.active {
-    animation: 0.6s linear forwards tv_reveal;
+    animation: 0.6s linear forwards tv-reveal;
     animation-delay: 500ms;
   } */
 
@@ -387,7 +387,7 @@ body {
 }
 
 /* .tv-overlay.active {
-  animation: crt_tv_effect 1s linear infinite;
+  animation: crt-tv-effect 1s linear infinite;
 } */
 
 .tv-scanline {
@@ -406,7 +406,7 @@ body {
 }
 
 .tv-scanline.active {
-  animation: tv_scan 4s linear infinite;
+  animation: tv-scan 4s linear infinite;
   animation-delay: 500ms;
 }
 
@@ -539,15 +539,15 @@ body {
 }
 
 .tv-loader.is-animating .tv-loader-row:nth-child(1) .tv-loader-bar {
-  animation: bar_one 3s ease 1;
+  animation: bar-one 3s ease 1;
 }
 
 .tv-loader.is-animating .tv-loader-row:nth-child(2) .tv-loader-bar {
-  animation: bar_two 3s ease 1;
+  animation: bar-two 3s ease 1;
 }
 
 .tv-loader.is-animating .tv-loader-row:nth-child(3) .tv-loader-bar {
-  animation: bar_three 3s ease 1;
+  animation: bar-three 3s ease 1;
 }
 /* ==========================================================================
      FROG
@@ -653,7 +653,7 @@ body {
 }
 
 .animate-thanos-hand {
-  animation: thanos_hand_animation 2s steps(48) 1 forwards;
+  animation: thanos-hand-animation 2s steps(48) 1 forwards;
 }
 
 /* ==========================================================================
@@ -1156,7 +1156,7 @@ body {
      ========================================================================== */
 
 .frog-die {
-  animation: cartoon_death 1.8s forwards ease-in-out;
+  animation: cartoon-death 1.8s forwards ease-in-out;
   pointer-events: none;
 }
 
@@ -1173,7 +1173,7 @@ body {
      KEYFRAMES
      ========================================================================== */
 
-@keyframes road_scroll {
+@keyframes road-scroll {
   from {
     transform: translate3d(0, 0, 0);
   }
@@ -1182,7 +1182,7 @@ body {
   }
 }
 
-@keyframes moving_car {
+@keyframes moving-car {
   0% {
     transform: translate(15%, 15.5%) rotateZ(17.5deg);
   }
@@ -1196,13 +1196,13 @@ body {
   }
 }
 
-/* @keyframes tv_reveal {
+/* @keyframes tv-reveal {
     100% {
       clip-path: circle(100%);
     }
   } */
 
-@keyframes crt_tv_effect {
+@keyframes crt-tv-effect {
   0% {
     background-position-y: 0%;
   }
@@ -1211,14 +1211,14 @@ body {
   }
 }
 
-@keyframes tv_scan {
+@keyframes tv-scan {
   100% {
     opacity: 0;
     transform: translateY(calc(100cqh + 100%));
   }
 }
 
-@keyframes bar_one {
+@keyframes bar-one {
   0% {
     width: 10%;
     background-color: #7382f5;
@@ -1235,7 +1235,7 @@ body {
   }
 }
 
-@keyframes bar_two {
+@keyframes bar-two {
   0% {
     width: 50%;
     background-color: #7382f5;
@@ -1252,7 +1252,7 @@ body {
   }
 }
 
-@keyframes bar_three {
+@keyframes bar-three {
   0% {
     width: 20%;
     background-color: #7382f5;
@@ -1269,7 +1269,7 @@ body {
   }
 }
 
-@keyframes thanos_hand_animation {
+@keyframes thanos-hand-animation {
   from {
     background-position: 0% 0;
   }
@@ -1295,7 +1295,7 @@ body {
      FROG DEATH — MOBILE
      ========================================================================== */
 
-@keyframes cartoon_death {
+@keyframes cartoon-death {
   15% {
     transform: scale(1.4, 0.8) translateY(30px);
     filter: saturate(0.8) brightness(0.7);
@@ -1320,10 +1320,10 @@ body {
 
 @media (min-width: 48rem) {
   .frog-die {
-    animation: cartoon_death 2.5s forwards ease-in-out !important;
+    animation: cartoon-death 2.5s forwards ease-in-out !important;
   }
 
-  @keyframes cartoon_death {
+  @keyframes cartoon-death {
     15% {
       transform: scale(1.4, 0.8) translateY(50px);
       filter: saturate(0.8) brightness(0.7);
