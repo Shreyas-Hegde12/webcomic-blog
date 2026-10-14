@@ -190,6 +190,7 @@ function vanishAfterSnap() {
               animation: swing 5s ease-in-out infinite;
             " class="image-background"
             alt="easter egg card preview"
+            draggable="false"
           />
         </a>
 
@@ -229,10 +230,7 @@ function vanishAfterSnap() {
       const txtEle = document.querySelector(".txt");
       if (txtEle) txtEle.classList.add("animate-fade-in");
 
-      setDiscoveredEgg(
-        1,
-        "/media/images/easter-card-1.webp",
-      );
+      setDiscoveredEgg(1, "/media/images/easter-card-1.webp");
     }, 1000);
   }, 2500);
 }

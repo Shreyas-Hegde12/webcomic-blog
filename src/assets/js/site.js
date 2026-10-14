@@ -398,7 +398,9 @@ function showSearchResults(searchResults) {
 				<div class="search-result__thumbnail">
           <img
             src="${thumbnail}"
-            alt="${title}" />
+            alt="${title}" 
+            draggable="false"
+            />
         </div>
 
 				<div class="search-result__details flex flex-col justify-center items-start">

@@ -91,6 +91,10 @@
   opacity: 1;
 }
 
+::selection {
+  background: rgba(255, 218, 121, 0.5);
+}
+
 html {
   scroll-behavior: smooth;
   scrollbar-width: none;
@@ -134,6 +138,10 @@ ul,
 ol {
   padding: 0;
   list-style: none;
+}
+
+img {
+  user-select: none;
 }
 
 img {
