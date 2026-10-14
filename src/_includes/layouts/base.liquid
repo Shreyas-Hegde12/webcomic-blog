@@ -32,7 +32,9 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png">
-    <!-- Fonts Preload -->
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/site.webmanifest">
 
     <!-- Fonts -->
     <link rel="preload" href="/media/fonts/gloria-hallelujah.woff2" as="font" type="font/woff2" crossorigin />
@@ -131,7 +133,7 @@
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', () => {
           navigator.serviceWorker
-            .register('/sw.js')
+            .register('/pwa/sw.js')
             .then((reg) => console.log('SW registered:', reg.scope))
             .catch((err) => console.error('SW registration failed:', err));
         });
