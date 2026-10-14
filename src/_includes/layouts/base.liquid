@@ -6,11 +6,11 @@
 
     <title>
       {% if page.url == '/' %}
-        Short Comix | Cute Webcomics that are short and silly
+        ShortComix — Cute Webcomics that are short and silly
       {% elsif title %}
-        {{ title }} | ShortComix
+        {{ title }} — ShortComix
       {% else %}
-        ShortComix | Webcomics by Shreyas Hegde
+        ShortComix — Webcomics by Shreyas Hegde
       {% endif %}
     </title>
 
@@ -62,7 +62,7 @@
     <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
     <meta
       property="og:title"
-      content="{{ title | default: 'Short Comix | Cute Webcomics that are short and silly' }}"
+      content="{{ title | default: 'ShortComix — Silly MS Paint Comics' }}"
     />
     <meta
       property="og:description"
@@ -76,7 +76,7 @@
     <meta name="twitter:creator" content="@{{ socials.twitter.handle }}" />
     <meta
       name="twitter:title"
-      content="{{ title | default: 'Short Comix | Cute Webcomics that are short and silly' }}"
+      content="{{ title | default: 'ShortComix — Silly MS Paint Comics' }}"
     />
     <meta
       name="twitter:description"
@@ -86,34 +86,33 @@
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "@id": "{{ site.url }}/#website",
-        "url": "{{ site.url }}/",
-        "name": "ShortComix",
-        "alternateName": ["Short Comix", "ShortComix Webcomics"],
-        "description": "Short, silly webcomics and sketches created by Shreyas Hegde.",
-        "inLanguage": "en",
-        "creator": {
-          "@id": "{{ site.url }}/#person"
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "@id": "{{ site.url }}/#website",
+          "url": "{{ site.url }}/",
+          "name": "ShortComix",
+          "alternateName": ["Short Comix", "ShortComix Webcomics"],
+          "description": "Short, silly webcomics and sketches created by Shreyas Hegde.",
+          "inLanguage": "en",
+          "creator": {
+            "@id": "{{ site.url }}/#person"
+          }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "@id": "{{ site.url }}/#person",
+          "name": "Shreyas Hegde",
+          "url": "{{ site.url }}/about/",
+          "sameAs": [
+            "https://instagram.com/{{ socials.instagram.handle }}",
+            "https://twitter.com/{{ socials.twitter.handle }}",
+            "https://www.pinterest.com/{{ socials.pinterest.handle }}/"
+          ]
         }
-      }
-    </script>
-
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Person",
-        "@id": "{{ site.url }}/#person",
-        "name": "Shreyas Hegde",
-        "url": "{{ site.url }}/about/",
-        "sameAs": [
-          "https://instagram.com/{{ socials.instagram.handle }}",
-          "https://twitter.com/{{ socials.twitter.handle }}",
-          "https://www.pinterest.com/{{ socials.pinterest.handle }}/"
-        ]
-      }
+      ]
     </script>
 
     <!-- Scripts -->
@@ -131,12 +130,10 @@
 
     <script>
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker
-            .register('/pwa/sw.js')
-            .then((reg) => console.log('SW registered:', reg.scope))
-            .catch((err) => console.error('SW registration failed:', err));
-        });
+        navigator.serviceWorker
+          .register('/pwa/sw.js')
+          .then((reg) => console.log('SW registered:', reg.scope))
+          .catch((err) => console.error('SW registration failed:', err));
       }
     </script>
   </head>
