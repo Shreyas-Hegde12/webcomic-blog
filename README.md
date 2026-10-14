@@ -1,7 +1,3 @@
-Sure — I'll avoid a writing block. Here is the README as plain text with the Markdown preserved:
-
-# Website
-
 Personal static website built with [Eleventy](https://www.11ty.dev/), using Liquid for templating.
 
 The site contains webcomics, sketches, and other personal content.
@@ -43,11 +39,11 @@ All JavaScript uses ES modules (ESM) and is processed through Vite.
 
 Starts the development server with hot reload for templates, content, CSS, JavaScript, and images.
 
-* Vite watches CSS and JavaScript assets and rebuilds them when they change.
-* Tailwind processes CSS during development.
-* All JavaScript is handled as ES modules by Vite.
-* Eleventy watches site templates and content and serves the site on port `3000`.
-* Eleventy Image generates optimized responsive image variants as images are used.
+- Vite watches CSS and JavaScript assets and rebuilds them when they change.
+- Tailwind processes CSS during development.
+- All JavaScript is handled as ES modules by Vite.
+- Eleventy watches site templates and content and serves the site on port `3000`.
+- Eleventy Image generates optimized responsive image variants as images are used.
 
 Development does not apply production fingerprinting or production minification to CSS and JavaScript.
 
@@ -57,7 +53,8 @@ Synchronizes artwork and other media from the configured source folders into:
 
     public/media/
 
-Supported images are also converted to WebP.
+- Supported images are also converted to WebP.
+- PDFs are linearized for fast web delivery
 
 Run this after adding or updating media before a production build.
 
@@ -65,12 +62,12 @@ Run this after adding or updating media before a production build.
 
 Builds the production site:
 
-* Tailwind processes CSS.
-* CSS is minified with Lightning CSS and fingerprinted.
-* JavaScript is bundled, minified, and fingerprinted through Vite.
-* A Vite manifest is generated for asset resolution.
-* Eleventy generates the site and responsive image variants.
-* Generated HTML is minified, including inline CSS.
+- Tailwind processes CSS.
+- CSS is minified with Lightning CSS and fingerprinted.
+- JavaScript is bundled, minified, and fingerprinted through Vite.
+- A Vite manifest is generated for asset resolution.
+- Eleventy generates the site and responsive image variants.
+- Generated HTML is minified, including inline CSS.
 
 ### `npm run preview`
 
@@ -130,3 +127,15 @@ This is required because Eleventy Image expects image inputs under `src/`, and t
               │
               ▼
     _site/
+
+## Setup Notes
+
+- This project uses symlinks for asset directories. If you are developing on Windows, please ensure you:
+  1. Use terminal in run as adminstrator mode.
+  2. configure Git prior to cloning:
+     ```bash
+     git config --global core.symlinks true
+     ```
+  3. clone the repo.
+
+- `npm run sync-assets` uses qpdf library. install and add to path before running the command.

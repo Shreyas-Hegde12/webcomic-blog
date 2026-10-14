@@ -20,6 +20,9 @@
  * comics/1.jpg       -> comics/001_life_with_cats.webp
  * thumbnails/1.jpg   -> thumbnails/001_life_with_cats.webp
  *
+ * PDFs:
+ * PDF -> Linearized PDF (via qpdf on the fly)
+ *
  * The synchronization uses CONTENT comparison rather than filesystem modification metadata
  */
 
@@ -28,7 +31,11 @@ import sharp from "sharp";
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
+
+const execFileAsync = promisify(execFile);
 
 // ============================================================
 // CONFIGURATION
@@ -83,6 +90,11 @@ if (ENABLE_SEO_RENAMING) {
 function isImage(fileName) {
   const ext = path.extname(fileName).toLowerCase();
   return IMAGE_EXTENSIONS.includes(ext);
+}
+
+function isPdf(fileName) {
+  const ext = path.extname(fileName).toLowerCase();
+  return ext === ".pdf";
 }
 
 function isGif(fileName) {
@@ -236,6 +248,51 @@ async function syncImage(srcPath, destPath, currentSrcDir) {
 }
 
 // ============================================================
+// PDF SYNC (LINEARIZATION)
+// ============================================================
+
+async function syncPdf(srcPath, destPath) {
+  // Use a temporary output file for qpdf linearize operation
+  const tempOutputPath = `${destPath}.tmp`;
+
+  try {
+    // Run qpdf to linearize the PDF for fast web viewing
+    await execFileAsync("qpdf", ["--linearize", srcPath, tempOutputPath]);
+
+    const outputBuffer = fs.readFileSync(tempOutputPath);
+
+    if (!fs.existsSync(destPath)) {
+      console.log(`ADD PDF        ${srcPath} -> ${destPath}`);
+      fs.mkdirSync(path.dirname(destPath), { recursive: true });
+      fs.renameSync(tempOutputPath, destPath);
+      return;
+    }
+
+    const existingBuffer = fs.readFileSync(destPath);
+    const sourceOutputHash = hashBuffer(outputBuffer);
+    const destHash = hashBuffer(existingBuffer);
+
+    if (sourceOutputHash === destHash) {
+      console.log(`SKIP (PDF)     ${srcPath}`);
+      fs.rmSync(tempOutputPath, { force: true });
+      return;
+    }
+
+    console.log(`UPDATE PDF      ${srcPath} -> ${destPath}`);
+    fs.renameSync(tempOutputPath, destPath);
+  } catch (err) {
+    // Clean up temp file if it exists
+    if (fs.existsSync(tempOutputPath)) {
+      fs.rmSync(tempOutputPath, { force: true });
+    }
+    // Pass the original error as the cause
+    throw new Error(`Failed to linearize PDF (${srcPath}): ${err.message}`, {
+      cause: err,
+    });
+  }
+}
+
+// ============================================================
 // NORMAL FILE SYNC
 // ============================================================
 
@@ -360,7 +417,15 @@ async function processDirectory(currentSrcDir, currentDestDir) {
       continue;
     }
 
-    // Non-image regular file
+    // PDF file processing (Linearization via qpdf)
+    if (isPdf(entry.name)) {
+      const destFileName = getDestinationFileName(entry.name, currentSrcDir);
+      const destPdfPath = path.join(currentDestDir, destFileName);
+      await syncPdf(srcPath, destPdfPath);
+      continue;
+    }
+
+    // Non-image / Non-pdf regular file
     const destFileName = getDestinationFileName(entry.name, currentSrcDir);
     const destPath = path.join(currentDestDir, destFileName);
     await syncFile(srcPath, destPath);
