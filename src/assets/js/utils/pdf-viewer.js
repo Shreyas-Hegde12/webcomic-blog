@@ -16,29 +16,126 @@ export class PdfViewerElement extends HTMLElement {
 
   async renderPdf(pdfUrl) {
     this.classList.add("pdf-viewer");
-
     this.innerHTML =
-      '<div id="pdf-loading-text" class="w-full h-full flex justify-center items-center">Loading PDF ...</div>';
+      '<div id="pdf-loading-text" class="preview-delay w-full h-full flex justify-center items-center">Loading PDF ...</div>';
 
     try {
-      const loadingTask = pdfjsLib.getDocument({ url: pdfUrl });
-      this.currentPdf = await loadingTask.promise; // Save to class instance for later access
+      // 1. FAST-PATH: Fetch the first chunk on the main thread instantly
+      const initialChunkResponse = await fetch(pdfUrl, {
+        headers: { Range: "bytes=0-65535" },
+      });
+
+      if (!initialChunkResponse.ok && initialChunkResponse.status !== 206) {
+        throw new Error(
+          `Server returned status ${initialChunkResponse.status}`,
+        );
+      }
+
+      // 2. Extract total file size safely from the content-range header
+      const contentRange = initialChunkResponse.headers.get("content-range");
+      let totalLength = 0;
+
+      if (contentRange) {
+        const parts = contentRange.split("/");
+        if (parts.length > 1) {
+          totalLength = parseInt(parts[1], 10);
+        }
+      }
+
+      if (!totalLength || isNaN(totalLength)) {
+        totalLength =
+          parseInt(initialChunkResponse.headers.get("content-length"), 10) || 0;
+      }
+
+      if (!totalLength) {
+        throw new Error(
+          "Could not determine PDF content length from range response.",
+        );
+      }
+
+      const initialData = new Uint8Array(
+        await initialChunkResponse.arrayBuffer(),
+      );
+
+      // 3. Create the data transport link
+      const transport = new pdfjsLib.PDFDataRangeTransport(
+        totalLength,
+        initialData,
+      );
+
+      // 4. Hook up the core standard API event callers
+      transport.requestDataRange = async (begin, end) => {
+        try {
+          const res = await fetch(pdfUrl, {
+            headers: { Range: `bytes=${begin}-${end - 1}` },
+          });
+          const chunk = new Uint8Array(await res.arrayBuffer());
+
+          // Tells the worker runtime engine about the downloaded byte footprint progress
+          if (typeof transport.onDataProgress === "function") {
+            transport.onDataProgress(chunk.length);
+          }
+
+          // Feeds the raw binary sub-allocation block straight into the processing thread
+          if (typeof transport.onDataRange === "function") {
+            transport.onDataRange(begin, chunk);
+          }
+        } catch (err) {
+          console.error(`Chunk fetch error for bytes ${begin}-${end}:`, err);
+          if (typeof transport.onException === "function") {
+            transport.onException(err);
+          }
+        }
+      };
+
+      // 5. Initialize PDF.js using the range transport map instead of a URL string
+      const loadingTask = pdfjsLib.getDocument({
+        range: transport,
+        disableRange: false,
+        disableStream: true,
+        disableAutoFetch: true,
+        withCredentials: false,
+        rangeChunkSize: 65536,
+
+        cMapUrl: "https://cloudflare.com",
+        cMapPacked: true,
+      });
+
+      this.currentPdf = await loadingTask.promise;
 
       const loadingText = this.querySelector("#pdf-loading-text");
-      if (loadingText) loadingText.style.display = "none";
+      if (loadingText) loadingText.remove();
 
-      // 1. Fetch Page 1 instantly to calculate exact aspect ratio and max-width
+      // 6. Fetch Page 1 layout specifications
       const firstPage = await this.currentPdf.getPage(1);
       const firstViewport = firstPage.getViewport({ scale: 1.5 });
       const pdfAspectRatio = firstViewport.width / firstViewport.height;
 
-      // Setup the Intersection Observer
+      // 7. Generate empty DOM placeholders
+      for (let pageNum = 1; pageNum <= this.currentPdf.numPages; pageNum++) {
+        const placeholder = document.createElement("div");
+        placeholder.classList.add("pdf-placeholder");
+        placeholder.dataset.pageNum = pageNum;
+        placeholder.dataset.status = "empty";
+        placeholder.style.aspectRatio = pdfAspectRatio;
+        placeholder.style.maxWidth = `${firstViewport.width}px`;
+        placeholder.style.position = "relative";
+        this.appendChild(placeholder);
+      }
+
+      // 8. Draw Page 1 immediately
+      const firstPlaceholder = this.querySelector('[data-page-num="1"]');
+      if (firstPlaceholder) {
+        firstPlaceholder.dataset.status = "loading";
+        await this.drawPageToCanvas(firstPage, firstViewport, firstPlaceholder);
+      }
+
+      // 9. Setup Intersection Observer for remaining pages
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               const placeholder = entry.target;
-              // Only render if it hasn't been rendered yet
               if (placeholder.dataset.status === "empty") {
                 placeholder.dataset.status = "loading";
                 this.renderSinglePage(placeholder.dataset.pageNum, placeholder);
@@ -46,54 +143,50 @@ export class PdfViewerElement extends HTMLElement {
             }
           });
         },
-        { rootMargin: "200px 0px" },
+        { rootMargin: "150px 0px" },
       );
 
-      // 2. Create empty placeholders with exact dimensions
-      for (let pageNum = 1; pageNum <= this.currentPdf.numPages; pageNum++) {
-        const placeholder = document.createElement("div");
-        placeholder.classList.add("pdf-placeholder");
-        placeholder.dataset.pageNum = pageNum;
-        placeholder.dataset.status = "empty";
-
-        // Dynamically scale based on Page 1's exact aspect ratio
-        placeholder.style.aspectRatio = pdfAspectRatio;
-        placeholder.style.maxWidth = `${firstViewport.width}px`;
-
-        this.appendChild(placeholder);
-
-        // Tell the observer to watch this placeholder
-        observer.observe(placeholder);
-      }
+      const allPlaceholders = this.querySelectorAll(".pdf-placeholder");
+      allPlaceholders.forEach((placeholder) => {
+        if (placeholder.dataset.pageNum !== "1") {
+          observer.observe(placeholder);
+        }
+      });
     } catch (error) {
       console.error("PDF Viewer Error:", error);
       this.innerHTML = `<div class="text-red-500 bg-white">Failed to load PDF: ${error.message}</div>`;
     }
   }
 
-  // 3. Render function that runs when a page is scrolled into view
-  async renderSinglePage(pageNum, placeholder) {
+  async drawPageToCanvas(page, viewport, placeholder) {
     try {
-      const page = await this.currentPdf.getPage(Number(pageNum));
-      const viewport = page.getViewport({ scale: 1.5 });
-
       const canvas = document.createElement("canvas");
       canvas.classList.add("pdf-canvas");
       canvas.width = viewport.width;
       canvas.height = viewport.height;
-
-      // Insert the actual canvas into the placeholder
       placeholder.appendChild(canvas);
 
-      await page.render({
+      const renderContext = {
         canvasContext: canvas.getContext("2d"),
         viewport: viewport,
-      }).promise;
+      };
 
+      await page.render(renderContext).promise;
       placeholder.dataset.status = "rendered";
     } catch (error) {
-      console.error(`Error rendering page ${pageNum}:`, error);
-      placeholder.innerHTML = `<p class="text-white">Error loading page ${pageNum}</p>`;
+      console.error(`Error rendering page:`, error);
+      placeholder.innerHTML = `<p class="text-red-500">Error loading page</p>`;
+    }
+  }
+
+  async renderSinglePage(pageNum, placeholder) {
+    try {
+      const page = await this.currentPdf.getPage(Number(pageNum));
+      const viewport = page.getViewport({ scale: 1.5 });
+      await this.drawPageToCanvas(page, viewport, placeholder);
+    } catch (error) {
+      console.error(`Error fetching page ${pageNum}:`, error);
+      placeholder.dataset.status = "empty";
     }
   }
 }
