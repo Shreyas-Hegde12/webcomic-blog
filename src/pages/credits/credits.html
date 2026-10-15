@@ -1,0 +1,153 @@
+---
+title: "Credits"
+
+layout: layouts/base.liquid
+permalink: "/credits/"
+
+assets:
+  styles:
+    - "/pages/credits.css"
+  scripts:
+    - "/pages/credits.js"
+---
+
+<button
+  class="only-desktop back-button flex-centered bg-(--color-bg-surface)"
+  data-tooltip="Back"
+  data-bottom
+  aria-label="Go back"
+>
+  <svg
+    class="back-button-icon"
+    viewBox="0 0 25 25"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+    <path
+      d="M3.57813 12.4981C3.5777 12.6905 3.65086 12.8831 3.79761 13.0299L9.7936 19.0301C10.0864 19.3231 10.5613 19.3233 10.8543 19.0305C11.1473 18.7377 11.1474 18.2629 10.8546 17.9699L6.13418 13.2461L20.3295 13.2461C20.7437 13.2461 21.0795 12.9103 21.0795 12.4961C21.0795 12.0819 20.7437 11.7461 20.3295 11.7461L6.14168 11.7461L10.8546 7.03016C11.1474 6.73718 11.1473 6.2623 10.8543 5.9695C10.5613 5.6767 10.0864 5.67685 9.79362 5.96984L3.84392 11.9233C3.68134 12.0609 3.57812 12.2664 3.57812 12.4961L3.57813 12.4981Z"
+    />
+  </svg>
+</button>
+
+<div class="content">
+  <!-- Page Introduction & Disclaimer -->
+  <header class="credits-header">
+    <h1 class="credits-title font-bold">Third-Party Credits</h1>
+    <p class="credits-disclaimer">
+      This page credits all the third party media that has been used on the
+      site. Everything otherwise is created by me.
+    </p>
+  </header>
+
+  <!-- Component 1: Individual Image Credit Component -->
+  <div class="credit-card src-card flex flex-row items-center">
+    <div class="image-wrapper-rect">
+      <img src="/media/images/kiddo-peek.webp" alt="kiddo peek" />
+    </div>
+    <div class="credit-info">
+      <p class="hide-mobile">
+        This artwork is a modified rework over
+        <a
+          href="/news/#shooshoo-appearance"
+          target="_blank"
+          rel="noopener"
+          data-link-img="/media/images/shooshoo-appearance-thumb.webp"
+          data-navigation-delay="500"
+          >Shooshoo's comic appearance</a
+        >
+      </p>
+      <p class="only-mobile">Rework of a comic appearance</p>
+      <p class="metadata">
+        Originally drawn by
+        <a
+          href="https://www.instagram.com/p/CONpAqGr9Ma/"
+          target="_blank"
+          rel="noopener"
+          data-navigation-delay="500"
+          >Shooshoo</a
+        >
+        • Reworked by <i>Me</i>
+      </p>
+    </div>
+  </div>
+
+  <!-- Component 1: Individual Image Credit Component -->
+  <div class="credit-card src-card flex flex-row items-center">
+    <div class="image-wrapper-rect">
+      <img src="/media/images/doom-scroll.webp" alt="doom scroll" />
+    </div>
+    <div class="credit-info">
+      <p>Doom Scroll GIF</p>
+      <p class="metadata">
+        Artwork by
+        <a
+          href="https://google.com/search?q=doom+scroll+gif"
+          target="_blank"
+          rel="noopener"
+          data-navigation-delay="500"
+          >Anonymous (Found on google)</a
+        >
+      </p>
+    </div>
+  </div>
+
+  <!-- Component 1: Individual Image Credit Component -->
+  <div class="credit-card src-card flex flex-row items-center">
+    <div class="image-wrapper-rect">
+      <img
+        src="/media/images/newspaper-brain-animated.webp"
+        alt="doom scroll"
+      />
+    </div>
+    <div class="credit-info">
+      <p>Animated Newspaper Brain GIF</p>
+      <p class="metadata">
+        Artwork by
+        <a
+          href="https://commons.wikimedia.org/wiki/File:Newspaper_-_Idil_Keysan_-_Wikimedia_Giphy_stickers_2019.gif"
+          target="_blank"
+          rel="noopener"
+          data-navigation-delay="500"
+          >Idil Keysan (Wikimedia - 2019)</a
+        >
+      </p>
+    </div>
+  </div>
+
+  <!-- Component 3: Stacked Gallery Component -->
+  <div
+    class="credit-card src-card flex flex-row items-center"
+    id="openModalBtn"
+  >
+    <div class="stack-wrapper" id="stackWrapper"></div>
+    <div class="credit-info">
+      <p>Public Domain Images</p>
+      <p class="metadata">
+        Collection of open-source rasters • Tap to view asset cluster
+      </p>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal DOM structure -->
+  <div id="creditViewerModal" class="credit-viewer-modal">
+    <div class="modal-grid-content" id="modalContentBox">
+      <button class="modal-close-btn" id="modalCloseBtn">&times;</button>
+      <h3>Public Domain Images</h3>
+      <p class="modal-desc">Found on free internet.</p>
+      <div class="modal-bento-grid" id="modalGrid"></div>
+    </div>
+  </div>
+
+  <br /><br />
+
+  <!-- Component 2: Normal Text Component (No Hover, Static) -->
+  <div class="credit-card text-card-only flex flex-row items-center">
+    <div class="credit-info">
+      <p>
+        Font Set includes Indie Flower, Gloria Hallelujah, Acme and Open Sans
+        from Google Fonts.
+      </p>
+    </div>
+  </div>
+</div>
