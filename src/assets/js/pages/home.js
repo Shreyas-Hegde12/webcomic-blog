@@ -102,7 +102,7 @@ function startFrogImageCycle() {
   state.frogIntervalId = setInterval(() => {
     frogElement.src = FROG_IMAGES[state.frogImageIndex];
     state.frogImageIndex = (state.frogImageIndex + 1) % FROG_IMAGES.length;
-  }, 1000);
+  }, 2000);
 }
 
 const EASTER_EGG_ACTIONS = {
@@ -150,7 +150,7 @@ function handleFrogClick() {
 
     if (frogImg) {
       frogImg.classList.add("frog-die");
-      frogText.innerHTML = "Oh no... you killed him.";
+      // frogText.innerHTML = "Oh no... you killed him.";
     }
 
     setTimeout(() => {
@@ -163,11 +163,11 @@ function handleFrogClick() {
 
       if (frogText) {
         frogText.classList.add("animate-fade-in");
-        frogText.innerText = "Wait.. he's back?";
+        frogText.innerText = "You killed it";
       }
 
       state.isFrogAnimating = false;
-    }, 5000);
+    }, 2500);
   } else {
     if (frogBtn) playAnimation(frogBtn, "animate-soft-touch");
 

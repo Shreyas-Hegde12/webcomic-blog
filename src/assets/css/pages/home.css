@@ -3,9 +3,9 @@
      Mobile-first: < 640px
      ========================================================================== */
 
-body {
+/* body {
   background-image: none;
-}
+} */
 
 /* ==========================================================================
      COFFEE CUP MENU
@@ -25,7 +25,7 @@ body {
   filter: contrast(0.99) saturate(0.45) brightness(1.1);
   opacity: 0.95;
 
-  transition: opacity 0.7s linear;
+  transition: opacity 0.4s ease;
 }
 
 .coffee-cup-menu img {
@@ -108,31 +108,48 @@ body {
 /* ==========================================================================
      HERO
      ========================================================================== */
-
-.hero-background {
-  position: relative;
-
+/* The main splash screen container */
+.splash-screen {
   width: 100%;
   height: 116vh;
   height: 116svh;
+  overflow: hidden;
+}
 
-  margin-top: 0 !important;
-  margin-bottom: -10px;
-
+.hero-background {
+  position: relative;
+  width: 100%;
+  height: 116vh;
+  height: 116svh;
   background-image: url("/media/images/comics-bg.webp");
   background-repeat: repeat-y;
   background-position: 0 -210px;
   background-size: cover;
-
-  box-shadow: 0 0 70px 70px #fff;
-
-  scroll-behavior: smooth !important;
-
-  clip-path: polygon(0% 0%, 100% 0, 100% 89%, 50% 96%, 0 89%);
-  -webkit-clip-path: polygon(0% 0%, 100% 0, 100% 89%, 50% 96%, 0 89%);
-
   filter: saturate(0) contrast(0.85) brightness(1.15);
   opacity: 0.75;
+}
+
+.hero-background-clip {
+  background: var(--color-bg-primary);
+  width: 100%;
+  height: min(20vw, 180px);
+  position: relative;
+
+  clip-path: polygon(0% 0%, 50% 95%, 100% 0%, 100% 100%, 50% 100%, 0% 100%);
+  -webkit-clip-path: polygon(
+    0% 0%,
+    50% 95%,
+    100% 0%,
+    100% 100%,
+    50% 100%,
+    0% 100%
+  );
+
+  /* 1. Pulls the element up visually */
+  transform: translateY(-100%);
+
+  /* 2. Pulls the bottom layout boundary up by the exact same height, removing the leftover space */
+  margin-bottom: calc(-1 * min(20vw, 180px));
 }
 
 .hero-carousel {
@@ -176,16 +193,12 @@ body {
   width: 51vw;
   max-width: 240px;
 
-  margin-top: -3%;
   margin-bottom: 4%;
 
   border-radius: 100%;
 
   filter: contrast(0.97) brightness(1);
   opacity: 0.9;
-
-  transform: rotate(-30deg) translateX(-5px);
-  transition: transform 0.8s ease-in;
 }
 
 /* ==========================================================================
@@ -246,6 +259,8 @@ body {
   aspect-ratio: 320 / 186;
   overflow: hidden;
   margin-top: -5%;
+
+  z-index: 51;
 }
 
 .animated-road {
@@ -271,14 +286,14 @@ body {
 }
 
 .animated-car {
-  width: 82%;
-  aspect-ratio: 16 / 11.4; /* 60 / 41 */
+  width: 76%;
+  aspect-ratio: 200 / 103; /* 60 / 41 */
   max-width: 450px;
   position: absolute;
-  bottom: 7%;
+  bottom: 20%;
   left: 0;
 
-  transform: translate(11%, 15.8%) rotate(16.5deg);
+  transform: translate(13%, 15.8%);
 
   animation: moving-car 3.7s ease 0s infinite normal none running;
 }
@@ -327,15 +342,7 @@ body {
   overflow: hidden;
 
   background-color: #111;
-
-  /* clip-path: circle(0%);
-    will-change: clip-path; */
 }
-
-/* .tv-screen.active {
-    animation: 0.6s linear forwards tv-reveal;
-    animation-delay: 500ms;
-  } */
 
 .tv-screen-black {
   background-color: #111;
@@ -594,7 +601,7 @@ body {
 }
 
 .frog-haunt {
-  filter: contrast(0) !important;
+  filter: opacity(0.6) contrast(0) !important;
 }
 
 .easter {
@@ -809,22 +816,24 @@ body {
        HERO
        ------------------------------------------------------------------------ */
 
+  .splash-screen {
+    height: 130vh;
+    height: 130svh;
+  }
+
   .hero-background {
     height: 130vh;
     height: 130svh;
-
-    margin-bottom: -20px;
 
     background-repeat: repeat;
     background-position: 10% -140%;
     background-size: 70%;
 
-    clip-path: polygon(0% 0%, 100% 0, 100% 86%, 50% 100%, 0 86%);
-    -webkit-clip-path: polygon(0% 0%, 100% 0, 100% 86%, 50% 100%, 0 86%);
+    /* clip-path: polygon(0% 0%, 100% 0, 100% 86%, 50% 100%, 0 86%); */
   }
 
   .hero-carousel {
-    width: 50vw;
+    width: 45vw;
 
     transition: none;
   }
@@ -836,14 +845,12 @@ body {
   .kiddo-peek {
     width: 40vw !important;
     max-width: 245px !important; /* 250px */
-    aspect-ratio: 16 / 15.8 !important;
 
     margin-bottom: min(5%, 25px);
 
     filter: contrast(0.97) brightness(1);
     opacity: 0.95;
 
-    transform: rotate(-30deg) translateX(-5px);
     transition: transform 0.8s ease-in-out;
   }
 
@@ -1065,9 +1072,8 @@ body {
 
   .hero-background {
     background-size: 43% !important;
-
-    clip-path: polygon(0% 0%, 100% 0, 100% 85%, 50% 100%, 0 85%);
-    -webkit-clip-path: polygon(0% 0%, 100% 0, 100% 85%, 50% 100%, 0 85%);
+    /* 
+    clip-path: polygon(0% 0%, 100% 0, 100% 85%, 50% 100%, 0 85%); */
   }
 
   .hero-carousel {
@@ -1089,9 +1095,9 @@ body {
 
   .kiddo-peek {
     width: 22vw !important;
-    max-width: 260px !important; /* 260px */
+    max-width: 255px !important; /* 260px */
 
-    margin-top: min(4%, 20px) !important; /* 20px */
+    /* margin-top: min(4%, 20px) !important; 20px */
   }
 
   /* ------------------------------------------------------------------------
@@ -1102,7 +1108,7 @@ body {
     gap: min(5%, 30px);
 
     width: 40vw;
-    max-width: 470px !important; /* 460px */
+    max-width: 450px !important; /* 470px */
   }
 
   /* ------------------------------------------------------------------------
@@ -1128,11 +1134,11 @@ body {
 
 @media (prefers-color-scheme: dark) {
   .kiddo-peek {
-    filter: contrast(0.9) brightness(1) !important; /* contrast(0.88) brightness(1)  */
-    opacity: 0.95 !important;
+    filter: contrast(1) brightness(1) !important; /* contrast(0.88) brightness(1)  */
+    opacity: 0.85 !important;
   }
   .hero-background {
-    filter: saturate(0) contrast(0.7) brightness(0.35);
+    filter: saturate(0) contrast(0.7) brightness(0.25);
   }
   .hero-image {
     filter: contrast(0.95) !important;
@@ -1141,8 +1147,8 @@ body {
 
 @media (prefers-color-scheme: dark) and (min-width: 40rem) {
   .kiddo-peek {
-    filter: contrast(0.97) brightness(0.99) !important; /* contrast(0.95) brightness(0.9) */
-    opacity: 0.9 !important;
+    filter: contrast(1) brightness(1) !important; /* contrast(0.95) brightness(0.9) */
+    opacity: 0.8 !important;
   }
 
   .bottom-fade-overlay {
@@ -1156,7 +1162,7 @@ body {
      ========================================================================== */
 
 .frog-die {
-  animation: cartoon-death 1.8s forwards ease-in-out;
+  animation: cartoon-death 1.7s forwards linear;
   pointer-events: none;
 }
 
@@ -1184,23 +1190,17 @@ body {
 
 @keyframes moving-car {
   0% {
-    transform: translate(15%, 15.5%) rotateZ(17.5deg);
+    transform: translate(18%, 15.5%);
   }
 
   50% {
-    transform: translate(8%, 16%) rotateZ(17.5deg);
+    transform: translate(11%, 16%);
   }
 
   100% {
-    transform: translate(15%, 15.5%) rotateZ(17.5deg);
+    transform: translate(18%, 15.5%);
   }
 }
-
-/* @keyframes tv-reveal {
-    100% {
-      clip-path: circle(100%);
-    }
-  } */
 
 @keyframes crt-tv-effect {
   0% {
@@ -1297,13 +1297,13 @@ body {
 
 @keyframes cartoon-death {
   15% {
-    transform: scale(1.4, 0.8) translateY(30px);
-    filter: saturate(0.8) brightness(0.7);
+    transform: scale(1.4, 0.8) translateY(50px);
+    filter: brightness(1);
   }
 
   30% {
     transform: scale(0.9, 1.1) translateY(0);
-    filter: grayscale(1) brightness(1.2);
+    filter: brightness(1);
     opacity: 0.8;
   }
 
@@ -1319,19 +1319,15 @@ body {
      ========================================================================== */
 
 @media (min-width: 48rem) {
-  .frog-die {
-    animation: cartoon-death 2.5s forwards ease-in-out !important;
-  }
-
   @keyframes cartoon-death {
     15% {
       transform: scale(1.4, 0.8) translateY(50px);
-      filter: saturate(0.8) brightness(0.7);
+      filter: brightness(1);
     }
 
     30% {
       transform: scale(0.9, 1.1) translateY(0);
-      filter: grayscale(1) brightness(1.2);
+      filter: brightness(1);
       opacity: 0.8;
     }
 

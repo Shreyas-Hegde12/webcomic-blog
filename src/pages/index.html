@@ -15,43 +15,49 @@ assets:
 eleventyExcludeFromCollections: true
 ---
 
-<!-- Carousel Background -->
-<div class="hero-background" data-bg-url="/media/images/comics-bg.webp"></div>
+<!-- splash screen -->
+<div class="splash-screen">
+  <!-- Carousel Background -->
+  <div class="hero-background" data-bg-url="/media/images/comics-bg.webp"></div>
 
-<!-- Emoji Carousel -->
-<div class="hero-carousel flex flex-col items-center justify-center">
-  <img
-    alt="ShortComix Carousel"
-    class="hero-image w-full h-auto"
-    src="/media/images/stickers/shy.webp"
-    draggable="false"
-    fetchpriority="high"
-    loading="eager"
-    decoding="async"
-    eleventy:ignore
-  />
+  <!-- Emoji Carousel -->
+  <div class="hero-carousel flex flex-col items-center justify-center">
+    <img
+      alt="ShortComix Carousel"
+      class="hero-image w-full h-auto"
+      src="/media/images/stickers/shy.webp"
+      draggable="false"
+      fetchpriority="high"
+      loading="eager"
+      decoding="async"
+      eleventy:ignore
+    />
+  </div>
+
+  <div class="hero-background-clip"></div>
+  <!-- Bottom Fade -->
+
+  <div class="bottom-fade-overlay flex fixed w-full pointer-events-none"></div>
 </div>
 
-<!-- Bottom Fade -->
-
-<div class="bottom-fade-overlay flex fixed w-full pointer-events-none"></div>
-
 <!-- Top Site Name -->
-<!-- <a href="/" aria-label="Go to homepage"
+<a href="/" aria-label="Go to homepage"
   ><img
     class="site-logo only-desktop squiggle"
     src="/media/images/name.webp"
     eleventy:widths="100,200"
     alt=""
     draggable="false"
-/></a> -->
+/></a>
 
-<div class="content relative" id="comics">
+<div id="comics"></div>
+
+<div class="content relative">
   <!--Kiddo Peek-->
   <img
     alt="Kiddo peeking outside"
-    class="kiddo-peek h-auto aspect-square"
-    src="/media/images/kiddo-peek-cl.webp"
+    class="kiddo-peek h-auto"
+    src="/media/images/kiddo-peek.webp"
     draggable="false"
   />
 
