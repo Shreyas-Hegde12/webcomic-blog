@@ -19,7 +19,8 @@ function liquidReveal(element, action = "toggle", options = {}) {
         originX: 50,
         originY: 50,
         speed: 1,
-        easing: (t) => t * t * (t * (4 * t - 10) + 7),
+        easing: (t) =>
+          t * t * (t * (4 * t - 10) + 7) /* (t) => t * t * (3 - 2 * t) */,
       },
     };
 

@@ -71,8 +71,8 @@ img {
   position: relative;
 
   width: 100%;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: 90vh;
+  min-height: 90svh;
   overflow: visible;
 
   display: flex;
@@ -150,6 +150,18 @@ img {
   white-space: nowrap;
 
   transition: left 2150ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: min(5%, 25px);
+}
+
+.about-me-text svg {
+  width: min(5vw, 30px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  transition: opacity 0.2s linear;
 }
 
 .about-me-text,
@@ -229,6 +241,10 @@ img {
 .about-me-hit:hover .arrow-head,
 .about-me-hit:focus-visible .arrow-head {
   transform: translate(-1px, -50%) rotate(45deg) scale(1);
+}
+
+.about-me-hit:hover .about-me-text svg {
+  opacity: 0;
 }
 
 /* =========================================================
@@ -639,13 +655,15 @@ img {
 .sticker-content.svg {
   background-color: var(--color-text-primary);
 
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+
   mask-position: center;
   mask-size: contain;
   mask-repeat: no-repeat;
 
-  -webkit-mask-position: center;
-  -webkit-mask-size: contain;
-  -webkit-mask-repeat: no-repeat;
+
 }
 
 .sticker-wrapper.visible:hover {
@@ -937,15 +955,6 @@ img {
 
 @media (min-width: 1025px) {
   /* -------------------------------------------------------
-     PORTFOLIO
-     ------------------------------------------------------- */
-
-  .magic-pond-area {
-    min-height: 100vh;
-    min-height: 100svh;
-  }
-
-  /* -------------------------------------------------------
      HEADER
      ------------------------------------------------------- */
 
@@ -1024,15 +1033,6 @@ img {
 
 @media (min-width: 769px) and (max-width: 1024px) {
   /* -------------------------------------------------------
-     PORTFOLIO
-     ------------------------------------------------------- */
-
-  .magic-pond-area {
-    min-height: 100vh;
-    min-height: 100svh;
-  }
-
-  /* -------------------------------------------------------
      HEADER
      ------------------------------------------------------- */
 
@@ -1087,15 +1087,6 @@ img {
 
   .sticker-wrapper[data-hide-tablet] {
     display: none !important;
-  }
-
-  /* -------------------------------------------------------
-     SHORT TABLET SCREENS
-     ------------------------------------------------------- */
-
-  .magic-pond-area {
-    min-height: 100vh;
-    min-height: 100svh;
   }
 }
 

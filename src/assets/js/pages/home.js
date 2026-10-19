@@ -102,36 +102,36 @@ function startFrogImageCycle() {
   state.frogIntervalId = setInterval(() => {
     frogElement.src = FROG_IMAGES[state.frogImageIndex];
     state.frogImageIndex = (state.frogImageIndex + 1) % FROG_IMAGES.length;
-  }, 2000);
+  }, 1000);
 }
 
 const EASTER_EGG_ACTIONS = {
   1: () => {
     const textEl = document.querySelector(".easter-text");
-    if (textEl) textEl.textContent = "HE WANTS TO TALK";
+    if (textEl) textEl.textContent = "It's ok";
   },
   2: () => {
     const textEl = document.querySelector(".easter-text");
-    if (textEl) textEl.textContent = "I want your blood";
+    if (textEl) textEl.textContent = "Bury me";
   },
-  3: () => {
-    const textEl = document.querySelector(".easter-text");
-    if (textEl) textEl.textContent = "You killed me!!";
+  // 3: () => {
+  //   const textEl = document.querySelector(".easter-text");
+  //   if (textEl) textEl.textContent = "You killed me!!";
 
-    const player = document.querySelector(".easter__music");
-    if (player) {
-      player.src = "/media/music/kgf-theme.mp3";
-      player.pause();
-      player.style.display = "flex";
-    }
-  },
-  4: () => {
-    const player = document.querySelector(".easter__music");
-    if (player) {
-      player.style.display = "none";
-      player.pause();
-      player.currentTime = 0;
-    }
+  //   const player = document.querySelector(".easter__music");
+  //   if (player) {
+  //     player.src = "/media/music/kgf-theme.mp3";
+  //     player.pause();
+  //     player.style.display = "flex";
+  //   }
+  // },
+  3: () => {
+    // const player = document.querySelector(".easter__music");
+    // if (player) {
+    //   player.style.display = "none";
+    //   player.pause();
+    //   player.currentTime = 0;
+    // }
 
     bringThanosHandToView();
   },
@@ -146,7 +146,7 @@ function handleFrogClick() {
 
   if (state.frogTapCount === 0) {
     state.isFrogAnimating = true;
-    triggerVibration([4, 80, 3, 100, 2, 70, 2]);
+    triggerVibration([4, 500, 3, 70, 3, 90, 3]); // [4, 80, 3, 100, 2, 70, 2]
 
     if (frogImg) {
       frogImg.classList.add("frog-die");
@@ -155,20 +155,24 @@ function handleFrogClick() {
 
     setTimeout(() => {
       clearInterval(state.frogIntervalId);
+      frogImg.src = "/media/images/frog1.webp";
 
       if (frogImg) {
         frogImg.classList.remove("frog-die");
-        frogImg.classList.add("animate-fade-in", "frog-haunt");
+        frogImg.classList.add("animate-fade-in", "frog-come-back");
       }
 
       if (frogText) {
         frogText.classList.add("animate-fade-in");
-        frogText.innerText = "You killed it";
+        frogText.innerText = "You killed me";
       }
 
       state.isFrogAnimating = false;
+
+      playTears();
     }, 2500);
   } else {
+    triggerVibration(3);
     if (frogBtn) playAnimation(frogBtn, "animate-soft-touch");
 
     const easterContainer = document.querySelector(".easter");
@@ -270,7 +274,7 @@ function postIframeCommand(iframe, command) {
 }
 
 function togglePlayPause() {
-  triggerVibration([3, 150, 3]);
+  triggerVibration(5);
   state.isVideoPlaying = !state.isVideoPlaying;
 
   const ytVideo = document.querySelector(".tv-video");
@@ -316,7 +320,7 @@ function changeVideo() {
 
   if (!watchButton || !changeButton || !embed) return;
 
-  triggerVibration([3, 150, 3]);
+  triggerVibration([5, 200, 5]);
   playAnimation(changeButton, "animate-bubbly-touch");
   watchButton.innerHTML = ICONS.PLAY;
 
@@ -462,16 +466,228 @@ function bindGlobalEvents() {
 initializeFeaturedComics();
 startFrogImageCycle();
 
-const heroImage = document.querySelector(".hero-image");
-const heroBg = document.querySelector(".hero-background");
-if (heroImage && heroBg) {
-  preloadImage(heroImage.src);
-  preloadImage(heroBg.getAttribute("data-bg-url"));
-}
-// const animatedCar = document.querySelector(".animated-car");
-// if (animatedCar) {
-//   preloadImage(animatedCar.src);
+// const heroImage = document.querySelector(".hero-image");
+// const heroBg = document.querySelector(".hero-background");
+// if (heroImage && heroBg) {
+//   preloadImage(heroImage.src);
+//   preloadImage(heroBg.getAttribute("data-bg-url"));
 // }
+const animatedCar = document.querySelector(".animated-car");
+if (animatedCar) {
+  preloadImage(animatedCar.src);
+}
 
 initializeVideoLazyLoad();
 bindGlobalEvents();
+
+(() => {
+  document.querySelectorAll(".radial-menu").forEach((el) => {
+    if (el.dataset.radialInit) return;
+
+    let links;
+
+    try {
+      links = JSON.parse(el.dataset.links || "[]");
+    } catch (error) {
+      console.error("Invalid data-links JSON:", el, error);
+      return;
+    }
+
+    if (!Array.isArray(links)) return;
+
+    el.dataset.radialInit = "true";
+
+    const overlay = document.createElement("div");
+    overlay.className = "radial-menu-overlay";
+    document.body.appendChild(overlay);
+
+    const bubbles = links.slice(0, 4).map(([label, href], i) => {
+      const a = document.createElement("a");
+      a.className = "radial-bubble";
+      a.textContent = label;
+      a.href = href;
+      a.style.setProperty("--delay", `${i * 85}ms`);
+      a.draggable = false;
+      overlay.appendChild(a);
+      return a;
+    });
+
+    let holdTimer;
+    let holdTriggered = false;
+    let startX = 0;
+    let startY = 0;
+
+    function layout() {
+      const rect = el.getBoundingClientRect();
+      const vw = document.documentElement.clientWidth;
+      const vh = document.documentElement.clientHeight;
+      const gap = 10;
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const count = bubbles.length;
+
+      if (!count) return;
+
+      bubbles.forEach((b) => {
+        b.style.maxWidth = `${Math.max(0, vw - gap * 2)}px`;
+        b.style.left = "0px";
+        b.style.top = "0px";
+      });
+
+      const maxW = Math.max(...bubbles.map((b) => b.offsetWidth));
+      const maxH = Math.max(...bubbles.map((b) => b.offsetHeight));
+
+      const radius = Math.max(
+        0,
+        Math.min(
+          Math.max(rect.width, rect.height) / 2 + 32,
+          vw * 0.4,
+          cx - maxW / 2 - gap,
+          vw - cx - maxW / 2 - gap,
+          cy - maxH / 2 - gap,
+        ),
+      );
+
+      bubbles.forEach((b, i) => {
+        const w = b.offsetWidth;
+        const h = b.offsetHeight;
+        const angle =
+          count === 1 ? -Math.PI / 2 : Math.PI + (Math.PI * i) / (count - 1);
+
+        b.style.left = `${Math.max(
+          w / 2 + gap,
+          Math.min(vw - w / 2 - gap, cx + Math.cos(angle) * radius),
+        )}px`;
+
+        b.style.top = `${Math.max(
+          h / 2 + gap,
+          Math.min(vh - h / 2 - gap, cy + Math.sin(angle) * radius),
+        )}px`;
+      });
+    }
+
+    function open() {
+      layout();
+      el.classList.add("is-open");
+      overlay.classList.add("is-open");
+    }
+
+    function close() {
+      el.classList.remove("is-open");
+      overlay.classList.remove("is-open");
+    }
+
+    function toggle() {
+      overlay.classList.contains("is-open") ? close() : open();
+    }
+
+    // Prevent native image dragging and long-press callouts.
+    el.addEventListener("contextmenu", (e) => e.preventDefault());
+    el.addEventListener("dragstart", (e) => e.preventDefault());
+
+    // Touch and pen: long-press opens the menu.
+    el.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse") return;
+
+      holdTriggered = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      clearTimeout(holdTimer);
+
+      holdTimer = setTimeout(() => {
+        triggerVibration([5]);
+        holdTriggered = true;
+        open();
+      }, 350);
+    });
+
+    el.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "mouse") return;
+
+      if (Math.hypot(e.clientX - startX, e.clientY - startY) > 12) {
+        clearTimeout(holdTimer);
+      }
+    });
+
+    el.addEventListener("pointerup", () => clearTimeout(holdTimer));
+    el.addEventListener("pointercancel", () => clearTimeout(holdTimer));
+
+    // Click/tap toggles too; suppress the click generated by a long-press.
+    el.addEventListener("click", (e) => {
+      if (holdTriggered) {
+        e.preventDefault();
+        e.stopPropagation();
+        holdTriggered = false;
+        return;
+      }
+
+      if (e.target.closest("a")) return;
+
+      triggerVibration([5]);
+      toggle();
+    });
+
+    // Keep links interactive and close on outside click.
+    document.addEventListener("click", (e) => {
+      if (!el.contains(e.target) && !overlay.contains(e.target)) close();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") close();
+    });
+
+    window.addEventListener("resize", () => {
+      if (overlay.classList.contains("is-open")) layout();
+    });
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (overlay.classList.contains("is-open")) layout();
+      },
+      true,
+    );
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(() => {
+        if (overlay.classList.contains("is-open")) layout();
+      }).observe(el);
+    }
+  });
+})();
+
+function playTears() {
+  const svg = document.querySelector("#rainbowTears");
+  const tears = svg.querySelectorAll(".tearLine");
+  const highlights = svg.querySelectorAll(".tearHighlight");
+
+  svg.classList.add("playing");
+
+  tears.forEach((tear, i) => {
+    tear.getAnimations().forEach((a) => a.cancel());
+
+    // Hide the entire stroke before starting
+    tear.style.strokeDasharray = "1";
+    tear.style.strokeDashoffset = "1";
+
+    const animation = tear.animate(
+      [{ strokeDashoffset: "1" }, { strokeDashoffset: "0" }],
+      {
+        duration: 1800,
+        delay: i * 80,
+        easing: "linear",
+        fill: "forwards",
+      },
+    );
+
+    animation.onfinish = () => {
+      tear.style.strokeDashoffset = "0";
+      animation.cancel();
+    };
+  });
+
+  // Don't show highlights while the path is being drawn
+  highlights.forEach((line) => {
+    line.style.opacity = "0";
+  });
+}

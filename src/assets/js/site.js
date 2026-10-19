@@ -507,3 +507,5 @@ document.body.addEventListener(
   },
   true, // <-- Setting capture to true intercepts before default protocol handling
 );
+
+document.getElementById("year").textContent = new Date().getFullYear();

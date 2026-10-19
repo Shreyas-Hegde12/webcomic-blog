@@ -591,11 +591,12 @@ button {
   inset: 0;
   z-index: 1003;
   visibility: hidden;
-   transition: all 0.3s ease;
+  transition: all 0.3s ease;
 }
 
 .search-background.active {
   visibility: visible;
+  -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
 }
 
@@ -774,7 +775,7 @@ button {
 
 .menu-nav .menu-nav__socials {
   position: absolute;
-  bottom: min(8%, 80px);
+  bottom: min(6%, 60px);
   z-index: 2;
 
   width: 48%;
@@ -1015,8 +1016,7 @@ button {
   height: auto;
   vertical-align: middle;
 
-  width: 19vw;
-  max-width: 90px;
+  width: min(19vw, 90px);
   transform: translateY(-15%);
 }
 
@@ -1046,6 +1046,12 @@ button {
   }
   .footer__social-icons a {
     text-decoration: none;
+  }
+  .menu-nav ul li {
+    font-size: min(3vw, 45px);
+  }
+  .settings-emoji {
+    width: min(6.5vw, 90px);
   }
 }
 

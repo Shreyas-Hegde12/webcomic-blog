@@ -76,7 +76,7 @@
   margin-bottom: clamp(16px, 2.5vw, 20px);
   padding: clamp(16px, 3vw, 20px);
   border: 1px solid transparent;
-  border-radius: clamp(6px, 4vw, 20px);
+  border-radius: clamp(6px, 8vw, 30px);
 }
 
 .src-card {
@@ -88,9 +88,14 @@
 }
 
 .src-card:hover {
-  background-color: color-mix(in srgb, var(--color-bg-theme) 8%, transparent);
+  background-color: color-mix(
+    in srgb,
+    var(--color-bg-surface) 70%,
+    transparent
+  );
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px -10px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 20px -10px
+    color-mix(in srgb, var(--color-bg-surface-two) 40%, transparent);
 }
 
 .credit-info {

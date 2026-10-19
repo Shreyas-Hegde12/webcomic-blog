@@ -6,7 +6,7 @@
 
     <title>
       {% if page.url == '/' %}
-        ShortComix — Cute Webcomics that are short and silly
+        ShortComix — Silly MS Paint Comics
       {% elsif title %}
         {{ title }} — ShortComix
       {% else %}
@@ -222,7 +222,7 @@
           name="search input"
           class="search-input"
           data-action="search-input"
-          placeholder="Search ..."
+          placeholder="Looking for.."
           type="text"
           value=""
         />
@@ -240,10 +240,10 @@
             height="197"
             viewBox="0 0 190 197"
           >
-            <circle cx="97" cy="98" r="88" fill="#000000"/><path
+            <circle cx="97" cy="98" r="88" fill="black"/><path
             d="M78 81 L116 119
                M116 81 L78 119"
-            stroke="#ffffff"
+            stroke="white"
             stroke-width="8"
             stroke-linecap="square"
             fill="none"/>
@@ -377,7 +377,7 @@
     </div>
 
     <main>
-      <div class="content-wrapper overflow-auto" align="center">
+      <div class="content-wrapper" align="center">
         {{ content }}
       </div>
     </main>
@@ -391,12 +391,12 @@
             >Shreyas Hegde</a
           >
         {% endcomment %}
-        <p>© Shreyas Draws Shit 2026</p>
+        <p>© Shreyas Draws Shit <span id="year"></span></p>
       </div>
 
       <div class="footer-bottom justify-between items-center">
         <!-- Text Nav Links -->
-        <nav class="footer__nav-group">
+        <nav class="footer__nav-group only-desktop">
           <a
             href="mailto:hello.shortcomix@gmail.com"
             data-clipboard-copy="hello.shortcomix@gmail.com"

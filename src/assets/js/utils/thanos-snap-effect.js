@@ -18,7 +18,7 @@ export async function bringThanosHandToView() {
   container.appendChild(snapWrapper);
 
   if (text) {
-    text.innerText = "Send the ghost away";
+    text.innerText = "Time to go. Snap me.";
   }
 }
 

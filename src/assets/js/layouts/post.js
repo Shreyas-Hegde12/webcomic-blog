@@ -120,7 +120,7 @@ function bindNavigationEvents() {
     if (!url) return;
 
     if ("vibrate" in navigator) {
-      navigator.vibrate([3, 120, 3]);
+      navigator.vibrate([2, 200, 2]); /* [5, 70, 5, 40, 2, 80, 4] */
     }
     playAnimation(".nav-button--random", "animate-shake", 900);
     navigateTo(url, 1000);

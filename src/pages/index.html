@@ -16,7 +16,7 @@ eleventyExcludeFromCollections: true
 ---
 
 <!-- splash screen -->
-<div class="splash-screen">
+<div class="splash-screen hidden">
   <!-- Carousel Background -->
   <div class="hero-background" data-bg-url="/media/images/comics-bg.webp"></div>
 
@@ -51,6 +51,8 @@ eleventyExcludeFromCollections: true
 /></a>
 
 <div id="comics"></div>
+
+<!-- <div class="only-mobile"><br /></div> -->
 
 <div class="content relative">
   <!--Kiddo Peek-->
@@ -217,6 +219,86 @@ eleventyExcludeFromCollections: true
             draggable="false"
           />
         </div>
+
+        <svg
+          id="rainbowTears"
+          viewBox="0 0 100 160"
+          xmlns="http://www.w3.org/2000/svg"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="magicRainbow" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ff5252" />
+              <stop offset="24%" stop-color="#ffc98e" />
+              <stop offset="45%" stop-color="#fff6a1" />
+              <stop offset="65%" stop-color="#8df5cf" />
+              <stop offset="82%" stop-color="#83dcff" />
+              <stop offset="100%" stop-color="#c0a0ff" />
+            </linearGradient>
+
+            <linearGradient id="magicHighlight" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#fff" stop-opacity="0" />
+              <stop offset="50%" stop-color="#fff" stop-opacity=".85" />
+              <stop offset="100%" stop-color="#fff" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+
+          <!-- Left tear -->
+          <g class="tear">
+            <path
+              class="tearLine left"
+              d="M0 0
+             C-5 15 5 25 0 40
+             C-5 55 5 68 0 83
+             C-4 98 4 112 0 140"
+              fill="none"
+              stroke="url(#magicRainbow)"
+              stroke-width="3.5"
+              stroke-linecap="butt"
+              pathLength="1"
+              stroke-dasharray="1"
+              stroke-dashoffset="1"
+            />
+
+            <path
+              class="tearHighlight left"
+              d="M0 4 C-3 17 3 28 0 40
+             C-3 54 3 67 0 80"
+              fill="none"
+              stroke="url(#magicHighlight)"
+              stroke-width="1"
+              stroke-linecap="butt"
+            />
+          </g>
+
+          <!-- Right tear -->
+          <g class="tear">
+            <path
+              class="tearLine right"
+              d="M0 0
+             C5 15 -5 25 0 40
+             C5 55 -5 68 0 83
+             C4 98 -4 112 0 140"
+              fill="none"
+              stroke="url(#magicRainbow)"
+              stroke-width="3.5"
+              stroke-linecap="butt"
+              pathLength="1"
+              stroke-dasharray="1"
+              stroke-dashoffset="1"
+            />
+
+            <path
+              class="tearHighlight right"
+              d="M0 4 C3 17 -3 28 0 40
+             C3 54 -3 67 0 80"
+              fill="none"
+              stroke="url(#magicHighlight)"
+              stroke-width="1"
+              stroke-linecap="butt"
+            />
+          </g>
+        </svg>
       </div>
 
       <!-- Text + Easter Egg -->
@@ -242,7 +324,7 @@ eleventyExcludeFromCollections: true
   </section>
 
   <!--Links Table-->
-  <div class="links-table bg-(--color-bg-surface)" id="scroll-anchor">
+  <div class="links-table bg-(--color-bg-surface)">
     <div class="links-table__inner flex flex-col">
       <a
         class="row hover-box text-(--color-text-primary)"
@@ -264,7 +346,7 @@ eleventyExcludeFromCollections: true
         data-navigation-delay="100"
         data-add="600"
       >
-        <div class="cell">Sketches</div>
+        <div class="cell" id="scroll-anchor">Sketches</div>
         <div class="cell hide-mobile">
           <p>I sketch my teachers in class.</p>
         </div>
@@ -290,17 +372,20 @@ eleventyExcludeFromCollections: true
     class="bg-(--color-bg-surface) more-section-button only-mobile h-auto flex justify-center items-center only-mobile"
   >
     <svg
-      width="18px"
-      height="18px"
+      xmlns="http://www.w3.org/2000/svg"
+      width="20px"
+      height="20px"
       viewBox="0 0 24 24"
       fill="none"
-      xmlns="http://www.w3.org/2000/svg"
+      stroke="var(--color-text-muted)"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="lucide lucide-asterisk preview-icon"
     >
-      <path
-        d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"
-        stroke="var(--color-text-primary)"
-        stroke-width="1.5"
-      />
+      <path d="M12 5v14" />
+      <path d="m18.065 8.496-12.125 7" />
+      <path d="m5.94 8.504 12.125 7" />
     </svg>
 
     <p>More</p>
@@ -351,6 +436,13 @@ eleventyExcludeFromCollections: true
       draggable="false"
     />
   </div>
+</div>
+
+<div
+  class="links-blob radial-menu only-mobile"
+  data-links='[["About","/about"],["Credits","/credits"],["Email","mailto:hello.shortcomix@gmail.com"]]'
+>
+  <img src="/media/images/get-cakes.webp" alt="press and hold" />
 </div>
 
 <svg class="svg-filters" aria-hidden="true" focusable="false">
