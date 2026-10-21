@@ -9,7 +9,7 @@ layout: layouts/post.liquid
 
 eleventyComputed:
   title: "{{ comic.title }}"
-  image: "{{ site.url }}/media/thumbnails/{{ comic | seoImageName }}.webp"
+  image: "/media/thumbnails/{{ comic | seoImageName }}.webp"
   description: "{{ comic.search_index }}"
 tags:
   - comics
