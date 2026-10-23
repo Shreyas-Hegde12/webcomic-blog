@@ -102,7 +102,7 @@ function startFrogImageCycle() {
   state.frogIntervalId = setInterval(() => {
     frogElement.src = FROG_IMAGES[state.frogImageIndex];
     state.frogImageIndex = (state.frogImageIndex + 1) % FROG_IMAGES.length;
-  }, 1000);
+  }, 2000);
 }
 
 const EASTER_EGG_ACTIONS = {
@@ -149,7 +149,7 @@ function handleFrogClick() {
     triggerVibration([4, 500, 3, 70, 3, 90, 3]); // [4, 80, 3, 100, 2, 70, 2]
 
     if (frogImg) {
-      frogImg.classList.add("frog-die");
+      frogBtn.classList.add("frog-die");
       // frogText.innerHTML = "Oh no... you killed him.";
     }
 
@@ -158,8 +158,8 @@ function handleFrogClick() {
       frogImg.src = "/media/images/frog1.webp";
 
       if (frogImg) {
-        frogImg.classList.remove("frog-die");
-        frogImg.classList.add("animate-fade-in", "frog-come-back");
+        frogBtn.classList.remove("frog-die");
+        frogBtn.classList.add("animate-fade-in");
       }
 
       if (frogText) {
@@ -173,7 +173,10 @@ function handleFrogClick() {
     }, 2500);
   } else {
     triggerVibration(3);
-    if (frogBtn) playAnimation(frogBtn, "animate-soft-touch");
+    if (frogBtn) {
+      frogBtn.classList.remove("animate-fade-in");
+      playAnimation(frogBtn, "animate-soft-touch");
+    }
 
     const easterContainer = document.querySelector(".easter");
     if (easterContainer) easterContainer.style.display = "flex";
@@ -182,14 +185,14 @@ function handleFrogClick() {
       frogText.style.display = "none";
     }
 
-    if (state.frogTapCount === 4) {
+    if (state.frogTapCount === Object.keys(EASTER_EGG_ACTIONS).length) {
       state.isFrogAnimating = true;
     }
 
     EASTER_EGG_ACTIONS[state.frogTapCount]?.();
   }
 
-  if (state.frogTapCount < 4) {
+  if (state.frogTapCount < Object.keys(EASTER_EGG_ACTIONS).length) {
     state.frogTapCount++;
   }
 }

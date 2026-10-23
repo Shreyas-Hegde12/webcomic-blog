@@ -9,7 +9,7 @@ export async function bringThanosHandToView() {
   );
 
   const snapWrapper = document.createElement("div");
-  snapWrapper.className = "thanos-hand-wrapper levitate cursor-pointer";
+  snapWrapper.className = "thanos-hand-wrapper animate-levitate cursor-pointer";
   snapWrapper.innerHTML = `<div class="thanos-hand"></div>`;
 
   // Attach event listener via JS instead of inline onclick="thanosSnap()"
