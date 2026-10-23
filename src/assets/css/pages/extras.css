@@ -333,10 +333,10 @@ ul li p {
 }
 
 /* =========================================================
-   Responsive — 650px+
+   Responsive — 640px+
    ========================================================= */
 
-@media (min-width: 650px) {
+@media (min-width: 640px) {
   .nav-container {
     flex-direction: row;
   }

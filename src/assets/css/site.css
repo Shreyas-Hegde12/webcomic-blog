@@ -233,11 +233,25 @@ button {
   animation-delay: 1s;
 }
 
-/* Mobile: < 768px */
-@media (max-width: 650px) {
+/* Mobile: < 640px */
+@media (max-width: 640px) {
   .hide-mobile {
     display: none !important;
   }
+
+  .only-mobile-lg,
+  .only-tablet,
+  .only-desktop {
+    display: none !important;
+  }
+}
+
+/* Mobile Large: 640px-767px */
+@media (min-width: 640px) and (max-width: 767.5px) {
+  .hide-mobile-lg {
+    display: none !important;
+  }
+  .only-mobile,
   .only-tablet,
   .only-desktop {
     display: none !important;
@@ -245,11 +259,12 @@ button {
 }
 
 /* Tablet: 768px–1023px */
-@media (min-width: 650px) and (max-width: 1023.5px) {
+@media (min-width: 768px) and (max-width: 1023.5px) {
   .hide-tablet {
     display: none !important;
   }
   .only-mobile,
+  .only-mobile-lg,
   .only-desktop {
     display: none !important;
   }
@@ -261,6 +276,7 @@ button {
     display: none !important;
   }
   .only-mobile,
+  .only-mobile-lg,
   .only-tablet {
     display: none !important;
   }
@@ -1028,7 +1044,7 @@ button {
     aspect-ratio: auto !important;
   }
 }
-@media (min-width: 650px) {
+@media (min-width: 640px) {
   .comic-image {
     width: clamp(100px, 65vw, 550px);
   }
@@ -1110,10 +1126,7 @@ button {
   }
 
   .site-logo {
-    filter: invert(0.7); /* invert(0.7) */
-  }
-  .site-logo.squiggle {
-    filter: invert(0.7) url("#squigglevision2");
+    filter: contrast(0); /* invert(0.7) */
   }
 
   .mobile-header {
@@ -1124,7 +1137,7 @@ button {
     background: var(--color-bg-surface-two);
   }
 
-  @media (min-width: 40rem) {
+  @media (min-width: 640px) {
     :root {
       --color-grid-line: rgba(255, 255, 255, 0.035) !important;
     }

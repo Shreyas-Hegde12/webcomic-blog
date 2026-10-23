@@ -289,7 +289,7 @@
 
 /* Tablet / desktop */
 
-@media (min-width: 650px) {
+@media (min-width: 640px) {
   .news-header,
   .news-header p {
     padding-top: 1.25%;

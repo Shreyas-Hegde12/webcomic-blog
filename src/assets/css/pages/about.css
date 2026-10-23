@@ -1090,7 +1090,7 @@ img {
   }
 }
 
-@media (min-width: 650px) {
+@media (min-width: 640px) {
   main {
     background-size: 150px 150px !important;
   }
