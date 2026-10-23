@@ -7,6 +7,14 @@
   background-image: none;
 } */
 
+.sky-background {
+  display: none !important;
+}
+
+.mobile-header {
+  display: none;
+}
+
 /* ==========================================================================
      COFFEE CUP MENU
      ========================================================================== */
@@ -22,10 +30,10 @@
 
   cursor: pointer;
 
-  filter: contrast(0.99) saturate(0.45) brightness(1.1);
+  filter: contrast(0.98) saturate(0.4) brightness(1.02); /* contrast(0.99) saturate(0.45) brightness(1.1); */
   opacity: 0.95;
 
-  transition: opacity 2s ease;
+  transition: opacity 0.8s ease;
 }
 
 .coffee-cup-menu img {
@@ -38,7 +46,7 @@
 }
 
 .coffee-cup-menu:hover > img {
-  transform: rotateZ(6deg) !important;
+  transform: rotateZ(0deg) !important;
 }
 
 /* ==========================================================================
@@ -108,13 +116,13 @@
 .links-blob {
   width: 35%;
   height: auto;
-  margin: min(15%, 200px) 0 max(-5%, -50px) 0;
+  margin: min(25%, 300px) 0 max(-5%, -50px) 0; /* 15%, 200px top*/
   aspect-ratio: 1 / 1;
   transform: rotate(-5deg);
 }
 
 .links-blob img {
-  filter: url(#squigglevision2);
+  filter: url(#squigglevision2) saturate(0);
   user-select: none;
 }
 
@@ -236,7 +244,7 @@
 .hero-background-clip {
   background: var(--color-bg-primary);
   width: 100%;
-  height: min(20vw, 180px);
+  height: min(18vw, 180px);
   position: relative;
 
   -webkit-clip-path: polygon(
@@ -294,10 +302,10 @@
      ========================================================================== */
 
 .kiddo-peek {
-  width: 49.5vw; /* 51vw */
+  width: 50.5vw; /* 51vw */
   max-width: 240px;
 
-  aspect-ratio: 16 / 16; /* 16 / 15.8 */
+  aspect-ratio: 16 / 15.8; /* 16 / 15.8 */
 
   margin-bottom: 3%; /* 4% */
 
@@ -365,7 +373,7 @@
   height: auto;
   aspect-ratio: 320 / 186;
   overflow: hidden;
-  margin-top: -7%; /* -7 */
+  margin-top: -3%; /* -7 */
 
   /* z-index: 51; */
 }
@@ -878,18 +886,6 @@
 }
 
 /* ==========================================================================
-     GLOBAL
-     ========================================================================== */
-
-.sky-background {
-  display: none !important;
-}
-
-/* .mobile-header {
-  display: none !important;
-} */
-
-/* ==========================================================================
      TV MOBILE INTERACTION
      ========================================================================== */
 
@@ -960,6 +956,10 @@
        HERO
        ------------------------------------------------------------------------ */
 
+  .mobile-header {
+    display: flex;
+  }
+
   .splash-screen {
     height: 130vh;
     height: 130svh;
@@ -981,7 +981,7 @@
 
     transition: none;
   }
-  
+
   /* ------------------------------------------------------------------------
        KIDDO
        ------------------------------------------------------------------------ */
@@ -1024,7 +1024,7 @@
   .featured-comic > p {
     padding: 5%;
 
-    font-size: min(2.1vw, 30px);
+    font-size: min(3.4vw, 30px);
     opacity: 0.8;
   }
 
@@ -1091,19 +1091,6 @@
 
   .tv-btn-label {
     font-size: min(4.3vw, 27px);
-  }
-
-  .cell {
-    border-right: 4px solid var(--color-bg-surface);
-    font-size: min(2.1vw, 18px) !important;
-  }
-
-  .row:first-child .cell:first-child {
-    border-top-right-radius: 0px !important;
-  }
-
-  .row:last-child .cell:first-child {
-    border-bottom-right-radius: 0px !important;
   }
 
   /* ------------------------------------------------------------------------
@@ -1201,7 +1188,18 @@
      ========================================================================== */
 
 @media (min-width: 768px) {
-  /* No additional TV/frog structural changes. */
+  .cell {
+    border-right: 4px solid var(--color-bg-surface);
+    font-size: min(2.1vw, 18px) !important;
+  }
+
+  .row:first-child .cell:first-child {
+    border-top-right-radius: 0px !important;
+  }
+
+  .row:last-child .cell:first-child {
+    border-bottom-right-radius: 0px !important;
+  }
 }
 
 /* ==========================================================================
@@ -1235,11 +1233,19 @@
     width: clamp(50px, 5.5vw, 90px);
     height: auto;
     margin: 0;
+
+    font-size: 25px;
+    font-family: "Gloria Hallelujah", sans-serif;
+    color: var(--color-text-primary);
+    /* filter: url("#squigglevision2"); */
+
+    text-decoration: underline wavy;
+    text-underline-offset: 3px;
   }
 
   .kiddo-peek {
-    width: 19vw !important;
-    max-width: 255px !important; /* 260px */
+    width: 19.5vw !important;
+    max-width: 257px !important; /* 260px */
 
     margin-top: min(4%, 25px) !important;
   }
@@ -1252,7 +1258,7 @@
     gap: min(5%, 30px);
 
     width: 34vw;
-    max-width: 450px !important; /* 470px */
+    max-width: 450px !important; /* 450px, 470px */
   }
 
   /* ------------------------------------------------------------------------
@@ -1272,6 +1278,11 @@
   }
 }
 
+@media (prefers-color-scheme: light) {
+  .site-logo.squiggle {
+    filter: contrast(0.7) url("#squigglevision2");
+  }
+}
 /* ==========================================================================
      DARK MODE
      ========================================================================== */
@@ -1285,13 +1296,18 @@
     filter: saturate(0) contrast(0.7) brightness(0.25);
   }
   .hero-image {
-    filter: contrast(0.95) !important;
+    filter: contrast(0.9) brightness(0.9) !important;
+    opacity: 0.95;
+  }
+
+  .site-logo.squiggle {
+    filter: invert(0.7) url("#squigglevision2");
   }
 }
 
 @media (prefers-color-scheme: dark) and (min-width: 640px) {
   .kiddo-peek {
-    filter: contrast(0.95) brightness(0.9) !important; /* contrast(0.99) */
+    filter: contrast(0.99) brightness(0.9) !important; /* contrast(0.99) */
     opacity: 0.9 !important;
   }
 
@@ -1429,7 +1445,7 @@
 
 @keyframes levitate {
   50% {
-    transform: translateY(15px);
+    transform: translateY(min(15%, 100px));
   }
 }
 

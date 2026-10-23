@@ -16,7 +16,7 @@ eleventyExcludeFromCollections: true
 ---
 
 <!-- splash screen -->
-<div class="splash-screen hidden">
+<div class="splash-screen only-mobile">
   <!-- Carousel Background -->
   <div class="hero-background" data-bg-url="/media/images/comics-bg.webp"></div>
 
@@ -41,24 +41,26 @@ eleventyExcludeFromCollections: true
 </div>
 
 <!-- Top Site Name -->
-<a href="/" aria-label="Go to homepage"
-  ><img
-    class="site-logo only-desktop squiggle"
+<a href="/" aria-label="Go to homepage" class="site-logo squiggle only-desktop">
+  <img
+    class=""
     src="/media/images/name.webp"
     eleventy:widths="100,200"
     alt=""
     draggable="false"
-/></a>
+  />
+  <!-- <p>ShortComix</p> -->
+</a>
 
-<div id="comics"></div>
+<!-- <div id="comics"><br /></div> -->
 
-<!-- <div class="only-mobile"><br /></div> -->
+<!-- <div class="only-desktop"><br /><br /><br /></div> -->
 
 <div class="content relative">
   <!--Kiddo Peek-->
   <img
     alt="Kiddo peeking outside"
-    class="kiddo-peek h-auto"
+    class="kiddo-peek h-auto hide-mobile hide-mobile-lg"
     src="/media/images/kiddo-peek.webp"
     draggable="false"
   />
@@ -111,7 +113,7 @@ eleventyExcludeFromCollections: true
   </div>
 
   <!-- Clips / TV -->
-  <div class="tv-section bg-(--color-bg-surface) w-full h-auto">
+  <div class="tv-section bg-(--color-bg-surface) w-full h-auto hidden">
     <div class="tv-body flex justify-center items-center">
       <!-- TV -->
       <div class="tv-frame h-auto flex justify-center items-center relative">
@@ -204,7 +206,53 @@ eleventyExcludeFromCollections: true
     </div>
   </div>
 
-  <section data-animate-vanish>
+  <!--Links Table-->
+  <div class="links-table bg-(--color-bg-surface)">
+    <div class="links-table__inner flex flex-col">
+      <a
+        class="row hover-box text-(--color-text-primary)"
+        href="/stories/"
+        style="--img: url(&quot;/media/images/stickers/stamp.webp&quot;)"
+        data-navigation-delay="100"
+        data-add="600"
+      >
+        <div class="cell">Poems &amp; stories</div>
+        <div class="cell hide-mobile hide-mobile-lg">
+          <!-- <p>Few funny stories my drunk neighbour wrote.</p> -->
+          <p>I am the voice of stupid people</p>
+        </div>
+      </a>
+      <a
+        class="row hover-box text-(--color-text-primary)"
+        href="/sketches/"
+        style="--img: url(&quot;/media/images/stickers/dog.webp&quot;)"
+        data-navigation-delay="100"
+        data-add="600"
+      >
+        <div class="cell">Sketches</div>
+        <div class="cell hide-mobile hide-mobile-lg">
+          <p>I sketch my teachers in class.</p>
+        </div>
+      </a>
+      <a
+        class="row hover-box text-(--color-text-primary)"
+        href="/news/"
+        style="
+          --img: url(&quot;/media/images/stickers/scared2.webp&quot;);
+          --s: 1.3;
+        "
+        data-navigation-delay="100"
+        data-add="600"
+      >
+        <div class="cell">NewsPaper</div>
+        <div class="cell hide-mobile hide-mobile-lg">
+          <p>My newspaper my news.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <section data-animate-vanish id="scroll-anchor">
     <div
       class="frog-section bg-(--color-bg-surface) flex w-full h-auto justify-center items-center"
     >
@@ -322,50 +370,6 @@ eleventyExcludeFromCollections: true
       </div>
     </div>
   </section>
-
-  <!--Links Table-->
-  <div class="links-table bg-(--color-bg-surface)">
-    <div class="links-table__inner flex flex-col">
-      <a
-        class="row hover-box text-(--color-text-primary)"
-        href="/stories/"
-        style="--img: url(&quot;/media/images/stickers/stamp.webp&quot;)"
-        data-navigation-delay="100"
-        data-add="600"
-      >
-        <div class="cell">Poems &amp; stories</div>
-        <div class="cell hide-mobile">
-          <!-- <p>Few funny stories my drunk neighbour wrote.</p> -->
-          <p>I am the voice of stupid people</p>
-        </div>
-      </a>
-      <a
-        class="row hover-box text-(--color-text-primary)"
-        href="/sketches/"
-        style="--img: url(&quot;/media/images/stickers/dog.webp&quot;)"
-        data-navigation-delay="100"
-        data-add="600"
-      >
-        <div class="cell" id="scroll-anchor">Sketches</div>
-        <div class="cell hide-mobile">
-          <p>I sketch my teachers in class.</p>
-        </div>
-      </a>
-      <a
-        class="row hover-box text-(--color-text-primary)"
-        href="/news/"
-        style="
-          --img: url(&quot;/media/images/stickers/scared2.webp&quot;);
-          --s: 1.3;
-        "
-        data-navigation-delay="100"
-        data-add="600"
-      >
-        <div class="cell">NewsPaper</div>
-        <div class="cell hide-mobile"><p>My newspaper my news.</p></div>
-      </a>
-    </div>
-  </div>
 
   <!-- More Button -->
   <div

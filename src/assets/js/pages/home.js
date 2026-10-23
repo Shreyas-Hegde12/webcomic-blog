@@ -469,18 +469,18 @@ function bindGlobalEvents() {
 initializeFeaturedComics();
 startFrogImageCycle();
 
-// const heroImage = document.querySelector(".hero-image");
-// const heroBg = document.querySelector(".hero-background");
-// if (heroImage && heroBg) {
-//   preloadImage(heroImage.src);
-//   preloadImage(heroBg.getAttribute("data-bg-url"));
-// }
-const animatedCar = document.querySelector(".animated-car");
-if (animatedCar) {
-  preloadImage(animatedCar.src);
+const heroImage = document.querySelector(".hero-image");
+const heroBg = document.querySelector(".hero-background");
+if (heroImage && heroBg) {
+  preloadImage(heroImage.src);
+  preloadImage(heroBg.getAttribute("data-bg-url"));
 }
+// const animatedCar = document.querySelector(".animated-car");
+// if (animatedCar) {
+//   preloadImage(animatedCar.src);
+// }
 
-initializeVideoLazyLoad();
+// initializeVideoLazyLoad();
 bindGlobalEvents();
 
 (() => {

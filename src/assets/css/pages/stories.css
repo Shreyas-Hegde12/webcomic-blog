@@ -273,7 +273,7 @@
 
 @keyframes opening-map {
   to {
-    transform: scale(0.75);
+    transform: scale(0.7);
     opacity: 1;
   }
 }

@@ -172,7 +172,7 @@
 .instagram-embed {
   position: relative;
 
-  width: clamp(100px, 85%, 480px);
+  width: clamp(100px, 75%, 480px);
   aspect-ratio: 4 / 5.1;
 
   margin: 40px auto;

@@ -92,7 +92,7 @@
 }
 
 ::selection {
-  background: rgba(255, 218, 121, 0.5);
+  background: rgba(188, 188, 188, 0.5); /* rgba(255, 218, 121, 0.5); */
 }
 
 html {
@@ -191,7 +191,7 @@ button {
 .content {
   position: relative;
 
-  margin-top: clamp(5px, 10%, 75px); /* clamp(5px, 10%, 75px);  */
+  margin-top: clamp(5px, 13%, 75px); /* clamp(5px, 10%, 75px);  */
 }
 
 .image-background {
@@ -991,7 +991,7 @@ button {
   .site-footer {
     flex-direction: row;
     max-width: 1280px;
-    padding: 1rem 0 3rem 0;
+    padding: 2rem 0 3rem 0;
   }
 
   .footer__copyright {
@@ -1058,7 +1058,7 @@ button {
     background-size: 150px 150px !important;
   }
   .site-footer {
-    margin: 1em auto;
+    margin: 3em auto; /* 1em */
   }
   .footer__social-icons a {
     text-decoration: none;
@@ -1097,10 +1097,8 @@ button {
   .site-logo {
     filter: contrast(0.7); /* contrast(0.7) */
   }
-  .site-logo.squiggle {
-    filter: contrast(0.7) url("#squigglevision2");
-  }
-  @media (min-width: 40rem) {
+
+  @media (min-width: 640px) {
     :root {
       --color-grid-line: rgba(0, 0, 0, 0.045) !important;
     }
