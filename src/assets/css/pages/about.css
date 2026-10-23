@@ -46,10 +46,10 @@
    GLOBAL
    ========================================================= */
 
-body {
+/* body {
   min-height: 100vh;
   min-height: 100svh;
-}
+} */
 
 button,
 a {
@@ -71,8 +71,8 @@ img {
   position: relative;
 
   width: 100%;
-  min-height: 90vh;
-  min-height: 90svh;
+  /* min-height: 90vh;
+  min-height: 90svh; */
   overflow: visible;
 
   display: flex;
@@ -423,7 +423,7 @@ img {
 #throw-button {
   position: absolute;
 
-  top: 60%;
+  top: 95%; /* 60% */
   right: 40px;
 
   z-index: 11;
@@ -662,8 +662,6 @@ img {
   mask-position: center;
   mask-size: contain;
   mask-repeat: no-repeat;
-
-
 }
 
 .sticker-wrapper.visible:hover {

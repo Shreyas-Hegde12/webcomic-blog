@@ -6,7 +6,6 @@ import { navigateTo } from "../utils/helpers.js";
    ======================================================= */
 
 const gallery = document.querySelector("#gallery");
-const touchArea = gallery;
 const dynamicText = document.querySelector("#dynamic-text");
 const stickersContainer = document.querySelector("#stickers-container");
 const ropeContainer = document.querySelector(".rope-animation-container");
@@ -34,6 +33,41 @@ if (missingGalleryElements.length > 0) {
 }
 
 /* =======================================================
+   SMALL SHARED HELPERS
+   ======================================================= */
+
+// matchMedia().matches is cached by the browser and never forces layout,
+// unlike repeatedly reading window.innerWidth.
+const mobileQuery = window.matchMedia("(max-width: 768px)");
+const isMobile = () => mobileQuery.matches;
+
+const idle = (fn, timeout = 1500) =>
+  "requestIdleCallback" in window
+    ? requestIdleCallback(fn, { timeout })
+    : setTimeout(fn, 200);
+
+const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+const easeOut = (v) => 1 - Math.pow(1 - v, 3);
+const easeInOut = (v) =>
+  v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
+
+// One Image per URL for the whole session: no duplicate network/decode work
+// when the user cycles back to a state. Holding the reference also keeps the
+// decoded bitmap alive.
+const imageCache = new Map();
+function loadImage(url, priority) {
+  let img = imageCache.get(url);
+  if (!img) {
+    img = new Image();
+    img.decoding = "async";
+    if (priority) img.fetchPriority = priority;
+    img.src = url;
+    imageCache.set(url, img);
+  }
+  return img;
+}
+
+/* =======================================================
    STATE DATA
    ======================================================= */
 
@@ -43,7 +77,7 @@ const states = [
     stickers: [
       {
         src: "/media/images/star.svg",
-        top: "45%",
+        top: "62%" /* 45% */,
         left: "7%",
         size: "min(6vw, 65px)",
         animation: "float",
@@ -61,7 +95,7 @@ const states = [
       },
       {
         src: "/media/images/pencil.svg",
-        top: "10%",
+        top: "14%" /* 10% */,
         left: "80%",
         size: "min(10vw, 100px)",
         animation: "spring",
@@ -75,7 +109,7 @@ const states = [
     stickers: [
       {
         src: "/media/images/stickers/tom-face.webp",
-        top: "4%",
+        top: "7%" /* 4% */,
         left: "5%",
         size: "clamp(75px, 7.5vw, 90px)",
         animation: "float",
@@ -83,7 +117,7 @@ const states = [
       },
       {
         src: "/media/images/stickers/jerry-popcorn.webp",
-        top: "15%",
+        top: "24%" /* 15% */,
         left: "18%",
         size: "clamp(70px, 8vw, 120px)",
         animation: "hover",
@@ -92,7 +126,7 @@ const states = [
       },
       {
         src: "/media/images/stickers/smiling-jerry-book.webp",
-        top: "40%",
+        top: "64%" /* 40% */,
         left: "8%",
         size: "clamp(70px, 7vw, 85px)",
         animation: "spring",
@@ -100,7 +134,7 @@ const states = [
       },
       {
         src: "/media/images/stickers/surprised-jerry.webp",
-        top: "20%",
+        top: "32%" /* 20% */,
         left: "85%",
         size: "clamp(85px, 10vw, 95px)",
         animation: "spin",
@@ -123,7 +157,7 @@ const states = [
     stickers: [
       {
         src: "/media/images/harry-potter-poster.webp",
-        top: "5%",
+        top: "5%" /* 5% */,
         left: "3%",
         size: "min(13vw, 145px)",
         animation: "float",
@@ -131,7 +165,7 @@ const states = [
       },
       {
         src: "/media/images/dune-poster.webp",
-        top: "10%",
+        top: "16%" /* 10% */,
         left: "18%",
         size: "min(13vw, 145px)",
         animation: "hover",
@@ -140,8 +174,8 @@ const states = [
       },
       {
         src: "/media/images/sherlock-poster.webp",
-        top: "40%",
-        left: "7%",
+        top: "65%" /* 40% */,
+        left: "8%",
         size: "min(13vw, 135px)",
         animation: "hover",
         audio: "/media/music/sherlock-theme.mp3",
@@ -149,7 +183,7 @@ const states = [
       },
       {
         src: "/media/images/interstellar-poster.webp",
-        top: "7%",
+        top: "11%" /* 7% */,
         left: "82%",
         size: "min(12vw, 125px)",
         animation: "spring",
@@ -172,49 +206,118 @@ let currentStateIndex = 0;
 let isTransitionLocked = false;
 
 /* =======================================================
+   ASSET PREFETCH (idle time, low priority)
+   Removes the "first visit to a state" hitch for stickers and collector art.
+   ======================================================= */
+
+function prefetchStateAssets() {
+  idle(() => {
+    const mobile = isMobile();
+    for (const state of states) {
+      state.stickers?.forEach((s) => {
+        if (mobile && s.hide?.includes("mobile")) return;
+        loadImage(s.src, "low");
+      });
+      state.collectorBox?.forEach((item) => loadImage(item.url, "low"));
+    }
+  }, 3000);
+}
+
+/* =======================================================
    AUDIO UNLOCK & TRACKING
+   (The old AudioContext was never used for playback, so it only cost memory.
+   Any user gesture satisfies the autoplay policy for <audio> elements.)
    ======================================================= */
 
 let audioUnlocked = false;
-let audioContext = null;
-const stickerAudioCache = new Map();
+const stickerAudioCache = new Map(); // url -> HTMLAudioElement
+const wrapperAudio = new WeakMap(); // sticker wrapper -> HTMLAudioElement
+
+function unlockAudio() {
+  audioUnlocked = true;
+  document.removeEventListener("pointerdown", unlockAudio);
+  document.removeEventListener("keydown", unlockAudio);
+}
+document.addEventListener("pointerdown", unlockAudio, { passive: true });
+document.addEventListener("keydown", unlockAudio, { passive: true });
+
+function stopAudio(audio) {
+  if (!audio) return;
+  try {
+    audio.pause();
+    audio.currentTime = 0;
+  } catch {
+    // Ignore abort errors
+  }
+}
 
 function stopAllStickerAudio() {
-  stickerAudioCache.forEach((audio) => {
-    try {
-      audio.pause();
-      audio.currentTime = 0;
-    } catch {
-      // Ignore abort errors
+  stickerAudioCache.forEach(stopAudio);
+}
+
+function playAudio(audio) {
+  if (!audio || !audioUnlocked) return;
+  audio.currentTime = 0;
+  audio.play().catch((error) => {
+    if (error?.name !== "AbortError") {
+      console.warn("Sticker audio playback failed:", error?.message || error);
     }
   });
 }
 
-function unlockAudio() {
-  if (audioUnlocked) return;
-
-  try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (AudioContextClass) {
-      audioContext = new AudioContextClass();
-      if (audioContext.state === "suspended") {
-        audioContext.resume().catch(() => {});
-      }
-    }
-  } catch (error) {
-    console.warn("Audio unlock failed:", error);
-  } finally {
-    audioUnlocked = true;
-    document.removeEventListener("pointerdown", unlockAudio);
-    document.removeEventListener("click", unlockAudio);
+function bindStickerAudio(wrapper, audioUrl) {
+  let audio = stickerAudioCache.get(audioUrl);
+  if (!audio) {
+    audio = new Audio(audioUrl);
+    audio.preload = "auto";
+    stickerAudioCache.set(audioUrl, audio);
   }
+  wrapperAudio.set(wrapper, audio);
 }
 
-document.addEventListener("pointerdown", unlockAudio, {
-  once: true,
-  passive: true,
-});
-document.addEventListener("click", unlockAudio, { once: true, passive: true });
+// Event delegation: 3 listeners on the container instead of 5 per sticker,
+// re-created on every render. pointerenter/leave don't bubble, so use capture.
+if (stickersContainer) {
+  const wrapperOf = (target) => target.closest?.(".sticker-wrapper") ?? null;
+
+  stickersContainer.addEventListener(
+    "pointerenter",
+    (e) => {
+      // Touch fires pointerenter and pointerdown together; only mouse needs hover.
+      if (e.pointerType !== "mouse") return;
+      if (!e.target.classList?.contains("sticker-wrapper")) return;
+      playAudio(wrapperAudio.get(e.target));
+    },
+    { capture: true, passive: true },
+  );
+
+  stickersContainer.addEventListener(
+    "pointerleave",
+    (e) => {
+      if (!e.target.classList?.contains("sticker-wrapper")) return;
+      stopAudio(wrapperAudio.get(e.target));
+    },
+    { capture: true, passive: true },
+  );
+
+  stickersContainer.addEventListener(
+    "pointerdown",
+    (e) => {
+      const w = wrapperOf(e.target);
+      if (w) playAudio(wrapperAudio.get(w));
+    },
+    { passive: true },
+  );
+
+  stickersContainer.addEventListener(
+    "pointercancel",
+    (e) => {
+      const w = wrapperOf(e.target);
+      if (w) stopAudio(wrapperAudio.get(w));
+    },
+    { passive: true },
+  );
+}
 
 /* =======================================================
    STYLE COLOR CACHE
@@ -245,85 +348,44 @@ updateCachedThemeColors();
 function renderSlingText(text, animate = true) {
   if (!dynamicText) return;
 
-  dynamicText.innerHTML = "";
   const fragment = document.createDocumentFragment();
+  const letters = [];
+  let index = 0;
 
-  String(text ?? "")
-    .split("")
-    .forEach((character, index) => {
-      if (character === "/") {
-        fragment.appendChild(document.createElement("br"));
-        return;
-      }
+  for (const character of String(text ?? "")) {
+    if (character === "/") {
+      fragment.appendChild(document.createElement("br"));
+      index++;
+      continue;
+    }
 
-      const span = document.createElement("span");
-      span.classList.add("sling-letter");
-      span.textContent = character === " " ? "\u00A0" : character;
+    const span = document.createElement("span");
+    span.className = "sling-letter";
+    span.textContent = character === " " ? "\u00A0" : character;
 
-      if (!animate) {
-        span.style.transition = "none";
-      } else {
-        span.style.transitionDelay = `${(index * 0.03).toFixed(3)}s`;
-      }
+    if (!animate) {
+      span.style.transition = "none";
+    } else {
+      span.style.transitionDelay = `${(index * 0.03).toFixed(3)}s`;
+    }
 
-      fragment.appendChild(span);
-    });
+    letters.push(span);
+    fragment.appendChild(span);
+    index++;
+  }
 
-  dynamicText.appendChild(fragment);
-  const letters = dynamicText.querySelectorAll(".sling-letter");
+  dynamicText.replaceChildren(fragment);
 
   if (!animate) {
-    letters.forEach((span) => {
-      span.classList.add("visible");
-      void span.offsetWidth;
-      span.style.transition = "";
-    });
+    letters.forEach((span) => span.classList.add("visible"));
+    void dynamicText.offsetWidth; // ONE forced reflow instead of one per letter
+    letters.forEach((span) => (span.style.transition = ""));
     return;
   }
 
   requestAnimationFrame(() => {
     letters.forEach((span) => span.classList.add("visible"));
   });
-}
-
-/* =======================================================
-   STICKER AUDIO
-   ======================================================= */
-
-function attachStickerAudio(wrapper, audioUrl) {
-  if (!wrapper || !audioUrl) return;
-
-  let audio = stickerAudioCache.get(audioUrl);
-  if (!audio) {
-    audio = new Audio(audioUrl);
-    audio.preload = "auto";
-    stickerAudioCache.set(audioUrl, audio);
-  }
-
-  const playAudio = () => {
-    if (!audioUnlocked) return;
-    audio.currentTime = 0;
-    audio.play().catch((error) => {
-      if (error?.name !== "AbortError") {
-        console.warn("Sticker audio playback failed:", error?.message || error);
-      }
-    });
-  };
-
-  const stopAudio = () => {
-    audio.pause();
-    try {
-      audio.currentTime = 0;
-    } catch {
-      // Ignore failures
-    }
-  };
-
-  wrapper.addEventListener("mouseenter", playAudio);
-  wrapper.addEventListener("mouseleave", stopAudio);
-  wrapper.addEventListener("pointerdown", playAudio, { passive: true });
-  wrapper.addEventListener("pointerleave", stopAudio, { passive: true });
-  wrapper.addEventListener("pointercancel", stopAudio, { passive: true });
 }
 
 /* =======================================================
@@ -334,23 +396,23 @@ function renderStickers(stickersData, animate = true) {
   if (!stickersContainer) return;
 
   stopAllStickerAudio();
-
-  // Instantly wipe old stickers without waiting for delayed transitions
-  stickersContainer.innerHTML = "";
+  stickersContainer.replaceChildren(); // instantly wipe old stickers
 
   if (!Array.isArray(stickersData) || stickersData.length === 0) return;
 
-  const isMobile = window.innerWidth <= 768;
+  const mobile = isMobile();
+  const viewportWidth = window.innerWidth;
   const fragment = document.createDocumentFragment();
+  const wrappers = [];
 
   stickersData.forEach((data, index) => {
     if (!data || typeof data.src !== "string") return;
-    if (data.minViewport && window.innerWidth < data.minViewport) return;
+    if (data.minViewport && viewportWidth < data.minViewport) return;
 
     const wrapper = document.createElement("div");
-    wrapper.classList.add("sticker-wrapper");
+    wrapper.className = "sticker-wrapper";
 
-    if (!isMobile) {
+    if (!mobile) {
       if (data.top != null) wrapper.style.top = data.top;
       if (data.left != null) wrapper.style.left = data.left;
       wrapper.style.width = data.size || "80px";
@@ -361,7 +423,11 @@ function renderStickers(stickersData, animate = true) {
 
     if (Array.isArray(data.hide)) {
       data.hide.forEach((device) => {
-        if (["mobile", "tablet", "desktop"].includes(device)) {
+        if (
+          device === "mobile" ||
+          device === "tablet" ||
+          device === "desktop"
+        ) {
           wrapper.setAttribute(`data-hide-${device}`, "");
         }
       });
@@ -378,15 +444,16 @@ function renderStickers(stickersData, animate = true) {
     }
 
     const content = document.createElement("div");
-    content.classList.add("sticker-content");
+    content.className = "sticker-content";
 
     if (data.src.toLowerCase().endsWith(".svg")) {
       content.classList.add("svg");
-      content.style.maskImage = `url("${data.src}")`;
+      const url = `url("${data.src}")`;
+      content.style.maskImage = url;
       content.style.maskPosition = "center";
       content.style.maskSize = "contain";
       content.style.maskRepeat = "no-repeat";
-      content.style.webkitMaskImage = `url("${data.src}")`;
+      content.style.webkitMaskImage = url;
       content.style.webkitMaskPosition = "center";
       content.style.webkitMaskSize = "contain";
       content.style.webkitMaskRepeat = "no-repeat";
@@ -400,21 +467,20 @@ function renderStickers(stickersData, animate = true) {
 
     wrapper.appendChild(content);
     fragment.appendChild(wrapper);
-    attachStickerAudio(wrapper, data.audio);
+    wrappers.push(wrapper);
+
+    if (data.audio) bindStickerAudio(wrapper, data.audio);
   });
 
   stickersContainer.appendChild(fragment);
 
-  const newStickers = stickersContainer.querySelectorAll(".sticker-wrapper");
   if (!animate) {
-    newStickers.forEach((wrapper) => {
-      wrapper.classList.add("visible");
-      void wrapper.offsetWidth;
-      wrapper.style.transition = "";
-    });
+    wrappers.forEach((w) => w.classList.add("visible"));
+    void stickersContainer.offsetWidth; // single reflow
+    wrappers.forEach((w) => (w.style.transition = ""));
   } else {
     requestAnimationFrame(() => {
-      newStickers.forEach((wrapper) => wrapper.classList.add("visible"));
+      wrappers.forEach((w) => w.classList.add("visible"));
     });
   }
 }
@@ -432,11 +498,11 @@ const photonImages = [
 let photon = null;
 
 Promise.all(
-  photonImages.map((src) => {
-    const img = new Image();
-    img.src = src;
-    return img.decode().catch(() => {});
-  }),
+  photonImages.map((src) =>
+    loadImage(src, "high")
+      .decode()
+      .catch(() => {}),
+  ),
 ).then(() => {
   if (gallery && !photon) {
     photon = new PhotonTransition({
@@ -473,17 +539,25 @@ Promise.all(
       }
     };
 
-    if ("requestIdleCallback" in window) {
-      requestIdleCallback(warmUpGpu, { timeout: 1000 });
-    } else {
-      setTimeout(warmUpGpu, 300);
-    }
+    idle(warmUpGpu, 1000);
   }
+
+  // Only start pulling the rest of the assets once the hero is ready.
+  prefetchStateAssets();
 });
 
 /* =======================================================
    COLLECTOR
+   Single rAF loop that only runs while the collector is visible, driven by a
+   small phase machine: throwing -> settling -> settled -> hiding -> fading.
    ======================================================= */
+
+const BLANKET_PAD = 10;
+const BLANKET_WEDGES = 16;
+const BLANKET_SLICE = (Math.PI * 2) / BLANKET_WEDGES;
+const BLANKET_SPEED = 0.0015 / 16.667; // rad/ms -> same speed on 60/120/144Hz
+const SPRITE_PAD = 24; // room for the baked drop shadow (blur 14 + offset 6)
+const ZERO_RECT = { x: 0, y: 0, width: 0, height: 0 };
 
 const collector = {
   button: collectorButton,
@@ -493,13 +567,19 @@ const collector = {
   images: [],
   index: 0,
   dpr: 1,
+  cssWidth: 0,
+  cssHeight: 0,
   frame: null,
-  hideTimer: null,
-  currentIndex: 0,
+  lastTick: 0,
+  layout: { gallery: ZERO_RECT, button: ZERO_RECT }, // cached; no per-frame layout reads
   state: {
     visible: false,
     phase: "idle",
+    phaseStart: 0,
     image: null,
+    sprite: null,
+    name: "",
+    anim: null,
     x: 0,
     y: 0,
     width: 0,
@@ -508,7 +588,6 @@ const collector = {
     opacity: 0,
     nameOpacity: 0,
     blanketRotation: 0,
-    shownUntil: 0,
   },
 };
 
@@ -524,6 +603,12 @@ if (!collectorAvailable) {
   );
 }
 
+function setCollectorButton(active) {
+  if (!collector.button) return;
+  collector.button.classList.toggle("active", active);
+  collector.button.disabled = !active;
+}
+
 function setCollectorData(data = []) {
   if (!Array.isArray(data)) {
     console.warn("Collector data must be an array.");
@@ -534,18 +619,31 @@ function setCollectorData(data = []) {
     (item) =>
       item && typeof item.name === "string" && typeof item.url === "string",
   );
-  collector.images = collector.data.map((item) => {
-    const image = new Image();
-    image.decoding = "async";
-    image.src = item.url;
-    return image;
-  });
-
+  collector.images = collector.data.map((item) => loadImage(item.url));
   collector.index = 0;
+
   if (collector.button && collector.data.length > 0) {
-    collector.button.disabled = false;
-    collector.button.classList.add("active");
+    setCollectorButton(true);
   }
+}
+
+/* ---------- layout (measured only on resize / throw start) ---------- */
+
+function measureCollector() {
+  if (!collectorAvailable) return;
+  const parent = collector.canvas.parentElement.getBoundingClientRect();
+  const rel = (el) => {
+    if (!el) return ZERO_RECT;
+    const r = el.getBoundingClientRect();
+    return {
+      x: r.left - parent.left,
+      y: r.top - parent.top,
+      width: r.width,
+      height: r.height,
+    };
+  };
+  collector.layout.gallery = rel(gallery);
+  collector.layout.button = rel(collector.button);
 }
 
 function resizeCollector() {
@@ -556,172 +654,264 @@ function resizeCollector() {
   const rect = parent.getBoundingClientRect();
   const width = Math.max(0, rect.width);
   const height = Math.max(0, rect.height);
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const pxW = Math.round(width * dpr);
+  const pxH = Math.round(height * dpr);
 
-  collector.dpr = Math.min(window.devicePixelRatio || 1, 2);
-  collector.canvas.width = Math.round(width * collector.dpr);
-  collector.canvas.height = Math.round(height * collector.dpr);
-  collector.canvas.style.width = `${width}px`;
-  collector.canvas.style.height = `${height}px`;
+  // Assigning canvas.width/height reallocates the backing store even when the
+  // value is unchanged, so only do it when something actually changed.
+  if (collector.canvas.width !== pxW || collector.canvas.height !== pxH) {
+    collector.canvas.width = pxW;
+    collector.canvas.height = pxH;
+    collector.canvas.style.width = `${width}px`;
+    collector.canvas.style.height = `${height}px`;
+  }
 
-  collector.ctx.setTransform(collector.dpr, 0, 0, collector.dpr, 0, 0);
+  collector.dpr = dpr;
+  collector.cssWidth = width;
+  collector.cssHeight = height;
+  collector.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  measureCollector();
   renderCollector();
 }
 
-const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
-const easeOut = (v) => 1 - Math.pow(1 - v, 3);
-const easeInOut = (v) =>
-  v < 0.5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2;
+/* ---------- drawing ---------- */
 
-function getRect(element) {
-  if (!element || !collector.canvas?.parentElement) {
-    return { x: 0, y: 0, width: 0, height: 0 };
-  }
-  const rect = element.getBoundingClientRect();
-  const parent = collector.canvas.parentElement.getBoundingClientRect();
-  return {
-    x: rect.left - parent.left,
-    y: rect.top - parent.top,
-    width: rect.width,
-    height: rect.height,
-  };
+// Bake image + shadow into an offscreen sprite ONCE per throw. Per frame we
+// then do a single drawImage instead of re-scaling a large bitmap and
+// re-computing a gaussian shadow blur 60+ times a second.
+function buildSprite(image, width, height) {
+  const dpr = collector.dpr;
+  const canvas = document.createElement("canvas");
+  const totalW = width + SPRITE_PAD * 2;
+  const totalH = height + SPRITE_PAD * 2;
+  canvas.width = Math.ceil(totalW * dpr);
+  canvas.height = Math.ceil(totalH * dpr);
+
+  const c = canvas.getContext("2d");
+  c.scale(dpr, dpr);
+  c.shadowColor = "rgba(0,0,0,.35)";
+  c.shadowBlur = 14;
+  c.shadowOffsetY = 6;
+  c.drawImage(image, SPRITE_PAD, SPRITE_PAD, width, height);
+
+  return { canvas, width: totalW, height: totalH };
 }
 
-function drawPie(x, y, width, height, rotation) {
+function drawBlanket(g) {
   const ctx = collector.ctx;
-  if (!ctx) return;
-
-  const cx = x + width / 2;
-  const cy = y + height / 2;
-  const radius = Math.hypot(width, height);
-  const count = 16;
-  const slice = (Math.PI * 2) / count;
+  const x = g.x - BLANKET_PAD;
+  const y = g.y - BLANKET_PAD;
+  const w = g.width + BLANKET_PAD * 2;
+  const h = g.height + BLANKET_PAD * 2;
+  const radius = Math.hypot(w, h) / 2 + 2; // half-diagonal is enough after clipping
 
   ctx.save();
+
   ctx.beginPath();
-  ctx.rect(x, y, width, height);
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, 4);
+  else ctx.rect(x, y, w, h);
   ctx.clip();
 
-  ctx.translate(cx, cy);
-  ctx.rotate(rotation);
-  ctx.translate(-cx, -cy);
+  // Light background once, then ALL dark wedges in a single path / single fill
+  // (was 16 separate beginPath+fill calls per frame).
+  ctx.fillStyle = themeColors.collectorLight;
+  ctx.fillRect(x, y, w, h);
 
-  for (let i = 0; i < count; i++) {
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, radius, i * slice, (i + 1) * slice);
+  ctx.translate(x + w / 2, y + h / 2);
+  ctx.rotate(collector.state.blanketRotation);
+  ctx.beginPath();
+  for (let i = 0; i < BLANKET_WEDGES; i += 2) {
+    ctx.moveTo(0, 0);
+    ctx.arc(0, 0, radius, i * BLANKET_SLICE, (i + 1) * BLANKET_SLICE);
     ctx.closePath();
-    ctx.fillStyle =
-      i & 1 ? themeColors.collectorLight : themeColors.collectorDark;
-    ctx.fill();
   }
+  ctx.fillStyle = themeColors.collectorDark;
+  ctx.fill();
+
   ctx.restore();
-}
-
-function drawBlanket(galleryRect) {
-  if (!collector.ctx) return;
-  const padding = 10;
-  const x = galleryRect.x - padding;
-  const y = galleryRect.y - padding;
-  const width = galleryRect.width + padding * 2;
-  const height = galleryRect.height + padding * 2;
-
-  collector.ctx.save();
-  collector.ctx.beginPath();
-  collector.ctx.roundRect(x, y, width, height, 4);
-  collector.ctx.clip();
-  drawPie(x, y, width, height, collector.state.blanketRotation);
-  collector.ctx.restore();
 }
 
 function drawImage() {
   const s = collector.state;
-  if (!s.image || s.opacity <= 0 || !collector.ctx) return;
+  if (!s.sprite || s.opacity <= 0) return;
 
   const ctx = collector.ctx;
   ctx.save();
   ctx.globalAlpha = s.opacity;
   ctx.translate(s.x, s.y);
   ctx.rotate(s.rotation);
-
-  ctx.shadowColor = "rgba(0,0,0,.35)";
-  ctx.shadowBlur = 14;
-  ctx.shadowOffsetY = 6;
-
-  ctx.drawImage(s.image, -s.width / 2, -s.height / 2, s.width, s.height);
+  ctx.drawImage(
+    s.sprite.canvas,
+    -s.sprite.width / 2,
+    -s.sprite.height / 2,
+    s.sprite.width,
+    s.sprite.height,
+  );
   ctx.restore();
 }
 
-function drawName(galleryRect) {
+function drawName(g) {
   const s = collector.state;
-  if (!s.image || s.nameOpacity <= 0 || !collector.ctx) return;
-
-  const item = collector.data[collector.currentIndex];
-  if (!item) return;
+  if (!s.image || s.nameOpacity <= 0 || !s.name) return;
 
   const ctx = collector.ctx;
-  const textX = galleryRect.x + galleryRect.width / 2;
-  const textY = galleryRect.y + galleryRect.height + 28;
-
   ctx.save();
   ctx.globalAlpha = s.nameOpacity;
   ctx.font = "500 12px sans-serif";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = themeColors.textPrimary;
-  ctx.fillText(item.name, textX, textY);
+  ctx.fillText(s.name, g.x + g.width / 2, g.y + g.height + 28);
   ctx.restore();
 }
 
 function renderCollector() {
   if (!collectorAvailable) return;
-  const width = collector.canvas.width / collector.dpr;
-  const height = collector.canvas.height / collector.dpr;
 
-  collector.ctx.clearRect(0, 0, width, height);
+  collector.ctx.clearRect(0, 0, collector.cssWidth, collector.cssHeight);
   if (!collector.state.visible) return;
 
-  const galleryRect = getRect(gallery);
-  drawBlanket(galleryRect);
+  const g = collector.layout.gallery;
+  drawBlanket(g);
   drawImage();
-  drawName(galleryRect);
+  drawName(g);
 }
 
-function cancelCollectorAnimation() {
+/* ---------- animation loop ---------- */
+
+function setPhase(phase, now) {
+  collector.state.phase = phase;
+  collector.state.phaseStart = now;
+}
+
+function startCollectorLoop() {
+  if (collector.frame !== null) return;
+  collector.lastTick = 0;
+  collector.frame = requestAnimationFrame(collectorTick);
+}
+
+function stopCollectorLoop() {
   if (collector.frame !== null) {
     cancelAnimationFrame(collector.frame);
     collector.frame = null;
   }
-  if (collector.hideTimer !== null) {
-    clearTimeout(collector.hideTimer);
-    collector.hideTimer = null;
+  collector.lastTick = 0;
+}
+
+function collectorTick(now) {
+  collector.frame = null;
+  const s = collector.state;
+  if (!s.visible) return;
+
+  const dt = collector.lastTick
+    ? Math.min(now - collector.lastTick, 64)
+    : 16.667;
+  collector.lastTick = now;
+  s.blanketRotation += BLANKET_SPEED * dt;
+
+  const elapsed = now - s.phaseStart;
+
+  switch (s.phase) {
+    case "throwing": {
+      const a = s.anim;
+      const p = clamp(elapsed / a.duration);
+      const eased = easeOut(p);
+
+      s.x = a.startX + (a.endX - a.startX) * eased;
+      s.y =
+        a.startY +
+        (a.endY - a.startY) * eased -
+        Math.sin(eased * Math.PI) * a.arc;
+      s.rotation = Math.sin(eased * Math.PI) * -0.12;
+      if (a.replacing) s.opacity = clamp((eased - 0.55) / 0.45);
+
+      if (p >= 1) {
+        s.x = a.endX;
+        s.y = a.endY;
+        s.rotation = 0;
+        s.opacity = 1;
+        setPhase("settling", now);
+      }
+      break;
+    }
+    case "settling": {
+      const p = clamp(elapsed / 500);
+      s.nameOpacity = easeOut(p);
+      if (p >= 1) {
+        s.nameOpacity = 1;
+        setPhase("settled", now);
+      }
+      break;
+    }
+    case "settled":
+      if (elapsed >= 1000) setPhase("hiding", now);
+      break;
+    case "hiding": {
+      const p = clamp(elapsed / 500);
+      const eased = easeInOut(p);
+      s.opacity = 1 - eased;
+      s.nameOpacity = 1 - eased;
+      if (p >= 1) {
+        collector.canvas.classList.remove("is-visible");
+        gallery?.classList.remove("collector-active");
+        setPhase("fading", now); // lets the CSS fade-out finish
+      }
+      break;
+    }
+    case "fading":
+      if (elapsed >= 500) {
+        resetCollectorVisuals();
+        if (collector.index < collector.data.length) {
+          collector.button.disabled = false;
+        } else {
+          setCollectorButton(false);
+        }
+        renderCollector(); // clears the canvas
+        return; // loop stops: nothing is animating anymore
+      }
+      break;
+    default:
+      break;
   }
+
+  renderCollector();
+  collector.frame = requestAnimationFrame(collectorTick);
+}
+
+function resetCollectorVisuals() {
+  const s = collector.state;
+  s.visible = false;
+  s.phase = "idle";
+  s.image = null;
+  s.sprite = null; // free the offscreen canvas
+  s.anim = null;
+  s.name = "";
+  s.opacity = 0;
+  s.nameOpacity = 0;
 }
 
 function throwCollector() {
   if (!collectorAvailable || !collector.data.length) return;
 
   if (collector.index >= collector.data.length) {
-    collector.button.disabled = true;
-    collector.button.classList.remove("active");
+    setCollectorButton(false);
     return;
   }
 
   const image = collector.images[collector.index];
-  collector.currentIndex = collector.index;
-
   if (!image || !image.complete || !image.naturalWidth) return;
 
-  const galleryRect = getRect(gallery);
-  const buttonRect = getRect(collector.button);
+  updateCachedThemeColors();
+  measureCollector(); // the only layout reads for the whole animation
 
-  const startX = buttonRect.x + buttonRect.width / 2;
-  const startY = buttonRect.y + buttonRect.height / 2;
-  const endX = galleryRect.x + galleryRect.width / 2;
-  const endY = galleryRect.y + galleryRect.height / 2;
+  const g = collector.layout.gallery;
+  const b = collector.layout.button;
 
   const ratio = image.naturalWidth / image.naturalHeight;
-  const maxWidth = galleryRect.width * 0.58;
-  const maxHeight = galleryRect.height * 0.62;
+  const maxWidth = g.width * 0.58;
+  const maxHeight = g.height * 0.62;
 
   let width = maxWidth;
   let height = width / ratio;
@@ -730,151 +920,38 @@ function throwCollector() {
     width = height * ratio;
   }
 
-  const replacing = collector.state.visible && !!collector.state.image;
-  cancelCollectorAnimation();
+  const s = collector.state;
+  const replacing = s.visible && !!s.image;
 
-  collector.state.visible = true;
-  collector.state.phase = "throwing";
-  collector.state.image = image;
-  collector.state.width = width;
-  collector.state.height = height;
-  collector.state.x = startX;
-  collector.state.y = startY;
-  collector.state.rotation = 0;
-  collector.state.opacity = replacing ? 0 : 1;
-  collector.state.nameOpacity = 0;
+  s.visible = true;
+  s.image = image;
+  s.sprite = buildSprite(image, width, height);
+  s.name = collector.data[collector.index].name;
+  s.width = width;
+  s.height = height;
+  s.x = b.x + b.width / 2;
+  s.y = b.y + b.height / 2;
+  s.rotation = 0;
+  s.opacity = replacing ? 0 : 1;
+  s.nameOpacity = 0;
+  s.anim = {
+    startX: s.x,
+    startY: s.y,
+    endX: g.x + g.width / 2,
+    endY: g.y + g.height / 2,
+    duration: replacing ? 700 : 900,
+    arc: replacing ? 80 : 150,
+    replacing,
+  };
+  setPhase("throwing", performance.now());
 
   collector.canvas.classList.add("is-visible");
-  gallery.classList.add("collector-active");
+  gallery?.classList.add("collector-active");
 
-  const duration = replacing ? 700 : 900;
-  const arc = replacing ? 80 : 150;
-  const start = performance.now();
-
-  function animate(now) {
-    const p = clamp((now - start) / duration);
-    const eased = easeOut(p);
-
-    collector.state.x = startX + (endX - startX) * eased;
-    collector.state.y =
-      startY + (endY - startY) * eased - Math.sin(eased * Math.PI) * arc;
-    collector.state.rotation = Math.sin(eased * Math.PI) * -0.12;
-
-    if (replacing) {
-      collector.state.opacity = clamp((eased - 0.55) / 0.45);
-    }
-
-    renderCollector();
-
-    if (p < 1) {
-      collector.frame = requestAnimationFrame(animate);
-      return;
-    }
-
-    collector.frame = null;
-    settleCollector(galleryRect);
-  }
-
-  collector.frame = requestAnimationFrame(animate);
   collector.index++;
+  if (collector.index >= collector.data.length) setCollectorButton(false);
 
-  if (collector.index >= collector.data.length) {
-    collector.button.disabled = true;
-    collector.button.classList.remove("active");
-  }
-}
-
-function settleCollector(galleryRect) {
-  const s = collector.state;
-  s.x = galleryRect.x + galleryRect.width / 2;
-  s.y = galleryRect.y + galleryRect.height / 2;
-  s.rotation = 0;
-  s.opacity = 1;
-  s.phase = "settling";
-
-  const start = performance.now();
-
-  function fadeName(now) {
-    const p = clamp((now - start) / 500);
-    s.nameOpacity = easeOut(p);
-    renderCollector();
-
-    if (p < 1) {
-      collector.frame = requestAnimationFrame(fadeName);
-      return;
-    }
-
-    s.nameOpacity = 1;
-    s.phase = "settled";
-    s.shownUntil = performance.now() + 1000;
-    collector.frame = requestAnimationFrame(waitCollector);
-  }
-
-  collector.frame = requestAnimationFrame(fadeName);
-}
-
-function waitCollector(now) {
-  if (collector.state.phase !== "settled") {
-    collector.frame = null;
-    return;
-  }
-
-  if (now < collector.state.shownUntil) {
-    collector.frame = requestAnimationFrame(waitCollector);
-    return;
-  }
-
-  collector.frame = null;
-  hideCollector();
-}
-
-function hideCollector() {
-  const start = performance.now();
-
-  function hide(now) {
-    const p = clamp((now - start) / 500);
-    const eased = easeInOut(p);
-
-    collector.state.opacity = 1 - eased;
-    collector.state.nameOpacity = 1 - eased;
-    renderCollector();
-
-    if (p < 1) {
-      collector.frame = requestAnimationFrame(hide);
-      return;
-    }
-
-    collector.frame = null;
-    collector.canvas.classList.remove("is-visible");
-    gallery.classList.remove("collector-active");
-
-    collector.hideTimer = setTimeout(() => {
-      collector.state.visible = false;
-      collector.state.phase = "idle";
-      collector.state.image = null;
-      collector.state.opacity = 0;
-      collector.state.nameOpacity = 0;
-      collector.hideTimer = null;
-
-      if (collector.index >= collector.data.length) {
-        collector.button.disabled = true;
-        collector.button.classList.remove("active");
-      } else {
-        collector.button.disabled = false;
-      }
-      renderCollector();
-    }, 500);
-  }
-
-  collector.frame = requestAnimationFrame(hide);
-}
-
-function blanketLoop() {
-  if (collectorAvailable && collector.state.visible) {
-    collector.state.blanketRotation += 0.0015;
-    renderCollector();
-  }
-  requestAnimationFrame(blanketLoop);
+  startCollectorLoop();
 }
 
 /* =======================================================
@@ -886,12 +963,11 @@ function updateState(index, animate = true) {
   if (!state) return;
 
   if (ropeContainer) {
-    const isMobile = window.innerWidth <= 768;
-    const shouldShowRope = index === 0 && isMobile;
+    const shouldShowRope = index === 0 && isMobile();
 
     if (shouldShowRope) {
       ropeContainer.classList.remove("play", "is-visible");
-      void ropeContainer.offsetWidth;
+      void ropeContainer.offsetWidth; // intentional: restart the CSS animation
       ropeContainer.classList.add("is-visible");
 
       requestAnimationFrame(() => {
@@ -909,26 +985,17 @@ function updateState(index, animate = true) {
 
   if (collectorAvailable && collector.button) {
     if (state.collectorBox) {
-      collector.button.classList.add("active");
-      collector.button.disabled = false;
       setCollectorData(state.collectorBox);
     } else {
-      collector.button.classList.remove("active");
-      collector.button.disabled = true;
+      setCollectorButton(false);
 
       collector.data = [];
       collector.images = [];
       collector.index = 0;
 
-      cancelCollectorAnimation();
-
       if (collector.state.visible) {
-        collector.state.visible = false;
-        collector.state.phase = "idle";
-        collector.state.image = null;
-        collector.state.opacity = 0;
-        collector.state.nameOpacity = 0;
-
+        stopCollectorLoop();
+        resetCollectorVisuals();
         collector.canvas.classList.remove("is-visible");
         gallery?.classList.remove("collector-active");
         renderCollector();
@@ -971,8 +1038,8 @@ function handleGalleryInteraction(clientX, clientY) {
   }, 700);
 }
 
-if (touchArea) {
-  touchArea.addEventListener("click", (event) => {
+if (gallery) {
+  gallery.addEventListener("click", (event) => {
     handleGalleryInteraction(event.clientX, event.clientY);
   });
 }
@@ -980,6 +1047,7 @@ if (touchArea) {
 function positionMemoryPond() {
   if (!gallery || !memoryPondSvg || !magicPondArea) return;
 
+  // all reads first, then writes: one layout pass
   const galleryRect = gallery.getBoundingClientRect();
   const areaRect = magicPondArea.getBoundingClientRect();
   const gap = 10;
@@ -1007,7 +1075,8 @@ window.addEventListener(
 
       if (currentWidth === lastWidth) return;
       lastWidth = currentWidth;
-      renderStickers(states[currentStateIndex]?.stickers || [], false);
+      // updateState already re-renders stickers; the extra renderStickers()
+      // call that used to precede it did the same work twice.
       updateState(currentStateIndex, false);
     }, 150);
   },
@@ -1025,14 +1094,14 @@ if (aboutMeButton) {
   });
 }
 
-updateState(0, true);
-resizeCollector();
-positionMemoryPond();
-blanketLoop();
-
 if (collectorAvailable) {
   collector.button.addEventListener("click", (event) => {
     event.stopPropagation();
     throwCollector();
   });
 }
+
+updateState(0, true);
+resizeCollector();
+positionMemoryPond();
+// No always-on blanketLoop(): the collector loop starts on throw and stops itself.
