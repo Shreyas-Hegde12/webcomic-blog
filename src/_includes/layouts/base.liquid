@@ -6,7 +6,7 @@
 
     <title>
       {% if page.url == '/' %}
-        ShortComix — Silly MS Paint Comics
+        {{ title }}
       {% elsif title %}
         {{ title }} — ShortComix
       {% else %}
@@ -15,7 +15,7 @@
     </title>
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
+    <link rel="canonical" href="{{ site.url | append: page.url }}" />
 
     <meta
       name="description"
@@ -50,25 +50,21 @@
     {% endfor %}
 
     <!-- OpenGraph (Facebook, Discord, LinkedIn) -->
-    {% assign default_img = site.url | append: '/media/images/wow.webp' %}
-    {% if image %}
-      {% assign share_img = site.url | append: image %}
-    {% else %}
-      {% assign share_img = default_img %}
-    {% endif %}
+    {% assign og_image = '/og-2.webp' %}
+    <!-- og_image = image | default: '/og.webp' -->
 
     <meta property="og:site_name" content="ShortComix" />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
+    <meta property="og:url" content="{{ site.url | append: page.url }}" />
     <meta
       property="og:title"
       content="{{ title | default: 'ShortComix — Silly MS Paint Comics' }}"
     />
     <meta
       property="og:description"
-      content="{{ description | default: 'ShortComix is a big shining webcomic by Shreyas Hegde. Made using Microsoft Paint and 2 hands. This makes the comics very cute and presentable.' }}"
+      content="{{ description | default: 'ShortComix is a big shining webcomic by Shreyas Hegde.' }}"
     />
-    <meta property="og:image" content="{{ share_img }}" />
+    <meta property="og:image" content="{{ site.url | append: og_image }}" />
 
     <!-- Twitter Cards -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -80,9 +76,9 @@
     />
     <meta
       name="twitter:description"
-      content="{{ description | default: 'ShortComix is a big shining webcomic by Shreyas Hegde. Made using Microsoft Paint and 2 hands. This makes the comics very cute and presentable.' }}"
+      content="{{ description | default: 'ShortComix is a big shining webcomic by Shreyas Hegde.' }}"
     />
-    <meta name="twitter:image" content="{{ share_img }}" />
+    <meta name="twitter:image" content="{{ site.url | append: og_image }}" />
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
