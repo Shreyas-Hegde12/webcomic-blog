@@ -1,7 +1,7 @@
 import { playAnimation, navigateTo, copyToClipboard } from "./utils/helpers.js";
 import { toggleReveal, closeReveal } from "./utils/liquid-reveal-effect.js";
 
-const CUSTOM_EMOJIS = {
+export const CUSTOM_EMOJIS = {
   shy: {
     url: "/media/images/shy-w200.webp",
     aspectRatio: "200 / 175",
@@ -370,7 +370,11 @@ function showSearchResults(searchResults) {
     resultsDiv.style.justifyContent = "center";
     resultsDiv.style.alignItems = "center";
     resultsDiv.innerHTML = `
-			<p style='font-family: "Open Sans", sans-serif; text-align: center; width: 100%; margin: 0;' data-emoji> !omg  &nbsp; No comics found. </p>
+			<a href="/404" style="color: var(--color-text-primary);"> 
+        <p style='font-family: "Open Sans", sans-serif; text-align: center; width: 100%; margin: 0;' data-emoji>
+         !omg  &nbsp; No comics found. 
+        </p>
+      </a>
 		`;
     toEmoji(resultsDiv);
     return;
@@ -432,7 +436,7 @@ document.querySelectorAll("[data-action]").forEach((element) => {
 
     case "nav-home":
       element.addEventListener("click", () => {
-        window.location.href = "/#comics";
+        window.location.href = "/";
       });
       break;
 
@@ -446,7 +450,7 @@ document.querySelectorAll("[data-action]").forEach((element) => {
 
     case "toggle-mobile-menu":
       element.addEventListener("click", () => {
-        toggleReveal(".menu-nav", { originX: 50, originY: 90 });
+        toggleReveal(".menu-nav", { originX: 50, originY: 80 }); // y - 90
       });
       break;
 
@@ -459,9 +463,9 @@ document.querySelectorAll("[data-action]").forEach((element) => {
     case "menu-home":
       element.addEventListener("click", () => {
         if (window.location.pathname === "/") {
-          toggleReveal(".menu-nav", { originX: 50, originY: 90 });
+          toggleReveal(".menu-nav", { originX: 50, originY: 80 }); // y - 90
         } else {
-          window.location.href = "/#comics";
+          window.location.href = "/";
         }
       });
       break;

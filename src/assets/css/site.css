@@ -1086,8 +1086,7 @@ button {
     --color-text-muted: var(--color-neutral-800);
     --color-text-extra-muted: var(--color-neutral-50);
 
-    --color-grid-line: rgba(0, 0, 0, 0.035); /* 0.03 */
-    /* 0.055 */
+    --color-grid-line: rgba(0, 0, 0, 0.025); /* 0.03, 0.055 */
   }
 
   .only-dark {
@@ -1116,7 +1115,7 @@ button {
     --color-text-muted: var(--color-neutral-400); /* 700 */
     --color-text-extra-muted: var(--color-neutral-800); /* 850 */
 
-    --color-grid-line: rgba(255, 255, 255, 0.035); /* 0.055 */
+    --color-grid-line: rgba(255, 255, 255, 0.025); /* 0.055 */
   }
 
   .only-light {
@@ -1124,7 +1123,7 @@ button {
   }
 
   .site-logo {
-    filter: contrast(0); /* invert(0.7) */
+    filter: invert(0.6);
   }
 
   .mobile-header {
@@ -1137,7 +1136,7 @@ button {
 
   @media (min-width: 640px) {
     :root {
-      --color-grid-line: rgba(255, 255, 255, 0.035) !important;
+      --color-grid-line: rgba(255, 255, 255, 0.027) !important; /* 0.035 */
     }
   }
 }

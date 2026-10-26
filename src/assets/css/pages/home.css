@@ -15,6 +15,10 @@
   display: none;
 }
 
+.content {
+  z-index: 2;
+}
+
 /* ==========================================================================
      COFFEE CUP MENU
      ========================================================================== */
@@ -122,9 +126,59 @@
 }
 
 .links-blob img {
-  filter: url(#squigglevision2) saturate(0);
+  filter: url(#squigglevision) saturate(0.8);
   user-select: none;
 }
+
+.links-blob::before {
+  content: "Tap";
+
+  width: 100%;
+  height: auto;
+
+  position: absolute;
+  top: 10%; /* 5 */
+
+  transform: translateX(-80%); /* -90% */
+
+  text-wrap: wrap;
+  font-family: "Acme", sans-serif;
+  font-size: min(8vw, 70px); /* 10vw, 80px */
+  color: var(--color-text-primary);
+  opacity: 0;
+
+  transition:
+    transform 0.5s linear,
+    opacity 0.5s linear;
+}
+
+.links-blob::after {
+  content: "& \A Hold";
+
+  width: 100%;
+  height: auto;
+
+  position: absolute;
+  bottom: 10%; /* 5 */
+
+  transform: translateX(-20%); /* -10 */
+
+  white-space: pre;
+  font-family: "Acme", sans-serif;
+  font-size: min(7.5vw, 70px); /* 10vw, 80px */
+  color: var(--color-text-primary);
+  opacity: 0;
+
+  transition:
+    transform 0.5s linear,
+    opacity 0.5s linear;
+}
+
+/* .links-blob:not(.is-holding)::before,
+.links-blob:not(.is-holding)::after { */
+/* :hover:: */
+/* opacity: 0.1;
+} */
 
 .radial-menu {
   position: relative;
@@ -177,7 +231,7 @@
   text-decoration: none;
   white-space: nowrap;
 
-  filter: url(#squigglevision2);
+  filter: url(#squigglevision);
 
   opacity: 0;
   visibility: hidden;
@@ -185,9 +239,9 @@
   transform: translate(-50%, -50%) scale(0.65);
 
   transition:
-    opacity 280ms ease,
-    transform 480ms cubic-bezier(0.16, 1.3, 0.3, 1),
-    visibility 0s linear 480ms;
+    opacity 680ms ease,
+    transform 680ms cubic-bezier(0.16, 1.3, 0.3, 1),
+    visibility 0.2s linear 480ms; /* 280 480 ms */
 }
 
 .radial-menu-overlay.is-open .radial-bubble {
@@ -226,13 +280,14 @@
   height: 116vh;
   height: 116svh;
   overflow: hidden;
+
+  margin-bottom: -5px;
 }
 
 .hero-background {
   position: relative;
   width: 100%;
-  height: 116vh;
-  height: 116svh;
+  height: 100%;
   background-image: url("/media/images/comics-bg.webp");
   background-repeat: repeat-y;
   background-position: 0 -210px;
@@ -245,7 +300,10 @@
   background: var(--color-bg-primary);
   width: 100%;
   height: min(18vw, 180px);
-  position: relative;
+
+  position: absolute;
+  bottom: 0px;
+  left: 0px;
 
   -webkit-clip-path: polygon(
     0% 0%,
@@ -256,21 +314,15 @@
     0% 100%
   );
   clip-path: polygon(0% 0%, 50% 95%, 100% 0%, 100% 100%, 50% 100%, 0% 100%);
-
-  /* 1. Pulls the element up visually */
-  transform: translateY(-99%);
-
-  /* 2. Pulls the bottom layout boundary up by the exact same height, removing the leftover space */
-  margin-bottom: calc(-1 * min(20vw, 180px));
 }
 
 .hero-carousel {
   position: absolute;
-  top: 46vh;
+  top: 47vh;
   left: 50vw;
   z-index: 10;
 
-  width: 56vw;
+  width: 54vw;
 
   transform: translate(-50%, -50%);
 
@@ -288,7 +340,7 @@
   height: 10svh;
 
   bottom: 0;
-  z-index: 50;
+  z-index: 1;
 
   background: linear-gradient(
     to bottom,
@@ -302,10 +354,10 @@
      ========================================================================== */
 
 .kiddo-peek {
-  width: 50.5vw; /* 51vw */
-  max-width: 240px;
+  width: 48.5vw; /* 50, 51vw */
+  max-width: 245px;
 
-  aspect-ratio: 16 / 15.8; /* 16 / 15.8 */
+  aspect-ratio: 16 / 15.6; /* 16 / 15.8 */
 
   margin-bottom: 3%; /* 4% */
 
@@ -313,7 +365,7 @@
 
   filter: contrast(0.97) brightness(1);
   opacity: 0.9;
-  transform: translateX(-3px); /* empty */
+  transform: translateX(3px); /* empty */
 }
 
 /* ==========================================================================
@@ -325,7 +377,7 @@
 
   z-index: 10;
 
-  width: 90%; /* 91 */
+  width: 88%; /* 90, 91 */
   max-width: 440px;
 
   filter: contrast(0.9) saturate(0.9);
@@ -348,7 +400,7 @@
 
   aspect-ratio: 16 / 16.5 !important;
 
-  border-radius: 40px;
+  border-radius: clamp(10px, 12vw, 50px);
 
   transition: 3.5s ease-in 1;
 
@@ -356,12 +408,12 @@
 }
 
 .featured-comic > p {
-  padding-top: 2%; /* 5 */
+  padding-top: 5%; /* 5 */
 
   opacity: 0.85;
 
   font-family: "Indie Flower", sans-serif;
-  font-size: min(6vw, 27px); /* 6.3vw */
+  font-size: min(5.7vw, 26px); /* 6, 6.3vw */
   font-weight: bold;
 }
 
@@ -373,7 +425,7 @@
   height: auto;
   aspect-ratio: 320 / 186;
   overflow: hidden;
-  margin-top: -3%; /* -7 */
+  margin-top: -6%; /* -3, -5, -7 */
 
   /* z-index: 51; */
 }
@@ -401,14 +453,14 @@
 }
 
 .animated-car {
-  width: 72%; /* 76 */
+  width: 70%; /* 72, 76 */
   aspect-ratio: 200 / 103; /* 60 / 41 */
   max-width: 450px;
   position: absolute;
   bottom: 20%;
   left: 0;
 
-  transform: translate(13%, 15.8%); /* 15 */
+  transform: translate(15%, 15.8%); /* 13 */
 
   animation: moving-car 3.7s ease 0s infinite normal none running;
 }
@@ -432,7 +484,7 @@
 }
 
 .tv-frame {
-  width: min(76%, 400px);
+  width: min(75%, 400px); /* 76 */
 
   aspect-ratio: 16 / 10.45;
   height: auto;
@@ -444,6 +496,7 @@
   background-image: url("/media/images/crown-tv.webp");
   background-position: center;
   background-size: cover;
+  border-radius: min(4vw, 30px);
 }
 
 .tv-screen {
@@ -550,7 +603,7 @@
   --face-hover: #6274d5;
   --face-active: #4758ad;
   --base: #24316d;
-
+  filter: grayscale(1);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -559,7 +612,7 @@
   position: relative;
 
   width: min(23vw, 120px);
-  aspect-ratio: 1.09;
+  aspect-ratio: 1.07;
 
   border: none;
   border-radius: 999px;
@@ -585,10 +638,31 @@
     box-shadow 0.16s cubic-bezier(0.175, 0.885, 0.32, 1.275),
     filter 0.16s;
 }
+.animate-carousel {
+  animation: animate_carousel 3s infinite;
+}
 
+@keyframes animate_carousel {
+  15% {
+    transform: scale(0.8) rotateZ(15deg);
+    opacity: 0.73;
+  }
+  50% {
+    transform: scale(1) rotateZ(0deg);
+    opacity: 1;
+  }
+  65% {
+    transform: scale(1) rotateZ(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotateZ(0deg);
+    opacity: 1;
+  }
+}
 .tv-btn:active {
   transform: translateY(8px) scale(0.97, 0.94);
-  filter: brightness(0.92);
+  /* filter: brightness(0.92); */
 
   box-shadow:
     inset 0 2px 5px rgba(0, 0, 0, 0.14),
@@ -602,7 +676,7 @@
   width: 45%;
   min-width: 20px;
   height: auto;
-  aspect-ratio: 1;
+  aspect-ratio: 16 / 15;
 
   fill: #aebddf;
 
@@ -822,6 +896,9 @@
 .links-table {
   margin: min(12%, 50px) 0;
   padding: min(10%, 100px) 0;
+
+  /* filter: url(#squigglevision); */
+  /* empty */
 }
 
 .links-table__inner {
@@ -891,7 +968,7 @@
 
 .tv-btn:hover {
   transform: translateY(-4px) scale(1.025);
-  filter: brightness(1.04);
+  /* filter: brightness(1.04); */
 
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.14),
@@ -989,9 +1066,9 @@
   .kiddo-peek {
     width: 40vw !important;
     max-width: 245px !important; /* 250px */
-    aspect-ratio: 16 / 15.8 !important;
+    aspect-ratio: 16 / 15.5 !important; /* 16 / 15.8  */
 
-    margin-bottom: min(5%, 25px);
+    margin-bottom: min(3%, 20px); /* 25px */
 
     filter: contrast(0.97) brightness(1);
     opacity: 0.95;
@@ -1015,8 +1092,6 @@
   }
 
   .featured-comic > img {
-    border-radius: 50px;
-
     cursor: pointer;
     transition: opacity 0.1s linear;
   }
@@ -1024,7 +1099,7 @@
   .featured-comic > p {
     padding: 5%;
 
-    font-size: min(3.4vw, 30px);
+    font-size: min(4vw, 26px);
     opacity: 0.8;
   }
 
@@ -1188,6 +1263,10 @@
      ========================================================================== */
 
 @media (min-width: 768px) {
+  .links-table {
+    filter: none !important;
+  }
+
   .cell {
     border-right: 4px solid var(--color-bg-surface);
     font-size: min(2.1vw, 18px) !important;
@@ -1234,10 +1313,9 @@
     height: auto;
     margin: 0;
 
-    font-size: 25px;
+    /* font-size: 25px;
     font-family: "Gloria Hallelujah", sans-serif;
-    color: var(--color-text-primary);
-    /* filter: url("#squigglevision2"); */
+    color: var(--color-text-primary); */
 
     text-decoration: underline wavy;
     text-underline-offset: 3px;
@@ -1245,9 +1323,9 @@
 
   .kiddo-peek {
     width: 19.5vw !important;
-    max-width: 257px !important; /* 260px */
+    max-width: 252px !important; /* 257, 260px */
 
-    margin-top: min(4%, 25px) !important;
+    margin-top: min(4%, 45px) !important;
   }
 
   /* ------------------------------------------------------------------------
@@ -1258,7 +1336,11 @@
     gap: min(5%, 30px);
 
     width: 34vw;
-    max-width: 450px !important; /* 450px, 470px */
+    max-width: 440px !important; /* 450px, 470px */
+  }
+
+  .featured-comic > p {
+    font-size: min(2vw, 28px);
   }
 
   /* ------------------------------------------------------------------------
@@ -1280,7 +1362,7 @@
 
 @media (prefers-color-scheme: light) {
   .site-logo.squiggle {
-    filter: contrast(0.7) url("#squigglevision2");
+    filter: contrast(0.7) url("#squigglevision");
   }
 }
 /* ==========================================================================
@@ -1296,12 +1378,12 @@
     filter: saturate(0) contrast(0.7) brightness(0.25);
   }
   .hero-image {
-    filter: contrast(0.9) brightness(0.9) !important;
+    filter: contrast(0.95) brightness(0.9) !important;
     opacity: 0.95;
   }
 
   .site-logo.squiggle {
-    filter: invert(0.7) url("#squigglevision2");
+    filter: invert(0.8) url("#squigglevision");
   }
 }
 
@@ -1348,15 +1430,15 @@
 
 @keyframes moving-car {
   0% {
-    transform: translate(18%, 15.5%); /* 22 */
+    transform: translate(22%, 15.5%); /* 22 */
   }
 
   50% {
-    transform: translate(11%, 16%); /* 15 */
+    transform: translate(13%, 16%); /* 15 */
   }
 
   100% {
-    transform: translate(18%, 15.5%); /* 22 */
+    transform: translate(22%, 15.5%); /* 22 */
   }
 }
 

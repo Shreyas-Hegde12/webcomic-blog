@@ -24,8 +24,8 @@ assets:
         <span class="arrow-head"></span>
       </span>
 
-      <span class="about-me-text"
-        >About Me
+      <span class="about-me-text">
+        About Me
         <!-- <svg
           xmlns="http://www.w3.org/2000/svg"
           viewBox="0 0 24 24"
@@ -53,7 +53,7 @@ assets:
       <filter id="squigglevision">
         <feTurbulence
           type="fractalNoise"
-          baseFrequency="0.03"
+          baseFrequency="0.01"
           numOctaves="3"
           result="noise"
         >
@@ -68,7 +68,7 @@ assets:
         <feDisplacementMap
           in="SourceGraphic"
           in2="noise"
-          scale="8"
+          scale="10"
           xChannelSelector="R"
           yChannelSelector="G"
         />
@@ -104,7 +104,7 @@ assets:
     </defs>
   </svg>
 
-  <div class="touch-area">
+  <div class="touch-area cursor-pointer">
     <svg
       class="memory-pond-svg"
       viewBox="0 0 250 200"
@@ -188,7 +188,8 @@ assets:
       <!-- <span class="static-name"> Hi, I am Shreyas </span> -->
 
       <span id="dynamic-text" class="sling-text-container">
-        And I don't play guitar
+        Hi, I am Shreyas <br />
+        I play cosmic guitar
       </span>
     </p>
   </div>
@@ -204,28 +205,31 @@ assets:
 </section>
 
 <section class="section-two hidden">
-  <p>I am a shoemaker from Manhattan who also draws out of this world comics with shaky hands. </p>
+  <p>
+    I am a shoemaker from Manhattan who also draws out of this world comics with
+    shaky hands.
+  </p>
   <p>How it all started</p>
   <p>I was reading a book <a>WE HAVE NO IDEA</a>,</p>
 </section>
 
-<!--    <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
 
- <script>
-      VanillaTilt.init(document.querySelectorAll(".vanilla-tilt"), {
-        max: 8,
-        perspective: 1400,
-        scale: 1,
-        speed: 450,
-        easing: "cubic-bezier(.03,.98,.52,.99)",
+<script>
+  VanillaTilt.init(document.querySelectorAll(".vanilla-tilt"), {
+    max: 8,
+    perspective: 1600,
+    scale: 1,
+    speed: 450,
+    easing: "cubic-bezier(.03,.98,.52,.99)",
 
-        glare: false,
-        "max-glare": 0.14,
+    glare: false,
+    "max-glare": 0.14,
 
-        // keeps the card slightly tilted while the pointer moves
-        reset: false,
+    // keeps the card slightly tilted while the pointer moves
+    reset: false,
 
-        // better touch behavior
-        gyroscope: true,
-      });
-    </script> -->
+    // better touch behavior
+    gyroscope: true,
+  });
+</script>

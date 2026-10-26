@@ -14,10 +14,10 @@
 /* Sketch viewer */
 
 .sketch-viewer {
-  width: 75vw;
+  width: 72vw;
   height: auto;
   aspect-ratio: 390/540;
-  max-width: 380px;
+  max-width: 360px; /* 380px */
 
   margin-top: clamp(10px, 3%, 50px);
 
@@ -26,7 +26,13 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  transition: height 3s ease;
+  transition:
+    all 1s ease;
+}
+
+.sketch-viewer.active {
+  width: 78vw;
+  max-width: 380px; 
 }
 
 .sketch-cover {
@@ -84,7 +90,7 @@
   position: relative;
   overflow-x: auto;
   overflow-y: visible;
-  padding: 2% 0;
+  padding: 5% 0; /* 2% 0 */
 
   scrollbar-width: none;
 }
@@ -110,7 +116,7 @@
   height: 100%;
   display: flex;
   gap: min(5%, 30px);
-  padding: 0 12% 0 8%;
+  padding: 0 12% 0 16%; /* left 20%, 8% */
 }
 
 .sketch-tag {
@@ -120,7 +126,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.4em 2em;
+  padding: 1.2em 2em; /* 1.4em 2em */
   appearance: none;
   border: none;
   border-radius: 30vw;
@@ -150,8 +156,8 @@
 }
 
 .sketch-tag.active {
-  background: var(--color-text-primary);
-  color: var(--color-bg-primary);
+  background: var(--color-bg-surface-two); /* text-primary */
+  color: var(--color-text-muted); /* bg-primary */
 }
 
 /* Scroll controls */

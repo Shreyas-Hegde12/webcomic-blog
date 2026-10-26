@@ -260,6 +260,8 @@ img {
   overflow: visible;
 
   z-index: 4;
+
+  filter: url(#squigglevision);
 }
 
 .draw-path {
@@ -269,8 +271,6 @@ img {
   stroke-dashoffset: 300;
 
   animation: drawPenLine 1s ease-in-out 0.5s forwards;
-
-  filter: url(#squigglevision);
 }
 
 .draw-text {
@@ -278,12 +278,10 @@ img {
 
   opacity: 0;
 
-  animation: fadeInText 0.4s ease-out 1.4s forwards;
-
-  filter: url(#squigglevision2);
+  animation: fadeInText 0.4s ease-out 1.5s forwards;
 
   font-family: "Caveat", "Segoe Print", cursive, sans-serif;
-  font-size: clamp(15px, 3vw, 35px);
+  font-size: clamp(15px, 2.6vw, 35px);
   font-weight: 500;
 
   dominant-baseline: alphabetic;
@@ -294,7 +292,7 @@ img {
 .arrow-tip {
   opacity: 0;
 
-  animation: fadeInText 0.5s ease-out 0.9s forwards;
+  animation: fadeInText 0.5s ease-out 1.2s forwards;
 }
 
 /* =========================================================
@@ -775,6 +773,8 @@ img {
   overflow: visible;
 
   transform-origin: top center;
+
+  filter: url(#squigglevision2);
 }
 
 .rope-path {
@@ -835,7 +835,7 @@ img {
 
   opacity: 0;
 
-  filter: url(#squigglevision2);
+  filter: url(#squigglevision);
 }
 
 /* ---------------------------------------------------------
@@ -985,9 +985,9 @@ img {
      ------------------------------------------------------- */
 
   #gallery {
-    width: clamp(250px, 34vw, 420px);
+    width: clamp(250px, 33vw, 410px); /* 32vw 400px, 34vw 420px */
 
-    border: clamp(5px, 1vw, 12px) solid white;
+    border: clamp(5px, 1vw, 12px) solid white; /* 12px */
   }
 
   /* -------------------------------------------------------
@@ -995,7 +995,7 @@ img {
      ------------------------------------------------------- */
 
   .dynamic-copy {
-    font-size: min(2vw, 32px);
+    font-size: min(2vw, 30px); /* 28, 32px */
   }
 
   /* -------------------------------------------------------
@@ -1057,7 +1057,7 @@ img {
      ------------------------------------------------------- */
 
   #gallery {
-    width: clamp(180px, 40vw, 420px);
+    width: clamp(180px, 35vw, 420px);
 
     border: clamp(5px, 1vw, 12px) solid white;
   }
@@ -1067,7 +1067,7 @@ img {
      ------------------------------------------------------- */
 
   .dynamic-copy {
-    font-size: min(1.7rem, 32px);
+    font-size: min(1.4rem, 32px);
   }
 
   /* -------------------------------------------------------
@@ -1093,9 +1093,9 @@ img {
     background-size: 150px 150px !important;
   }
 
-  #throw-canvas {
+  /* #throw-canvas {
     filter: none !important;
-  }
+  } */
 }
 /* =========================================================
    MOBILE

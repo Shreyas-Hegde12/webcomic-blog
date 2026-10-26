@@ -16,7 +16,7 @@ eleventyExcludeFromCollections: true
 ---
 
 <!-- splash screen -->
-<div class="splash-screen only-mobile">
+<div class="splash-screen relative only-mobile">
   <!-- Carousel Background -->
   <div class="hero-background" data-bg-url="/media/images/comics-bg.webp"></div>
 
@@ -34,10 +34,10 @@ eleventyExcludeFromCollections: true
     />
   </div>
 
-  <div class="hero-background-clip"></div>
   <!-- Bottom Fade -->
-
   <div class="bottom-fade-overlay flex fixed w-full pointer-events-none"></div>
+
+  <div class="hero-background-clip"></div>
 </div>
 
 <!-- Top Site Name -->
@@ -52,15 +52,25 @@ eleventyExcludeFromCollections: true
   <!-- <p>ShortComix</p> -->
 </a>
 
-<!-- <div id="comics"><br /></div> -->
+<!-- Coffee Cup Menu -->
+<div class="only-desktop coffee-cup-menu fixed overflow-hidden">
+  <img
+    alt="Click to see Menu"
+    src="/media/images/coffee-cup.webp"
+    class="h-auto w-full"
+    draggable="false"
+  />
+</div>
 
-<!-- <div class="only-desktop"><br /><br /><br /></div> -->
+<div id="comics"></div>
+
+<!-- <div class="only-desktop"><br /><br/><br /></div> -->
 
 <div class="content relative">
   <!--Kiddo Peek-->
   <img
     alt="Kiddo peeking outside"
-    class="kiddo-peek h-auto hide-mobile hide-mobile-lg"
+    class="kiddo-peek h-auto"
     src="/media/images/kiddo-peek.webp"
     draggable="false"
   />
@@ -102,7 +112,7 @@ eleventyExcludeFromCollections: true
 
   <!-- Animated Car on Road -->
   <div class="car-on-road relative w-full only-mobile">
-    <div class="animated-road w-full"></div>
+    <div class="animated-road"></div>
 
     <img
       alt="Police Car"
@@ -431,27 +441,19 @@ eleventyExcludeFromCollections: true
     </a>
   </div>
 
-  <!-- Coffee Cup Menu -->
-  <div class="only-desktop coffee-cup-menu fixed overflow-hidden">
-    <img
-      alt="Click to see Menu"
-      src="/media/images/coffee-cup.webp"
-      class="h-auto w-full"
-      draggable="false"
-    />
+  <div class="w-full overflow-x-clip">
+    <div
+      class="links-blob radial-menu only-mobile"
+      data-links='[["About","/about"],["Credits","/credits"],["Email","mailto:hello.shortcomix@gmail.com"]]'
+    >
+      <img src="/media/images/get-cakes.webp" alt="press and hold" />
+    </div>
   </div>
-</div>
-
-<div
-  class="links-blob radial-menu only-mobile"
-  data-links='[["About","/about"],["Credits","/credits"],["Email","mailto:hello.shortcomix@gmail.com"]]'
->
-  <img src="/media/images/get-cakes.webp" alt="press and hold" />
 </div>
 
 <svg class="svg-filters" aria-hidden="true" focusable="false">
   <defs>
-    <filter id="squigglevision2">
+    <filter id="squigglevision">
       <feTurbulence
         type="fractalNoise"
         baseFrequency="0.01"

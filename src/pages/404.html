@@ -31,12 +31,18 @@ eleventyExcludeFromCollections: true
       width: 70%;
       font-size: min(5.2vw, 25px);
       font-family: &quot;Open Sans&quot;, sans-serif;
-      margin: 3vh 0 8vh 0;
+      margin: 3vh 0 0 0;
       text-align: center;
     "
   >
     Page Not Found
   </p>
+
+  <div class="quick-links flex flex-row justify-center items-center">
+    <a href="/">Home</a>
+    <a href="/comics">Comics</a>
+    <a href="/sketches">Sketches</a>
+  </div>
 </div>
 
 <style>
@@ -45,6 +51,33 @@ eleventyExcludeFromCollections: true
   }
 
   .content {
-    height: 70vh;
+    height: 90vh;
+  }
+
+  .header {
+    display: none;
+  }
+
+  .quick-links {
+    width: min(90%, 500px);
+    margin-top: min(5%, 40px);
+
+    gap: 5%;
+  }
+
+  .quick-links a {
+    background: var(--color-text-primary);
+    opacity: 0.8;
+    border-radius: min(10vw, 100px);
+
+    color: var(--color-bg-theme);
+    padding: 1em 2em;
+
+    transition: transform 0.5s ease;
+  }
+
+  .quick-links a:hover {
+    transform: scale(1.05);
+    opacity: 1;
   }
 </style>

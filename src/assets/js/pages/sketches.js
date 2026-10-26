@@ -34,7 +34,7 @@ function renderSketchList(sketchListElement) {
           type="button"
           data-index="${index}"
         >
-          <span class="">${index + 1}</span>
+          <span class="hidden!">${index + 1}</span>
           ${sketch.name}
         </button>
       `,
@@ -85,6 +85,7 @@ function stopScroll(scrollContainer) {
 function initSketchViewer() {
   const DOM = {
     backButton: document.querySelector(".back-button"),
+    sketchContainer: document.querySelector(".sketch-viewer"),
     pdfViewer: document.querySelector(".sketch-pdf"),
     sketchList: document.querySelector(".sketch-list"),
     sketchTags: document.querySelector(".sketch-tags"),
@@ -127,6 +128,7 @@ function initSketchViewer() {
 
     setTimeout(() => {
       DOM.pdfViewer?.setAttribute("src", url);
+      DOM.sketchContainer?.classList.add("active");
     }, 1000);
   });
 

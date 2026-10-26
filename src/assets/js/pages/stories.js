@@ -4,7 +4,7 @@ import { createMagnifier } from "../utils/magnifier.js";
 const config = {
   code: "brownie",
   pdfUrl: "/media/files/book.pdf",
-  mapZoom: 1.8,
+  mapZoom: 2, /* 1.8 */
 };
 
 const elements = {};
@@ -59,7 +59,7 @@ export function openMap() {
     overflow: 30,
 
     lens: {
-      size: "38%",
+      size: "40%", /* 38% */
       posX: "67%",
       posY: "55%",
       outside: "var(--color-bg-surface)",

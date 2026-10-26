@@ -16,7 +16,7 @@
   aspect-ratio: 16 / 16.5;
   width: 100%;
   max-width: 200px;
-  border-radius: 35px;
+  border-radius: clamp(10px, 11vw, 45px);
   height: auto;
   filter: saturate(0.8);
 }

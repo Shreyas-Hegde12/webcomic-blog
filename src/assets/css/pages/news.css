@@ -47,7 +47,7 @@
 /* Back button */
 
 .news-back-button {
-  width: 60px;
+  width: min(18vw, 80px); /* 60px */
   height: auto;
   aspect-ratio: 1;
   display: flex;
@@ -106,6 +106,7 @@
   width: 100%;
   max-width: 750px;
   position: relative;
+  margin-top: min(5%, 10vh); /* empty */
 
   display: flex;
   flex-direction: column;
@@ -133,11 +134,11 @@
 }
 
 .news-title {
-  margin: 0 0 min(8%, 70px);
+  margin: 0 0 min(8%, 40px);
   padding-left: min(3%, 20px);
 
   font-family: "Open Sans", sans-serif;
-  font-size: min(9vw, 45px);
+  font-size: min(8vw, 45px); /* min(9vw, 45px); */
   font-weight: 500;
   line-height: 1;
 
@@ -147,15 +148,15 @@
 /* Article text */
 
 .news-body {
-  width: 90%;
+  width: 88%; /* 90%; */
 
   margin: 0;
-  padding: 0 min(5%, 30px) 0 min(5%, 30px);
+  padding: 0 min(5%, 50px) 0 min(4%, 30px); /* 0 min(5%, 30px) 0 min(5%, 30px); */
 
   overflow: hidden;
 
   font-family: "Open Sans", sans-serif;
-  font-size: min(4.4vw, 18px);
+  font-size: min(4vw, 18px); /* font-size: min(4.4vw, 18px); */
   line-height: 1.5;
 
   text-align: justify;
@@ -172,7 +173,7 @@
 .instagram-embed {
   position: relative;
 
-  width: clamp(100px, 75%, 480px);
+  width: clamp(100px, 78%, 480px); /* 75% */
   aspect-ratio: 4 / 5.1;
 
   margin: 40px auto;
@@ -223,8 +224,6 @@
 
 @media (max-width: 649px) {
   .news-header {
-    /* position: relative; */
-    position: fixed;
     inset: 0 0 auto;
     z-index: 1000;
 
@@ -281,10 +280,6 @@
     font-size: min(7vw, 30px);
     margin: 1% 2%;
   }
-
-  /* .news-content {
-    padding-top: 0;
-  } */
 }
 
 /* Tablet / desktop */
@@ -294,5 +289,11 @@
   .news-header p {
     padding-top: 1.25%;
     padding-bottom: 1.25%;
+  }
+  .news-article {
+    margin-top: 0px !important; /* empty */
+  }
+  .news-back-button {
+  width: 60px !important; /* empty */
   }
 }

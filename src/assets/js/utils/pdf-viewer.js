@@ -17,7 +17,7 @@ export class PdfViewerElement extends HTMLElement {
   async renderPdf(pdfUrl) {
     this.classList.add("pdf-viewer");
     this.innerHTML =
-      '<div id="pdf-loading-text" class="preview-delay w-full h-full flex justify-center items-center">Loading PDF ...</div>';
+      '<div id="pdf-loading-text" class="preview-delay w-full h-full flex justify-center items-center">Loading ...</div>';
 
     try {
       // 1. FAST-PATH: Fetch the first chunk on the main thread instantly

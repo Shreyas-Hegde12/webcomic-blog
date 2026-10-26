@@ -114,25 +114,8 @@ const EASTER_EGG_ACTIONS = {
     const textEl = document.querySelector(".easter-text");
     if (textEl) textEl.textContent = "Bury me";
   },
-  // 3: () => {
-  //   const textEl = document.querySelector(".easter-text");
-  //   if (textEl) textEl.textContent = "You killed me!!";
 
-  //   const player = document.querySelector(".easter__music");
-  //   if (player) {
-  //     player.src = "/media/music/kgf-theme.mp3";
-  //     player.pause();
-  //     player.style.display = "flex";
-  //   }
-  // },
   3: () => {
-    // const player = document.querySelector(".easter__music");
-    // if (player) {
-    //   player.style.display = "none";
-    //   player.pause();
-    //   player.currentTime = 0;
-    // }
-
     bringThanosHandToView();
   },
 };
@@ -150,7 +133,6 @@ function handleFrogClick() {
 
     if (frogImg) {
       frogBtn.classList.add("frog-die");
-      // frogText.innerHTML = "Oh no... you killed him.";
     }
 
     setTimeout(() => {
@@ -163,14 +145,15 @@ function handleFrogClick() {
       }
 
       if (frogText) {
-        frogText.classList.add("animate-fade-in");
-        frogText.innerText = "You killed me";
+        setTimeout(() => {
+          frogText.classList.add("animate-fade-in");
+          frogText.innerText = "You killed me";
+        }, 800);
       }
 
       state.isFrogAnimating = false;
-
       playTears();
-    }, 2500);
+    }, 2200);
   } else {
     triggerVibration(3);
     if (frogBtn) {
@@ -427,12 +410,12 @@ function bindGlobalEvents() {
     });
 
   // TV Controls
-  document.querySelector(".tv-controls")?.addEventListener("click", (event) => {
-    const button = event.target.closest("button");
-    if (!button) return;
-    if (button.classList.contains("play")) togglePlayPause();
-    if (button.classList.contains("next")) changeVideo();
-  });
+  // document.querySelector(".tv-controls")?.addEventListener("click", (event) => {
+  //   const button = event.target.closest("button");
+  //   if (!button) return;
+  //   if (button.classList.contains("play")) togglePlayPause();
+  //   if (button.classList.contains("next")) changeVideo();
+  // });
 
   // Frog Easter Egg
   document
@@ -444,7 +427,7 @@ function bindGlobalEvents() {
     .querySelector(".more-section-button")
     ?.addEventListener("click", () => {
       toggleMoreSection();
-      playAnimation(".more-section-button", "animate-bubbly-touch");
+      playAnimation(".more-section-button", "animate-soft-touch");
     });
 
   // More Section Links
@@ -465,6 +448,30 @@ function bindGlobalEvents() {
   });
 }
 
+const heroes = [
+  "/media/images/stickers/wow.webp",
+  "/media/images/stickers/omg.webp",
+  "/media/images/stickers/shy.webp",
+];
+
+function startCarousel(n = heroes.length) {
+  let i = 0;
+  const carousel = document.querySelector(".hero-image");
+
+  const carouselInterval = setInterval(function () {
+    if (i == 0) {
+      carousel.classList.add("animate-carousel");
+    }
+    if (i == n) {
+      i = 0;
+    }
+
+    carousel.src = heroes[i];
+    i++;
+  }, 3000);
+}
+startCarousel();
+
 // Top-level module execution
 initializeFeaturedComics();
 startFrogImageCycle();
@@ -475,10 +482,15 @@ if (heroImage && heroBg) {
   preloadImage(heroImage.src);
   preloadImage(heroBg.getAttribute("data-bg-url"));
 }
-// const animatedCar = document.querySelector(".animated-car");
-// if (animatedCar) {
-//   preloadImage(animatedCar.src);
-// }
+
+heroes.forEach((hero) => {
+  preloadImage(hero);
+});
+
+const animatedCar = document.querySelector(".animated-car");
+if (animatedCar) {
+  preloadImage(animatedCar.src);
+}
 
 // initializeVideoLazyLoad();
 bindGlobalEvents();
@@ -509,7 +521,7 @@ bindGlobalEvents();
       a.className = "radial-bubble";
       a.textContent = label;
       a.href = href;
-      a.style.setProperty("--delay", `${i * 85}ms`);
+      a.style.setProperty("--delay", `${i * 160}ms`); // 85
       a.draggable = false;
       overlay.appendChild(a);
       return a;
@@ -577,6 +589,7 @@ bindGlobalEvents();
 
     function close() {
       el.classList.remove("is-open");
+      el.classList.remove("is-holding");
       overlay.classList.remove("is-open");
     }
 
@@ -596,6 +609,7 @@ bindGlobalEvents();
       startX = e.clientX;
       startY = e.clientY;
       clearTimeout(holdTimer);
+      el.classList.add("is-holding");
 
       holdTimer = setTimeout(() => {
         triggerVibration([5]);
@@ -612,8 +626,14 @@ bindGlobalEvents();
       }
     });
 
-    el.addEventListener("pointerup", () => clearTimeout(holdTimer));
-    el.addEventListener("pointercancel", () => clearTimeout(holdTimer));
+    el.addEventListener("pointerup", () => {
+      clearTimeout(holdTimer);
+      if (!holdTriggered) el.classList.remove("is-holding");
+    });
+    el.addEventListener("pointercancel", () => {
+      clearTimeout(holdTimer);
+      if (!holdTriggered) el.classList.remove("is-holding");
+    });
 
     // Click/tap toggles too; suppress the click generated by a long-press.
     el.addEventListener("click", (e) => {

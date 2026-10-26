@@ -83,7 +83,7 @@
   background: var(--locked-background);
 }
 
-.lock-background{
+.lock-background {
   position: absolute;
   top: 0;
   left: 0;
@@ -166,7 +166,7 @@
   position: absolute;
   height: auto;
   aspect-ratio: 1 / 1;
-  border: 0.25em solid black;
+  border: 0.3em solid black; /* 0.25em */
   border-radius: 100%;
   background-repeat: no-repeat;
   z-index: 300;
@@ -176,12 +176,12 @@
 
 .lens::after {
   content: "";
-  width: 17%;
-  height: 60%;
+  width: 16%; /* 17% */
+  height: 60%; /* 60% */
 
   position: absolute;
 
-  bottom: -55%;
+  bottom: -50%; /* -55% */
   right: 20%;
   transform: rotate(-15deg) translateZ(-1px);
 
@@ -273,7 +273,7 @@
 
 @keyframes opening-map {
   to {
-    transform: scale(0.7);
+    transform: scale(0.76);
     opacity: 1;
   }
 }

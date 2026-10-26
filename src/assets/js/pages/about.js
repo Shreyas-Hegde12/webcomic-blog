@@ -6,6 +6,7 @@ import { navigateTo } from "../utils/helpers.js";
    ======================================================= */
 
 const gallery = document.querySelector("#gallery");
+const touchArea = document.querySelector(".touch-area"); // gallery;
 const dynamicText = document.querySelector("#dynamic-text");
 const stickersContainer = document.querySelector("#stickers-container");
 const ropeContainer = document.querySelector(".rope-animation-container");
@@ -73,13 +74,13 @@ function loadImage(url, priority) {
 
 const states = [
   {
-    text: " Hi, I am Shreyas / And I don't play guitar",
+    text: " Hi, I am Shreyas / I play cosmic guitar",
     stickers: [
       {
         src: "/media/images/star.svg",
         top: "62%" /* 45% */,
         left: "7%",
-        size: "min(6vw, 65px)",
+        size: "min(5vw, 65px)",
         animation: "float",
         filter: "squigglevision",
         hide: ["mobile"],
@@ -97,7 +98,7 @@ const states = [
         src: "/media/images/pencil.svg",
         top: "14%" /* 10% */,
         left: "80%",
-        size: "min(10vw, 100px)",
+        size: "min(8vw, 95px)",
         animation: "spring",
         filter: "squigglevision",
         hide: ["mobile"],
@@ -105,7 +106,7 @@ const states = [
     ],
   },
   {
-    text: "And I ❤️ Cartoons",
+    text: "I ❤️ Cartoons",
     stickers: [
       {
         src: "/media/images/stickers/tom-face.webp",
@@ -126,7 +127,7 @@ const states = [
       },
       {
         src: "/media/images/stickers/smiling-jerry-book.webp",
-        top: "64%" /* 40% */,
+        top: "69%" /* 40% */,
         left: "8%",
         size: "clamp(70px, 7vw, 85px)",
         animation: "spring",
@@ -145,10 +146,10 @@ const states = [
     collectorBox: [
       { name: "Shinchan", url: "/media/images/stickers/shinchan-1.webp" },
       { name: "Shinchan", url: "/media/images/stickers/shinchan-2.webp" },
-      { name: "Shinchan", url: "/media/images/stickers/shinchan-3.webp" },
+      // { name: "Shinchan", url: "/media/images/stickers/shinchan-3.webp" },
       { name: "Courage", url: "/media/images/stickers/courage-dog-1.webp" },
       { name: "Courage", url: "/media/images/stickers/courage-dog-2.webp" },
-      { name: "Courage", url: "/media/images/stickers/courage-dog-3.webp" },
+      // { name: "Courage", url: "/media/images/stickers/courage-dog-3.webp" },
       { name: "We Bare Bears", url: "/media/images/stickers/webarebears.webp" },
     ],
   },
@@ -167,14 +168,14 @@ const states = [
         src: "/media/images/dune-poster.webp",
         top: "16%" /* 10% */,
         left: "18%",
-        size: "min(13vw, 145px)",
+        size: "min(12vw, 145px)",
         animation: "hover",
         audio: "/media/music/dune-theme.mp3",
         hide: ["tablet"],
       },
       {
         src: "/media/images/sherlock-poster.webp",
-        top: "65%" /* 40% */,
+        top: "70%" /* 40% */,
         left: "8%",
         size: "min(13vw, 135px)",
         animation: "hover",
@@ -183,9 +184,9 @@ const states = [
       },
       {
         src: "/media/images/interstellar-poster.webp",
-        top: "11%" /* 7% */,
+        top: "14%" /* 7% */,
         left: "82%",
-        size: "min(12vw, 125px)",
+        size: "min(11vw, 125px)",
         animation: "spring",
         audio: "/media/music/interstellar-theme.mp3",
       },
@@ -280,13 +281,47 @@ function bindStickerAudio(wrapper, audioUrl) {
 if (stickersContainer) {
   const wrapperOf = (target) => target.closest?.(".sticker-wrapper") ?? null;
 
+  // Track the sticker whose audio is currently playing.
+  let activeStickerAudio = null;
+
+  function playStickerAudio(audio) {
+    if (!audio) return;
+
+    // Tapping elsewhere stops the previous sound.
+    if (activeStickerAudio && activeStickerAudio !== audio) {
+      stopAudio(activeStickerAudio);
+    }
+
+    activeStickerAudio = audio;
+    playAudio(audio);
+
+    // Clear the active reference when playback naturally ends.
+    audio.addEventListener(
+      "ended",
+      () => {
+        if (activeStickerAudio === audio) {
+          activeStickerAudio = null;
+        }
+      },
+      { once: true },
+    );
+  }
+
+  function stopActiveStickerAudio() {
+    if (!activeStickerAudio) return;
+
+    stopAudio(activeStickerAudio);
+    activeStickerAudio = null;
+  }
+
+  // Desktop: preserve the existing hover-to-play behavior.
   stickersContainer.addEventListener(
     "pointerenter",
     (e) => {
-      // Touch fires pointerenter and pointerdown together; only mouse needs hover.
       if (e.pointerType !== "mouse") return;
       if (!e.target.classList?.contains("sticker-wrapper")) return;
-      playAudio(wrapperAudio.get(e.target));
+
+      playStickerAudio(wrapperAudio.get(e.target));
     },
     { capture: true, passive: true },
   );
@@ -294,26 +329,61 @@ if (stickersContainer) {
   stickersContainer.addEventListener(
     "pointerleave",
     (e) => {
+      // Only stop audio when a desktop mouse leaves the sticker.
+      // On mobile, audio should continue after the finger is lifted.
+      if (e.pointerType !== "mouse") return;
+
       if (!e.target.classList?.contains("sticker-wrapper")) return;
-      stopAudio(wrapperAudio.get(e.target));
+
+      const audio = wrapperAudio.get(e.target);
+
+      // Only stop the sound belonging to this sticker.
+      if (activeStickerAudio === audio) {
+        stopActiveStickerAudio();
+      }
     },
     { capture: true, passive: true },
   );
 
+  // Mobile: tap starts playback; releasing your finger doesn't stop it.
   stickersContainer.addEventListener(
     "pointerdown",
     (e) => {
-      const w = wrapperOf(e.target);
-      if (w) playAudio(wrapperAudio.get(w));
+      const wrapper = wrapperOf(e.target);
+      if (!wrapper) {
+        if (e.pointerType === "touch") stopActiveStickerAudio();
+        return;
+      }
+
+      const audio = wrapperAudio.get(wrapper);
+
+      if (e.pointerType === "touch") {
+        if (audio) {
+          playStickerAudio(audio);
+        } else {
+          stopActiveStickerAudio();
+        }
+        return;
+      }
+
+      // Preserve desktop click/press behavior.
+      if (e.pointerType !== "mouse" && audio) {
+        playStickerAudio(audio);
+      } else if (e.pointerType === "mouse" && audio) {
+        playStickerAudio(audio);
+      }
     },
     { passive: true },
   );
 
-  stickersContainer.addEventListener(
-    "pointercancel",
+  // A tap outside the sticker container stops mobile playback.
+  document.addEventListener(
+    "pointerdown",
     (e) => {
-      const w = wrapperOf(e.target);
-      if (w) stopAudio(wrapperAudio.get(w));
+      if (e.pointerType !== "touch") return;
+      if (stickersContainer.contains(e.target)) return;
+
+      stopActiveStickerAudio();
     },
     { passive: true },
   );
@@ -510,7 +580,7 @@ Promise.all(
       images: photonImages,
     });
 
-    photon.setDuration(2000);
+    photon.setDuration(1000);
     photon.setEasing((t) => t);
 
     const warmUpGpu = () => {
@@ -532,7 +602,7 @@ Promise.all(
         );
 
         requestAnimationFrame(() => {
-          photon.setDuration(2000);
+          photon.setDuration(1300);
         });
       } catch (e) {
         console.warn("Photon pre-warm warning:", e);
@@ -759,11 +829,11 @@ function drawName(g) {
   const ctx = collector.ctx;
   ctx.save();
   ctx.globalAlpha = s.nameOpacity;
-  ctx.font = "500 12px sans-serif";
+  ctx.font = "500 min(3.3vw, 18px) Open Sans";
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = themeColors.textPrimary;
-  ctx.fillText(s.name, g.x + g.width / 2, g.y + g.height + 28);
+  ctx.fillText(s.name, g.x + g.width / 2, g.y + (g.height * 10) / 11);
   ctx.restore();
 }
 
@@ -939,7 +1009,7 @@ function throwCollector() {
     startY: s.y,
     endX: g.x + g.width / 2,
     endY: g.y + g.height / 2,
-    duration: replacing ? 700 : 900,
+    duration: replacing ? 1000 : 1200,
     arc: replacing ? 80 : 150,
     replacing,
   };
@@ -1038,8 +1108,8 @@ function handleGalleryInteraction(clientX, clientY) {
   }, 700);
 }
 
-if (gallery) {
-  gallery.addEventListener("click", (event) => {
+if (touchArea) {
+  touchArea.addEventListener("click", (event) => {
     handleGalleryInteraction(event.clientX, event.clientY);
   });
 }
@@ -1050,10 +1120,10 @@ function positionMemoryPond() {
   // all reads first, then writes: one layout pass
   const galleryRect = gallery.getBoundingClientRect();
   const areaRect = magicPondArea.getBoundingClientRect();
-  const gap = 10;
+  const gap = 15;
 
   memoryPondSvg.style.left = `${galleryRect.right - areaRect.left + gap}px`;
-  memoryPondSvg.style.top = `${galleryRect.top - areaRect.top + galleryRect.height * 0.47}px`;
+  memoryPondSvg.style.top = `${galleryRect.top - areaRect.top + galleryRect.height * 0.47}px`; /* 0.6 */
 }
 
 /* =======================================================
@@ -1101,7 +1171,7 @@ if (collectorAvailable) {
   });
 }
 
-updateState(0, true);
+updateState(0, true); // false
 resizeCollector();
 positionMemoryPond();
 // No always-on blanketLoop(): the collector loop starts on throw and stops itself.
