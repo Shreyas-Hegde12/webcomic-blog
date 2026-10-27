@@ -82,33 +82,45 @@
 
     <!-- Structured Data (JSON-LD) -->
     <script type="application/ld+json">
-      [
-        {
-          "@context": "https://schema.org",
-          "@type": "WebSite",
-          "@id": "{{ site.url }}/#website",
-          "url": "{{ site.url }}/",
-          "name": "ShortComix",
-          "alternateName": ["Short Comix", "ShortComix Webcomics"],
-          "description": "Short, silly webcomics and sketches created by Shreyas Hegde.",
-          "inLanguage": "en",
-          "creator": {
-            "@id": "{{ site.url }}/#person"
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "{{ site.url }}/#website",
+            "url": "{{ site.url }}/",
+            "name": "ShortComix",
+            "alternateName": ["Short Comix", "ShortComix Webcomics"],
+            "description": "Short, silly webcomics and sketches created by Shreyas Hegde.",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "{{ site.url }}/#organization"
+            }
+          },
+          {
+            "@type": "Organization",
+            "@id": "{{ site.url }}/#organization",
+            "name": "ShortComix",
+            "url": "{{ site.url }}/",
+            "description": "Short, silly webcomics and sketches created by Shreyas Hegde.",
+            "sameAs": [
+              "https://instagram.com/{{ socials.instagram.handle }}",
+              "https://x.com/{{ socials.twitter.handle }}",
+              "https://youtube.com/@{{ socials.youtube.handle }}",
+              "https://www.pinterest.com/{{ socials.pinterest.handle }}/"
+            ],
+            "founder": {
+              "@id": "{{ site.url }}/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "{{ site.url }}/#person",
+            "name": "Shreyas Hegde",
+            "url": "{{ site.url }}/about/"
           }
-        },
-        {
-          "@context": "https://schema.org",
-          "@type": "Person",
-          "@id": "{{ site.url }}/#person",
-          "name": "Shreyas Hegde",
-          "url": "{{ site.url }}/about/",
-          "sameAs": [
-            "https://instagram.com/{{ socials.instagram.handle }}",
-            "https://twitter.com/{{ socials.twitter.handle }}",
-            "https://www.pinterest.com/{{ socials.pinterest.handle }}/"
-          ]
-        }
-      ]
+        ]
+      }
     </script>
 
     <!-- Scripts -->
