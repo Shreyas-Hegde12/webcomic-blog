@@ -1,83 +1,1402 @@
 ---
-title: "Page Not Found"
-
+title: "Time Travellers"
 layout: layouts/base.liquid
 permalink: "/404.html"
-
 eleventyExcludeFromCollections: true
 ---
 
-<div class="content flex flex-col justify-center items-center">
-  <div
-    style="
-      width: 82%;
-      height: auto;
-      max-width: 500px;
-      aspect-ratio: 16/10;
-      position: relative;
-      margin-bottom: 10px;
-    "
-  >
-    <img
-      alt="nothing to worry"
-      src="/media/images/404.webp"
-      style="width: auto; height: 100%"
-      draggable="false"
-    />
-  </div>
-
-  <p
-    style="
-      width: 70%;
-      font-size: min(5.2vw, 25px);
-      font-family: &quot;Open Sans&quot;, sans-serif;
-      margin: 3vh 0 0 0;
-      text-align: center;
-    "
-  >
-    Page Not Found
-  </p>
-
-  <div class="quick-links flex flex-row justify-center items-center">
-    <a href="/">Home</a>
-    <a href="/comics">Comics</a>
-    <a href="/sketches">Sketches</a>
-  </div>
+<div class="puzzle-404">
+  <main class="game">
+    <h1 class="page-line" id="page-headline">
+      Lost and Found <span>404.</span>
+    </h1>
+    <section class="toy" aria-label="Sliding picture puzzle">
+      <div class="puzzle-casing" id="puzzle-casing">
+        <!-- Full-width ruler -->
+        <div class="scale-ruler" id="scale-ruler" aria-hidden="true">
+          <svg
+            class="ruler-svg"
+            viewBox="0 0 1000 100"
+            preserveAspectRatio="none"
+            focusable="false"
+          >
+            <line
+              id="ruler-baseline"
+              class="ruler-baseline"
+              x1="24"
+              y1="88"
+              x2="976"
+              y2="88"
+            />
+            <g id="ruler-ticks" class="ruler-ticks-group"></g>
+          </svg>
+          <div class="ruler-numbers" id="ruler-numbers">
+            <span>0</span><span>1</span><span>2</span><span>3</span>
+            <span>4</span><span>5</span><span>6</span><span>7</span>
+            <span>8</span><span>9</span><span>10</span><span>11</span>
+            <span>12</span><span>13</span><span>14</span><span>15</span>
+          </div>
+        </div>
+        <!-- Empty left section + puzzle -->
+        <div class="scale-track" id="scale-track">
+          <div class="empty-track" id="empty-track" aria-hidden="true">
+            <div class="track-detail"></div>
+            <span class="empty-track-label">ShortComix</span>
+          </div>
+          <div
+            class="puzzle-board"
+            id="puzzle-board"
+            role="group"
+            aria-label="Sliding picture puzzle"
+          ></div>
+        </div>
+      </div>
+      <!-- Controls -->
+      <div class="toy-controls" id="toy-controls">
+        <!-- <span class="move-counter"> MOVES <b id="move-count">00</b> </span> -->
+        <button
+          class="hint-button"
+          id="hint-button"
+          type="button"
+          aria-label="Hold to preview the completed puzzle"
+          title="Hold to see the original image"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-hand preview-icon"
+          >
+            <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2" />
+            <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2" />
+            <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8" />
+            <path
+              d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"
+            />
+          </svg>
+        </button>
+        <button
+          class="shuffle-button"
+          id="shuffle-button"
+          type="button"
+          aria-label="Shuffle puzzle"
+          title="Shuffle puzzle"
+        >
+          ↻
+        </button>
+      </div>
+      <!-- Completion easter egg -->
+      <div class="victory" id="victory" hidden aria-live="polite">
+        <div class="victory-content">
+          <span class="victory-alien">👽</span>
+          <span class="victory-label">SECRET UNLOCKED</span>
+          <h2>YOU FOUND ME!</h2>
+          <p>I borrowed your page for a bit. Nice puzzle skills, human.</p>
+          <button id="play-again" type="button">AGAIN? ↻</button>
+        </div>
+      </div>
+    </section>
+    <a href="/" class="home-button" id="home-button">
+      <span>Open eyes</span>
+      <span class="home-arrow">↗</span>
+    </a>
+  </main>
 </div>
-
 <style>
-  .sky-background {
-    display: none;
+  /* =========================================
+PAGE
+========================================= */
+  .sky-background,
+  .desktop-menu {
+    display: none !important;
   }
-
   .content {
-    height: 90vh;
+    min-height: 100vh;
+    height: auto;
+    width: 100%;
+  }
+  .puzzle-404 {
+    min-height: 100vh;
+    width: 100%;
+    padding: 35px 18px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-primary);
+  }
+  .game {
+    width: 100%;
+    max-width: 650px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .page-line {
+    font-family: "Open Sans", sans-serif;
+    font-size: clamp(22px, 5vw, 29px);
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    text-align: center;
+    margin: 0 0 40px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .page-line.reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .page-line span {
+    opacity: 0.48;
+    font-style: italic;
+    display: inline-block;
+    animation: float-subtle 4s ease-in-out infinite alternate;
+  }
+  @keyframes float-subtle {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(-3px);
+    }
+  }
+  /* =========================================
+STATIONERY SCALE
+========================================= */
+  .toy {
+    width: min(100%, 680px);
+    position: relative;
+    user-select: none;
+  }
+  .puzzle-casing {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    border: 2px solid rgba(155, 160, 150, 0);
+    border-radius: 7px;
+    background: rgba(210, 215, 205, 0);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0);
+    opacity: 0;
+    transform: scale(0.98);
+    transition:
+      border-color 0.4s ease,
+      opacity 0.4s ease,
+      transform 0.4s ease,
+      background 0.8s ease,
+      box-shadow 0.8s ease;
+  }
+  .puzzle-casing.drawn {
+    opacity: 1;
+    border-color: rgba(155, 160, 150, 0.65);
+    transform: scale(1);
+  }
+  .puzzle-casing.translucent {
+    background: rgba(210, 215, 205, 0.16);
+    box-shadow:
+      inset 0 1px 2px rgba(255, 255, 255, 0.65),
+      inset 0 -2px 3px rgba(0, 0, 0, 0.09),
+      0 3px 6px rgba(0, 0, 0, 0.08);
+  }
+  /* =========================================
+FULL-WIDTH RULER — ENTIRE CASING
+========================================= */
+  /*
+The ruler spans the complete inner width of the casing.
+It is independent of the puzzle's 30:70 division.
+Its aspect ratio is 12:1, so its height scales proportionally
+with its width on desktop and mobile.
+*/
+  /* =========================================
+RESPONSIVE RULER
+========================================= */
+  .scale-ruler {
+    /* One proportional coordinate system for all screen sizes. */
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 12 / 1;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+    background: rgba(180, 185, 175, 0);
+    border-bottom: 1px solid rgba(100, 105, 95, 0);
+    transition: border-color 0.4s ease;
+  }
+  .scale-ruler.drawn {
+    border-bottom-color: rgba(100, 105, 95, 0.2);
+  }
+  .scale-ruler > .ruler-svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .ruler-baseline {
+    fill: none;
+    stroke: #85877e;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    opacity: 0;
+  }
+  .ruler-ticks-group line {
+    stroke: #555950;
+    stroke-width: 1;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .ruler-numbers {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+    font-family: Arial, sans-serif;
+    font-size: clamp(6px, 1.15vw, 9px);
+    line-height: 1;
+    font-weight: 500;
+    color: #777b70;
+    opacity: 0;
+    transform: translateY(-2px);
+    transition:
+      opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .ruler-numbers span {
+    position: absolute;
+    top: 25%;
+    left: 0;
+    display: block;
+    white-space: nowrap;
+    text-align: center;
+    transform: translateX(-50%);
+  }
+  /* Keep the end labels inside the ruler's inset. */
+  .ruler-numbers span:first-child {
+    transform: translateX(0);
+  }
+  .ruler-numbers span:last-child {
+    transform: translateX(-100%);
+  }
+  .ruler-numbers.appear {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .scale-track {
+    width: 100%;
+    margin-top: clamp(1px, 1vw, 3px);
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    padding: 6px;
+    box-sizing: border-box;
+    background: rgba(160, 165, 150, 0);
+    transition: background 0.6s ease;
+  }
+  .scale-track.appear {
+    background: rgba(160, 165, 150, 0.1);
+  }
+  .empty-track {
+    width: 0%;
+    flex: 0 0 0%; /* 30% */
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    background: rgba(210, 220, 210, 0);
+    border-right: 1px solid rgba(130, 140, 130, 0);
+    transition:
+      background 0.6s ease,
+      border-color 0.6s ease;
+  }
+  .empty-track.appear {
+    background: rgba(210, 220, 210, 0.08);
+    border-color: rgba(130, 140, 130, 0.2);
   }
 
-  .header {
-    display: none;
+  .empty-track-label {
+    position: absolute;
+    left: min(8%, 14px);
+    bottom: min(8%, 14px);
+
+    font-family: "Gloria Hallelujah", cursive;
+    font-size: clamp(8px, 3vw, 17px);
+    font-weight: 400;
+    line-height: 1;
+
+    color: var(--color-text-primary);
+
+    opacity: 0;
+    transform: translateY(5px) rotate(-3deg);
+
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s ease;
+
+    white-space: nowrap;
+    pointer-events: none;
   }
 
-  .quick-links {
-    width: min(90%, 500px);
-    margin-top: min(5%, 40px);
-
-    gap: 5%;
+  .empty-track.appear .empty-track-label {
+    opacity: 0.7;
+    transform: translateY(0) rotate(-3deg);
   }
 
-  .quick-links a {
-    background: var(--color-text-primary);
-    opacity: 0.8;
-    border-radius: min(10vw, 100px);
-
-    color: var(--color-bg-theme);
-    padding: 1em 2em;
-
-    transition: transform 0.5s ease;
+  .track-detail {
+    position: absolute;
+    top: 8%;
+    bottom: 8%;
+    left: 50%;
+    width: 1px;
+    background: rgba(130, 140, 130, 0);
+    opacity: 0;
+    transition: opacity 0.6s ease;
   }
-
-  .quick-links a:hover {
-    transform: scale(1.05);
+  .empty-track.appear .track-detail {
     opacity: 1;
   }
+  .puzzle-board {
+    width: 100%;
+    flex: 0 0 100%;
+    aspect-ratio: 5 / 2;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    padding: 2px;
+
+    filter: saturate(0.7);
+
+    box-sizing: border-box;
+    background: rgba(110, 120, 105, 0);
+    border-radius: 3px;
+    overflow: hidden;
+    touch-action: manipulation;
+    transition: background 0.55s ease;
+  }
+  .puzzle-board.appear {
+    background: rgba(110, 120, 105, 0.22);
+  }
+  /* =========================================
+PUZZLE TILES
+========================================= */
+  .puzzle-tile {
+    appearance: none;
+    border: 0;
+    border-radius: 2px;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+    cursor: pointer;
+    background-repeat: no-repeat;
+    background-size: auto;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.85) translateY(6px);
+    box-shadow:
+      inset 0 1px 1px rgba(255, 255, 255, 0.4),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.12);
+    transition:
+      filter 0.18s ease,
+      transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      opacity 0.25s ease,
+      grid-column-start 0.2s cubic-bezier(0.2, 0, 0, 1),
+      grid-row-start 0.2s cubic-bezier(0.2, 0, 0, 1);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .puzzle-tile:not(:disabled):hover {
+    /* filter: brightness(1.12); */
+    transform: scale(0.96) translateY(0);
+    z-index: 2;
+  }
+  .puzzle-tile:focus-visible {
+    outline: 3px solid #f1c95d;
+    outline-offset: -3px;
+    z-index: 3;
+  }
+  .puzzle-tile.empty {
+    background: rgba(120, 130, 120, 0) !important;
+    cursor: default;
+    box-shadow: none;
+    opacity: 0 !important;
+    transform: scale(0.85) translateY(6px);
+  }
+  .puzzle-tile.empty.visible {
+    background: rgba(120, 130, 120, 0.22) !important;
+    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.13);
+    opacity: 0.85 !important;
+    transform: scale(1) translateY(0);
+    animation: empty-breathe 4s ease-in-out infinite alternate;
+  }
+  @keyframes empty-breathe {
+    from {
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    to {
+      box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.22);
+    }
+  }
+  .puzzle-tile.empty::after {
+    content: "·";
+    height: 100%;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    color: rgba(70, 80, 70, 0.55);
+  }
+  .puzzle-tile.visible {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  /* =========================================
+CONTROLS & BUTTONS
+========================================= */
+  .toy-controls {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 15px;
+    padding: 13px 3px 0;
+    box-sizing: border-box;
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .toy-controls.reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .move-counter {
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 1px;
+    opacity: 0.55;
+  }
+  .move-counter b {
+    font-size: 12px;
+    margin-left: 3px;
+  }
+  /* =========================================
+   IMAGE HINT BUTTON
+========================================= */
+
+  .hint-button {
+    width: 34px;
+    height: 34px;
+
+    display: grid;
+    place-items: center;
+
+    border: 1px solid
+      color-mix(in srgb, var(--color-text-primary) 20%, transparent);
+
+    border-radius: 50%;
+
+    background: color-mix(in srgb, var(--color-text-primary) 5%, transparent);
+
+    color: inherit;
+
+    font-size: 19px;
+    cursor: pointer;
+
+    transition:
+      transform 0.2s ease,
+      background 0.2s ease,
+      opacity 0.2s ease;
+
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .hint-button svg {
+    width: 50%;
+  }
+
+  .hint-button:hover {
+    transform: scale(1.08);
+    background: color-mix(in srgb, var(--color-text-primary) 12%, transparent);
+  }
+
+  .hint-button:active,
+  .hint-button.active {
+    transform: scale(0.92);
+    background: color-mix(in srgb, var(--color-text-primary) 16%, transparent);
+  }
+
+  /* =========================================
+   SOLVED IMAGE PREVIEW
+========================================= */
+
+  .puzzle-board {
+    position: relative;
+  }
+
+  /* Hint preview */
+
+  .puzzle-hint-overlay {
+    position: absolute;
+    inset: 2px;
+    z-index: 10;
+
+    /* Fully opaque backing */
+    background-color: #e9e5d5;
+
+    /* Reference image */
+    background-image: var(--hint-image);
+    background-size: var(--hint-size, cover);
+    background-position: var(--hint-position, center);
+    background-repeat: no-repeat;
+
+    /* Keep the image faded */
+    opacity: 0;
+    visibility: hidden;
+
+    pointer-events: none;
+
+    transition:
+      opacity 0.2s ease,
+      visibility 0.2s ease;
+  }
+
+  /* Hide all scrambled tiles */
+  .puzzle-board.show-hint .puzzle-tile {
+    opacity: 0 !important;
+    visibility: hidden;
+  }
+
+  /* Show the solid-backed preview */
+  .puzzle-board.show-hint .puzzle-hint-overlay {
+    opacity: 0.7;
+    visibility: visible;
+  }
+
+  .shuffle-button {
+    width: 34px;
+    height: 34px;
+    border: 1px solid
+      color-mix(in srgb, var(--color-text-primary) 20%, transparent);
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--color-text-primary) 5%, transparent);
+    color: inherit;
+    font-size: 20px;
+    cursor: pointer;
+    transition:
+      transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+      background 0.2s ease;
+  }
+  .shuffle-button:hover {
+    transform: rotate(90deg) scale(1.08);
+  }
+  /* =========================================
+VICTORY
+========================================= */
+  .victory {
+    position: absolute;
+    z-index: 5;
+    inset: 38px 0 0;
+    border-radius: 7px;
+    background: rgba(36, 48, 39, 0.97);
+    color: #f0efd5;
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    animation: victory-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .victory[hidden] {
+    display: none;
+  }
+  .victory-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .victory-alien {
+    font-size: 42px;
+    animation: alien-bounce 0.8s ease infinite alternate;
+  }
+  .victory-label {
+    font-family: monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin: 10px 0;
+    color: #c6d89b;
+  }
+  .victory h2 {
+    font-family: "Open Sans", sans-serif;
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin: 0;
+    color: #f5e7ad;
+  }
+  .victory p {
+    max-width: 210px;
+    font-size: 11px;
+    line-height: 1.7;
+    opacity: 0.75;
+    margin: 10px 0 15px;
+  }
+  .victory button {
+    border: 1px solid #b5c48d;
+    border-radius: 100px;
+    padding: 9px 18px;
+    background: transparent;
+    color: #e6e8cb;
+    font-family: monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition:
+      transform 0.2s ease,
+      background 0.2s ease;
+  }
+  .victory button:hover {
+    transform: scale(1.05);
+    background: rgba(181, 196, 141, 0.15);
+  }
+  @keyframes victory-in {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes alien-bounce {
+    from {
+      transform: translateY(0) rotate(-8deg);
+    }
+    to {
+      transform: translateY(-7px) rotate(8deg);
+    }
+  }
+  /* =========================================
+HOME BUTTON
+========================================= */
+  .home-button {
+    width: 80%;
+    margin-top: min(10%, 58px);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 17px;
+    padding: 14px 22px;
+    border-radius: 100px;
+    background: var(--color-text-primary);
+    color: var(--color-bg-theme);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+
+    user-select: none;
+
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.25s ease;
+  }
+  .home-button.reveal {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .home-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
+  .home-arrow {
+    font-size: 17px;
+    transition: transform 0.25s ease;
+  }
+  .home-button:hover .home-arrow {
+    transform: translate(3px, -3px);
+  }
+  /* =========================================
+RESPONSIVE
+========================================= */
+  @media (max-width: 480px) {
+    .puzzle-404 {
+      padding: 25px 14px;
+    }
+    .page-line {
+      margin-bottom: 34px;
+    }
+    .toy {
+      width: 100%;
+    }
+    .scale-track {
+      padding: 6px;
+    }
+    .puzzle-board {
+      gap: 2px;
+      padding: 3px;
+    }
+    .home-button {
+      margin-top: min(20%, 80px);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .puzzle-404 {
+      transform: translateY(-10vh);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .empty-track {
+      width: 20%;
+      flex: 0 0 20%;
+    }
+    .puzzle-board {
+      width: 80%;
+      flex: 0 0 80%;
+    }
+  }
+  /* =========================================
+REDUCED MOTION
+========================================= */
+  @media (prefers-reduced-motion: reduce) {
+    .puzzle-404 *,
+    .puzzle-404 *::before,
+    .puzzle-404 *::after {
+      animation-duration: 0.01ms !important;
+      animation-delay: 0ms !important;
+      transition-duration: 0.01ms !important;
+    }
+    .puzzle-casing,
+    .scale-ruler,
+    .ruler-numbers,
+    .scale-track,
+    .empty-track,
+    .puzzle-board,
+    .puzzle-tile,
+    .toy-controls,
+    .home-button,
+    .page-line {
+      opacity: 1;
+      clip-path: none;
+      transform: none;
+    }
+    .ruler-baseline {
+      opacity: 1;
+      stroke-dasharray: none !important;
+      stroke-dashoffset: 0 !important;
+    }
+  }
 </style>
+<script>
+  (() => {
+    const board = document.getElementById("puzzle-board");
+    const moveDisplay = document.getElementById("move-count");
+    const casing = document.getElementById("puzzle-casing");
+    const ruler = document.getElementById("scale-ruler");
+    const numbers = document.getElementById("ruler-numbers");
+    const track = document.getElementById("scale-track");
+    const emptyTrack = document.getElementById("empty-track");
+    const headline = document.getElementById("page-headline");
+    const controls = document.getElementById("toy-controls");
+    const homeButton = document.getElementById("home-button");
+    const victory = document.getElementById("victory");
+    const shuffleButton = document.getElementById("shuffle-button");
+    const hintButton = document.getElementById("hint-button");
+    const playAgain = document.getElementById("play-again");
+    const baseline = document.getElementById("ruler-baseline");
+    const ticksGroup = document.getElementById("ruler-ticks");
+    if (!board || board.dataset.initialized) return;
+    board.dataset.initialized = "true";
+    const COLS = 5;
+    const ROWS = 2;
+    const TOTAL = COLS * ROWS;
+    const EMPTY = TOTAL - 1;
+    const SOLVED = Array.from({ length: TOTAL }, (_, i) => i);
+    let tiles = [...SOLVED];
+    let tileElements = [];
+    let moves = 0;
+    let finished = false;
+    let ready = false;
+    /* =========================================
+  RULER MARKINGS
+  ========================================= */
+    /* =========================================
+  RULER GEOMETRY
+  ========================================= */
+    const tickData = [];
+    const rulerWidth = 1000;
+    const rulerInset = 24;
+    const usableWidth = rulerWidth - rulerInset * 2;
+    const baselineY = 88;
+    const majorIntervals = 15;
+    // All major ticks, minor ticks and labels share these coordinates.
+    const majorPositions = Array.from(
+      { length: majorIntervals + 1 },
+      (_, index) => rulerInset + (index / majorIntervals) * usableWidth,
+    );
+    majorPositions.forEach((x, index) => {
+      tickData.push({
+        x1: x,
+        y1: baselineY,
+        x2: x,
+        y2: 55,
+        sw: 1.5,
+        major: true,
+      });
+      if (index < majorIntervals) {
+        [0.25, 0.5, 0.75].forEach((fraction) => {
+          const minorX = x + (usableWidth / majorIntervals) * fraction;
+          const tickLength = fraction === 0.5 ? 24 : 17;
+          tickData.push({
+            x1: minorX,
+            y1: baselineY,
+            x2: minorX,
+            y2: baselineY - tickLength,
+            sw: 1,
+            major: false,
+          });
+        });
+      }
+    });
+    // Place labels at precisely the same X coordinates as major ticks.
+    const numberSpans = numbers.querySelectorAll("span");
+    numberSpans.forEach((span, index) => {
+      const x = majorPositions[index];
+      span.style.left = `${(x / rulerWidth) * 100}%`;
+    });
+    // Set the baseline's dash state before the entrance animation can begin.
+    const baselineLength = baseline.getTotalLength();
+    baseline.style.strokeDasharray = `${baselineLength}`;
+    baseline.style.strokeDashoffset = `${baselineLength}`;
+    baseline.style.opacity = "0";
+    const artwork = `
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 200">
+  <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+  <stop stop-color="#ffe98e"/>
+  <stop offset="1" stop-color="#f8b875"/>
+  </linearGradient>
+  <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+  <stop stop-color="#8dcf79"/>
+  <stop offset="1" stop-color="#4c9c69"/>
+  </linearGradient>
+  <linearGradient id="alien" x1="0" y1="0" x2="1" y2="1">
+  <stop stop-color="#c5f1a9"/>
+  <stop offset="1" stop-color="#63b99b"/>
+  </linearGradient>
+  </defs>
+  <rect width="500" height="200" fill="url(#sky)"/>
+  <circle cx="45" cy="35" r="19" fill="#fff8cb"/>
+  <circle cx="442" cy="35" r="25" fill="#f5c4a1"/>
+  <path
+  d="M0 120Q90 80 175 120T350 115T500 110V200H0Z"
+  fill="url(#grass)"
+  />
+  <g fill="#fff8d7" opacity=".8">
+  <circle cx="100" cy="60" r="3"/>
+  <circle cx="330" cy="35" r="3"/>
+  <circle cx="270" cy="80" r="2"/>
+  <circle cx="400" cy="90" r="3"/>
+  </g>
+  <ellipse cx="260" cy="59" rx="75" ry="23" fill="#e6a35e"/>
+  <path
+  d="M225 53a35 29 0 0 1 70 0"
+  fill="#8bcfc4"
+  stroke="#fff0c2"
+  stroke-width="3"
+  />
+  <ellipse cx="260" cy="59" rx="75" ry="14" fill="#f3d36d"/>
+  <circle cx="215" cy="60" r="4" fill="#fff"/>
+  <circle cx="260" cy="68" r="4" fill="#fff"/>
+  <circle cx="305" cy="60" r="4" fill="#fff"/>
+  <path
+  d="M225 80L190 179H330L295 80Z"
+  fill="#d9f4ce"
+  opacity=".35"
+  />
+  <ellipse cx="260" cy="128" rx="34" ry="39" fill="url(#alien)"/>
+  <path
+  d="M245 99q-18-25-27-11"
+  fill="none"
+  stroke="#87c9a8"
+  stroke-width="6"
+  stroke-linecap="round"
+  />
+  <circle cx="218" cy="88" r="6" fill="#bdeca8"/>
+  <path
+  d="M275 99q18-25 27-11"
+  fill="none"
+  stroke="#87c9a8"
+  stroke-width="6"
+  stroke-linecap="round"
+  />
+  <circle cx="302" cy="88" r="6" fill="#bdeca8"/>
+  <ellipse cx="247" cy="125" rx="7" ry="10" fill="#29334a"/>
+  <ellipse cx="273" cy="125" rx="7" ry="10" fill="#29334a"/>
+  <circle cx="249" cy="122" r="2" fill="#fff"/>
+  <circle cx="275" cy="122" r="2" fill="#fff"/>
+  <path
+  d="M250 145q10 8 20 0"
+  fill="none"
+  stroke="#356e63"
+  stroke-width="3"
+  stroke-linecap="round"
+  />
+  <g transform="rotate(-9 355 153)">
+  <rect
+  x="322"
+  y="124"
+  width="65"
+  height="51"
+  rx="5"
+  fill="#fff5d9"
+  />
+  <path
+  d="M332 137h44M332 144h34"
+  stroke="#d4bb93"
+  stroke-width="3"
+  stroke-linecap="round"
+  />
+  <text
+  x="354"
+  y="165"
+  text-anchor="middle"
+  font-family="Arial,sans-serif"
+  font-size="17"
+  font-weight="900"
+  fill="#dc826b"
+  >404</text>
+  </g>
+  <g fill="#ffe39a">
+  <circle cx="55" cy="160" r="7"/>
+  <circle cx="70" cy="177" r="5"/>
+  <circle cx="430" cy="150" r="7"/>
+  <circle cx="455" cy="177" r="5"/>
+  </g>
+  </svg>`;
+    /* =========================================
+  IMAGE SOURCE & PROPORTIONAL COVER SLICING
+  ========================================= */
+    const IMAGE_URL = "/media/comics/022-shooting-stars.webp"; // images/tom-jerry-sz-card.webp
+    // Shared image crop position
+    const IMAGE_POSITION_X = 50; // 0 = left, 100 = right
+    const IMAGE_POSITION_Y = 25; // 0 = top, 100 = bottom
+
+    const image = `url("${IMAGE_URL}")`;
+    const sourceImage = new Image();
+
+    /**
+     * Every tile uses one shared cover-scaled image coordinate space.
+     * Pixel offsets preserve image continuity across tile boundaries.
+     */
+    function updateTileArtwork() {
+      if (!sourceImage.naturalWidth || !sourceImage.naturalHeight) return;
+      if (!tileElements.length) return;
+      const styles = getComputedStyle(board);
+      const paddingLeft = parseFloat(styles.paddingLeft) || 0;
+      const paddingRight = parseFloat(styles.paddingRight) || 0;
+      const paddingTop = parseFloat(styles.paddingTop) || 0;
+      const paddingBottom = parseFloat(styles.paddingBottom) || 0;
+      const gapX = parseFloat(styles.columnGap) || 0;
+      const gapY = parseFloat(styles.rowGap) || 0;
+      const contentWidth = board.clientWidth - paddingLeft - paddingRight;
+      const contentHeight = board.clientHeight - paddingTop - paddingBottom;
+      if (contentWidth <= 0 || contentHeight <= 0) return;
+      // Proportional object-fit: cover scaling.
+      const scale = Math.max(
+        contentWidth / sourceImage.naturalWidth,
+        contentHeight / sourceImage.naturalHeight,
+      );
+      const scaledWidth = sourceImage.naturalWidth * scale;
+      const scaledHeight = sourceImage.naturalHeight * scale;
+      // Center crop.
+      const cropLeft = (scaledWidth - contentWidth) * (IMAGE_POSITION_X / 100);
+
+      const cropTop = (scaledHeight - contentHeight) * (IMAGE_POSITION_Y / 100);
+      // Individual tile dimensions.
+      const tileWidth = (contentWidth - gapX * (COLS - 1)) / COLS;
+      const tileHeight = (contentHeight - gapY * (ROWS - 1)) / ROWS;
+      tileElements.forEach((tile, tileId) => {
+        if (tileId === EMPTY) return;
+        const sourceCol = tileId % COLS;
+        const sourceRow = Math.floor(tileId / COLS);
+        const sourceX = sourceCol * (tileWidth + gapX);
+        const sourceY = sourceRow * (tileHeight + gapY);
+        tile.style.backgroundImage = image;
+        tile.style.backgroundSize = `${scaledWidth}px ${scaledHeight}px`;
+        tile.style.backgroundPosition = `${-(cropLeft + sourceX)}px ${-(cropTop + sourceY)}px`;
+        tile.style.backgroundRepeat = "no-repeat";
+      });
+    }
+    sourceImage.decoding = "async";
+    sourceImage.onload = updateTileArtwork;
+    sourceImage.onerror = () => {
+      console.error("Unable to load puzzle image:", IMAGE_URL);
+    };
+    sourceImage.src = IMAGE_URL;
+    /* =========================================
+  PUZZLE LOGIC
+  ========================================= */
+    function neighbours(position) {
+      const row = Math.floor(position / COLS);
+      const col = position % COLS;
+      return [
+        ...(row > 0 ? [position - COLS] : []),
+        ...(row < ROWS - 1 ? [position + COLS] : []),
+        ...(col > 0 ? [position - 1] : []),
+        ...(col < COLS - 1 ? [position + 1] : []),
+      ];
+    }
+    function isSolved() {
+      return tiles.every((tile, index) => tile === index);
+    }
+    /* =========================================
+  BUILD BOARD ONCE
+  ========================================= */
+    function buildBoardOnce() {
+      board.replaceChildren();
+      tileElements = [];
+      for (let id = 0; id < TOTAL; id++) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "puzzle-tile";
+        if (id === EMPTY) {
+          button.classList.add("empty");
+          button.disabled = true;
+          button.setAttribute("aria-label", "Empty space");
+        } else {
+          button.setAttribute("aria-label", `Puzzle tile ${id + 1}`);
+        }
+        board.appendChild(button);
+        tileElements.push(button);
+      }
+    }
+    /* =========================================
+  RENDER POSITIONS
+  ========================================= */
+    function renderPositions() {
+      tiles.forEach((tileId, position) => {
+        const col = (position % COLS) + 1;
+        const row = Math.floor(position / COLS) + 1;
+        const button = tileElements[tileId];
+        button.style.gridColumnStart = col;
+        button.style.gridRowStart = row;
+        button.onclick = () => move(position);
+      });
+      if (moveDisplay) moveDisplay.textContent = String(moves).padStart(2, "0");
+    }
+    /* =========================================
+  MOVE
+  ========================================= */
+    function move(position) {
+      if (!ready || finished) return;
+      const empty = tiles.indexOf(EMPTY);
+      if (!neighbours(empty).includes(position)) return;
+      [tiles[position], tiles[empty]] = [tiles[empty], tiles[position]];
+      moves++;
+      renderPositions();
+      if (isSolved()) celebrate();
+    }
+    /* =========================================
+  SCRAMBLE
+  ========================================= */
+    function makeScramble(seed, steps) {
+      let state = seed >>> 0;
+      let result = [...SOLVED];
+      let previousEmpty = -1;
+      function random() {
+        state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+        return state / 4294967296;
+      }
+      for (let i = 0; i < steps; i++) {
+        const empty = result.indexOf(EMPTY);
+        let choices = neighbours(empty).filter((pos) => pos !== previousEmpty);
+        if (!choices.length) {
+          choices = neighbours(empty);
+        }
+        const selected = choices[Math.floor(random() * choices.length)];
+        [result[empty], result[selected]] = [result[selected], result[empty]];
+        previousEmpty = empty;
+      }
+      return result;
+    }
+    /* =========================================
+  SHUFFLE
+  ========================================= */
+    function shuffle(seed) {
+      finished = false;
+      victory.hidden = true;
+      moves = 0;
+      tiles = makeScramble(seed, 90);
+      if (isSolved()) {
+        tiles = makeScramble(seed + 1, 90);
+      }
+      renderPositions();
+    }
+    /* =========================================
+  CELEBRATION
+  ========================================= */
+    function celebrate() {
+      finished = true;
+      victory.hidden = false;
+    }
+    /* =========================================
+  ENTRANCE ANIMATION
+  ========================================= */
+
+    function startEntrance() {
+      requestAnimationFrame(() => {
+        headline.classList.add("reveal");
+
+        setTimeout(() => {
+          casing.classList.add("drawn");
+
+          setTimeout(() => {
+            ruler.classList.add("drawn");
+
+            baseline.style.opacity = "1";
+
+            const baselineAnim = baseline.animate(
+              [{ strokeDashoffset: baselineLength }, { strokeDashoffset: 0 }],
+              {
+                duration: 550,
+                easing: "cubic-bezier(0.22, 0.75, 0.25, 1)",
+                fill: "forwards",
+              },
+            );
+
+            baselineAnim.onfinish = () => {
+              baseline.style.strokeDashoffset = "0";
+              baselineAnim.cancel();
+
+              ticksGroup.replaceChildren();
+
+              const createdTicks = [];
+
+              tickData.forEach((td) => {
+                const tick = document.createElementNS(
+                  "http://www.w3.org/2000/svg",
+                  "line",
+                );
+
+                tick.setAttribute("x1", td.x1);
+                tick.setAttribute("y1", td.y1);
+                tick.setAttribute("x2", td.x2);
+                tick.setAttribute("y2", td.y2);
+                tick.setAttribute("stroke-width", td.sw);
+
+                ticksGroup.appendChild(tick);
+                createdTicks.push(tick);
+              });
+
+              let maxTickTime = 0;
+
+              createdTicks.forEach((tick) => {
+                const tickLen = tick.getTotalLength();
+
+                tick.style.strokeDasharray = tickLen;
+                tick.style.strokeDashoffset = tickLen;
+
+                const x1 = parseFloat(tick.getAttribute("x1"));
+                const delay = ((x1 - rulerInset) / usableWidth) * 300;
+                const duration = 150;
+
+                maxTickTime = Math.max(maxTickTime, delay + duration);
+
+                tick.animate(
+                  [{ strokeDashoffset: tickLen }, { strokeDashoffset: 0 }],
+                  {
+                    duration,
+                    delay,
+                    easing: "ease-out",
+                    fill: "forwards",
+                  },
+                );
+              });
+
+              // PHASE 1: Scale-track solid background
+              setTimeout(() => {
+                numbers.classList.add("appear");
+                casing.classList.add("translucent");
+                track.classList.add("appear");
+
+                // PHASE 2: Empty track
+                setTimeout(() => {
+                  emptyTrack.classList.add("appear");
+
+                  // PHASE 3: Puzzle board background and tiles
+                  setTimeout(() => {
+                    board.classList.add("appear");
+
+                    tileElements.forEach((tile, index) => {
+                      setTimeout(() => {
+                        tile.classList.add("visible");
+                      }, index * 28);
+                    });
+
+                    // PHASE 4: Controls
+                    setTimeout(
+                      () => {
+                        controls.classList.add("reveal");
+                        homeButton.classList.add("reveal");
+
+                        ready = true;
+                        casing.classList.add("ready");
+                      },
+                      tileElements.length * 28 + 120,
+                    );
+                  }, 350);
+                }, 250);
+              }, maxTickTime + 50);
+            };
+          }, 150);
+        }, 200);
+      });
+    }
+    /* =========================================
+  EVENT LISTENERS
+  ========================================= */
+    shuffleButton.addEventListener("click", () => shuffle(Date.now() >>> 0));
+    playAgain.addEventListener("click", () => shuffle(Date.now() >>> 0));
+    /* =========================================
+  INITIALIZATION
+  ========================================= */
+    buildBoardOnce();
+
+    /* =========================================
+   IMAGE HINT OVERLAY
+========================================= */
+
+    const hintOverlay = document.createElement("div");
+
+    hintOverlay.className = "puzzle-hint-overlay";
+    hintOverlay.setAttribute("aria-hidden", "true");
+
+    board.appendChild(hintOverlay);
+
+    /*
+  Calculate the exact same cover crop used
+  by the puzzle tiles.
+*/
+
+    function updateHintArtwork() {
+      if (!sourceImage.naturalWidth || !sourceImage.naturalHeight) return;
+
+      const styles = getComputedStyle(board);
+
+      const paddingLeft = parseFloat(styles.paddingLeft) || 0;
+      const paddingRight = parseFloat(styles.paddingRight) || 0;
+      const paddingTop = parseFloat(styles.paddingTop) || 0;
+      const paddingBottom = parseFloat(styles.paddingBottom) || 0;
+
+      const contentWidth = board.clientWidth - paddingLeft - paddingRight;
+
+      const contentHeight = board.clientHeight - paddingTop - paddingBottom;
+
+      if (contentWidth <= 0 || contentHeight <= 0) return;
+
+      const scale = Math.max(
+        contentWidth / sourceImage.naturalWidth,
+        contentHeight / sourceImage.naturalHeight,
+      );
+
+      const scaledWidth = sourceImage.naturalWidth * scale;
+      const scaledHeight = sourceImage.naturalHeight * scale;
+
+      const cropLeft = (scaledWidth - contentWidth) * (IMAGE_POSITION_X / 100);
+      const cropTop = (scaledHeight - contentHeight) * (IMAGE_POSITION_Y / 100);
+
+      hintOverlay.style.backgroundImage = `url("${IMAGE_URL}")`;
+
+      hintOverlay.style.backgroundSize = `${scaledWidth}px ${scaledHeight}px`;
+
+      hintOverlay.style.backgroundPosition = `${-(cropLeft + paddingLeft)}px ${-(cropTop + paddingTop)}px`;
+    }
+
+    /* Update preview whenever board dimensions change */
+
+    sourceImage.addEventListener("load", updateHintArtwork);
+
+    if (sourceImage.complete && sourceImage.naturalWidth) {
+      updateHintArtwork();
+    }
+
+    /* =========================================
+   HOLD TO REVEAL
+========================================= */
+
+    function showHint() {
+      if (!ready || finished) return;
+
+      updateHintArtwork();
+
+      board.classList.add("show-hint");
+      hintButton.classList.add("active");
+    }
+
+    function hideHint() {
+      board.classList.remove("show-hint");
+      hintButton.classList.remove("active");
+    }
+
+    hintButton.addEventListener("pointerdown", (event) => {
+      event.preventDefault();
+
+      hintButton.setPointerCapture(event.pointerId);
+
+      showHint();
+    });
+
+    hintButton.addEventListener("pointerup", hideHint);
+    hintButton.addEventListener("pointercancel", hideHint);
+    hintButton.addEventListener("lostpointercapture", hideHint);
+
+    hintButton.addEventListener("contextmenu", (event) => {
+      event.preventDefault();
+    });
+
+    // Recalculate image slicing when the board changes dimensions.
+    if ("ResizeObserver" in window) {
+      const boardResizeObserver = new ResizeObserver(() => {
+        updateTileArtwork();
+        updateHintArtwork();
+      });
+      boardResizeObserver.observe(board);
+    } else {
+      window.addEventListener("resize", updateTileArtwork, { passive: true });
+    }
+    updateTileArtwork();
+    tiles = makeScramble(4042025, 90);
+    renderPositions();
+    startEntrance();
+  })();
+</script>
