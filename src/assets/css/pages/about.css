@@ -426,7 +426,7 @@ img {
 
   z-index: 11;
 
-  width: min(20vw, 80px);
+  width: 80px;
   height: auto;
   aspect-ratio: 1 / 1;
 
@@ -508,7 +508,7 @@ img {
   color: var(--color-text-primary);
 
   font-family: inherit;
-  font-size: 9px;
+  font-size: clamp(4px, 0.7rem, 9px);
   font-weight: 500;
   line-height: 1;
 
@@ -963,7 +963,7 @@ img {
 
   .about-me-text,
   .born-text {
-    font-size: min(1.5rem, 35px);
+    font-size: min(1.8vw, 25px);
   }
 
   /* -------------------------------------------------------
@@ -985,9 +985,9 @@ img {
      ------------------------------------------------------- */
 
   #gallery {
-    width: clamp(250px, 33vw, 410px); /* 32vw 400px, 34vw 420px */
+    width: clamp(250px, 28vw, 410px); /* 32vw 400px, 34vw 420px */
 
-    border: clamp(5px, 1vw, 12px) solid white; /* 12px */
+    border: clamp(2px, 0.8rem, 12px) solid white; /* 12px */
   }
 
   /* -------------------------------------------------------

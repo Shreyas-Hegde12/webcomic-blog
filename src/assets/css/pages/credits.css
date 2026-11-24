@@ -50,6 +50,7 @@
   margin-bottom: clamp(16px, 8vw, 64px);
   padding: 0 clamp(12px, 2vw, 20px);
   text-align: left;
+  width: 95%;
 }
 
 .credits-title {
@@ -200,6 +201,7 @@
 }
 
 .text-card-only {
+  width: 95%;
   grid-template-columns: 1fr;
 }
 

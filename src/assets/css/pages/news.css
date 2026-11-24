@@ -103,10 +103,10 @@
 /* Article */
 
 .news-article {
-  width: 100%;
+  width: 95%;
   max-width: 750px;
   position: relative;
-  margin-top: min(5%, 10vh); /* empty */
+  margin-top: min(10%, 10vh); /* empty */
 
   display: flex;
   flex-direction: column;
@@ -173,7 +173,7 @@
 .instagram-embed {
   position: relative;
 
-  width: clamp(100px, 78%, 480px); /* 75% */
+  width: clamp(100px, 80%, 480px); /* 75% */
   aspect-ratio: 4 / 5.1;
 
   margin: 40px auto;
@@ -294,6 +294,6 @@
     margin-top: 0px !important; /* empty */
   }
   .news-back-button {
-  width: 60px !important; /* empty */
+    width: 60px !important; /* empty */
   }
 }

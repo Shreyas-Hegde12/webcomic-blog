@@ -133,7 +133,7 @@
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
   font-family: "Open Sans", sans-serif;
-  font-size: min(4.2vw, 21px);
+  font-size: min(4.5vw, 21px);
   cursor: pointer;
 }
 

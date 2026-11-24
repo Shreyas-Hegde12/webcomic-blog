@@ -74,13 +74,13 @@ function loadImage(url, priority) {
 
 const states = [
   {
-    text: " Hi, I am Shreyas / I play cosmic guitar",
+    text: " Hi, I am Shreyas / And I scribble", // I play cosmic guitar , I can't draw
     stickers: [
       {
         src: "/media/images/star.svg",
         top: "62%" /* 45% */,
         left: "7%",
-        size: "min(5vw, 65px)",
+        size: "clamp(45px, 4vw, 65px)",
         animation: "float",
         filter: "squigglevision",
         hide: ["mobile"],
@@ -98,7 +98,7 @@ const states = [
         src: "/media/images/pencil.svg",
         top: "14%" /* 10% */,
         left: "80%",
-        size: "min(8vw, 95px)",
+        size: "clamp(70px, 7vw, 95px)",
         animation: "spring",
         filter: "squigglevision",
         hide: ["mobile"],
@@ -112,7 +112,7 @@ const states = [
         src: "/media/images/stickers/tom-face.webp",
         top: "7%" /* 4% */,
         left: "5%",
-        size: "clamp(75px, 7.5vw, 90px)",
+        size: "clamp(75px, 5.5vw, 90px)",
         animation: "float",
         audio: "/media/music/sfx/tom-gulp.mp3",
       },
@@ -120,7 +120,7 @@ const states = [
         src: "/media/images/stickers/jerry-popcorn.webp",
         top: "24%" /* 15% */,
         left: "18%",
-        size: "clamp(70px, 8vw, 120px)",
+        size: "clamp(70px, 7vw, 120px)",
         animation: "hover",
         audio: "/media/music/sfx/popcorn-sfx.mp3",
         hide: ["tablet"],
@@ -129,7 +129,7 @@ const states = [
         src: "/media/images/stickers/smiling-jerry-book.webp",
         top: "69%" /* 40% */,
         left: "8%",
-        size: "clamp(70px, 7vw, 85px)",
+        size: "clamp(70px, 6vw, 85px)",
         animation: "spring",
         audio: "/media/music/sfx/tom-ahaaa.mp3",
       },
@@ -137,7 +137,7 @@ const states = [
         src: "/media/images/stickers/surprised-jerry.webp",
         top: "32%" /* 20% */,
         left: "85%",
-        size: "clamp(85px, 10vw, 95px)",
+        size: "clamp(85px, 7vw, 95px)",
         animation: "spin",
         audio: "/media/music/sfx/tom-jerry-theme.mp3",
         hide: ["mobile"],
@@ -160,7 +160,7 @@ const states = [
         src: "/media/images/harry-potter-poster.webp",
         top: "5%" /* 5% */,
         left: "3%",
-        size: "min(13vw, 145px)",
+        size: "clamp(100px, 10vw, 145px)",
         animation: "float",
         audio: "/media/music/harry-potter-theme.mp3",
       },
@@ -168,7 +168,7 @@ const states = [
         src: "/media/images/dune-poster.webp",
         top: "16%" /* 10% */,
         left: "18%",
-        size: "min(12vw, 145px)",
+        size: "clamp(100px, 10vw, 145px)",
         animation: "hover",
         audio: "/media/music/dune-theme.mp3",
         hide: ["tablet"],
@@ -177,7 +177,7 @@ const states = [
         src: "/media/images/sherlock-poster.webp",
         top: "70%" /* 40% */,
         left: "8%",
-        size: "min(13vw, 135px)",
+        size: "clamp(100px, 11vw, 135px)",
         animation: "hover",
         audio: "/media/music/sherlock-theme.mp3",
         minViewport: 768,
@@ -186,7 +186,7 @@ const states = [
         src: "/media/images/interstellar-poster.webp",
         top: "14%" /* 7% */,
         left: "82%",
-        size: "min(11vw, 125px)",
+        size: "min(9vw, 125px)",
         animation: "spring",
         audio: "/media/music/interstellar-theme.mp3",
       },
@@ -601,8 +601,10 @@ Promise.all(
           rect.top + rect.height / 2,
         );
 
+        const dur = isMobile() ? 1700 : 1600;
+
         requestAnimationFrame(() => {
-          photon.setDuration(1300);
+          photon.setDuration(dur); // 1300
         });
       } catch (e) {
         console.warn("Photon pre-warm warning:", e);

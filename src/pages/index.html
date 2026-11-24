@@ -16,7 +16,7 @@ eleventyExcludeFromCollections: true
 ---
 
 <!-- splash screen -->
-<div class="splash-screen relative only-mobile">
+<div class="splash-screen relative hidden">
   <!-- Carousel Background -->
   <div class="hero-background" data-bg-url="/media/images/comics-bg.webp"></div>
 
@@ -70,11 +70,12 @@ eleventyExcludeFromCollections: true
   <!--Kiddo Peek-->
   <img
     alt="Kiddo peeking outside"
-    class="kiddo-peek h-auto"
+    class="kiddo-peek h-auto hide-mobile hide-mobile-lg"
     src="/media/images/kiddo-peek.webp"
     draggable="false"
   />
 
+  <div class="only-mobile small-gap"></div>
   <!-- Comics -->
   <div class="featured-comics flex justify-center items-center relative">
     <a
@@ -83,8 +84,7 @@ eleventyExcludeFromCollections: true
       data-navigation-delay="800"
     >
       <img
-        alt="link to a comic"
-        title="Open this comic"
+        alt="Featured comic"
         class="image-background"
         src="/media/images/placeholder.webp"
         draggable="false"
@@ -99,8 +99,7 @@ eleventyExcludeFromCollections: true
       data-navigation-delay="800"
     >
       <img
-        alt="link to another comic"
-        title="Open this comic"
+        alt="Featured comic"
         class="image-background"
         src="/media/images/placeholder.webp"
         draggable="false"
@@ -264,7 +263,7 @@ eleventyExcludeFromCollections: true
 
   <section data-animate-vanish id="scroll-anchor">
     <div
-      class="frog-section bg-(--color-bg-surface) flex w-full h-auto justify-center items-center"
+      class="frog-section bg-(--color-bg-surface) w-full h-auto hidden justify-center items-center"
     >
       <div class="frog-wrapper relative">
         <div
@@ -383,7 +382,7 @@ eleventyExcludeFromCollections: true
 
   <!-- More Button -->
   <div
-    class="bg-(--color-bg-surface) more-section-button only-mobile h-auto flex justify-center items-center only-mobile"
+    class="bg-(--color-bg-surface) more-section-button h-auto justify-center items-center hidden"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -443,7 +442,7 @@ eleventyExcludeFromCollections: true
 
   <div class="w-full overflow-x-clip">
     <div
-      class="links-blob radial-menu only-mobile"
+      class="links-blob radial-menu hide-tablet hide-desktop"
       data-links='[["About","/about"],["Credits","/credits"],["Email","mailto:hello.shortcomix@gmail.com"]]'
     >
       <img src="/media/images/get-cakes.webp" alt="press and hold" />
@@ -471,7 +470,7 @@ eleventyExcludeFromCollections: true
       <feDisplacementMap
         in="SourceGraphic"
         in2="noise"
-        scale="5"
+        scale="7"
         xChannelSelector="R"
         yChannelSelector="G"
       />

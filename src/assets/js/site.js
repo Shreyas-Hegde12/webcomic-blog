@@ -134,22 +134,24 @@ const searchBackground = document.querySelector(".search-background");
 function openSearch() {
   document.body.classList.add("no-scroll");
 
-  searchBar.style.display = "flex";
+  searchBar.classList.add("active");
   searchResults.style.display = "flex";
 
-  searchInput.focus();
+  // Force browser to calculate initial styles
+  searchInput.offsetWidth;
 
   requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      searchBackground.classList.add("active");
-    });
+    searchInput.classList.add("active");
+    searchBackground.classList.add("active");
+    searchInput.focus();
   });
 }
 
 function closeSearch() {
   document.body.classList.remove("no-scroll");
 
-  searchBar.style.display = "none";
+  searchBar.classList.remove("active");
+  searchInput.classList.remove("active");
   searchResults.style.display = "none";
 
   searchBackground.classList.remove("active");
@@ -450,7 +452,7 @@ document.querySelectorAll("[data-action]").forEach((element) => {
 
     case "toggle-mobile-menu":
       element.addEventListener("click", () => {
-        toggleReveal(".menu-nav", { originX: 50, originY: 80 }); // y - 90
+        toggleReveal(".menu-nav", { originX: 50, originY: 85 }); // y - 90
       });
       break;
 
@@ -463,7 +465,7 @@ document.querySelectorAll("[data-action]").forEach((element) => {
     case "menu-home":
       element.addEventListener("click", () => {
         if (window.location.pathname === "/") {
-          toggleReveal(".menu-nav", { originX: 50, originY: 80 }); // y - 90
+          toggleReveal(".menu-nav", { originX: 50, originY: 100 }); // y - 90
         } else {
           window.location.href = "/";
         }
