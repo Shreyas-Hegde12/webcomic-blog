@@ -1297,3 +1297,16 @@ button {
     opacity: 0;
   }
 }
+
+/* Firefox rendering issues */
+
+@-moz-document url-prefix() {
+  body {
+    background-image: none !important;
+  }
+
+  .search-background.active {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
