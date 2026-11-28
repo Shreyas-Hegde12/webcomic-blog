@@ -433,37 +433,33 @@ button {
    ========================================================================== */
 
 .search {
-  position: fixed; /* absolute */
+  position: fixed;
   top: 5px;
   left: 0px;
   z-index: 1004;
 
-  display: none;
   width: 100%;
-  height: clamp(50px, 18vw, 100px);
-  overflow: hidden;
+  height: clamp(50px, 18vw, 90px);
 
-  padding: 2% 3%;
-  /* background: var(--color-bg-primary);  */
-  /* border-bottom: 2px solid var(--color-text-extra-muted); */
+  padding: 2% 5%;
 
+  pointer-events: none;
   transition: all 1s ease;
 }
 
-.search.active {
-  display: flex;
-  /* background: var(--color-bg-primary); */
+.search.open {
+  pointer-events: auto;
 }
 
 .search__close {
-  position: absolute;
-  top: 0;
-  right: 0;
+  position: relative;
 
-  display: flex;
+  /* transform: translate(-20%, 4%); */
+
   justify-content: center;
   align-items: center;
 
+  width: 15%;
   height: 100%;
   aspect-ratio: 1.15 / 1;
 
@@ -478,19 +474,24 @@ button {
 
 .search__close-icon {
   width: auto;
-  height: 60%;
+  height: 100%;
   aspect-ratio: 1 / 1;
 }
-
+.search__close-icon circle {
+  fill: var(--color-bg-surface-two);
+}
+.search__close-icon path {
+  stroke: var(--color-text-primary);
+}
 .search-input {
   min-width: 0%;
-  width: 10%;
+  width: 100%;
   /* flex: 1; */
-  padding: 5%;
-  opacity: 0;
+  padding: 5% 5% 5% 10%;
+  /* opacity: 0; */
 
   border-radius: 40px;
-  font-size: min(4.2vw, 20px);
+  font-size: min(4vw, 20px);
   font-family: "Open Sans", sans-serif;
   color: var(--color-text-primary);
   background: var(--color-bg-surface-two);
@@ -538,7 +539,7 @@ button {
   overflow: hidden;
   border-radius: 20px;
 
-  filter: saturate(0.9);
+  filter: saturate(0.75);
 }
 
 .search-result__thumbnail img {

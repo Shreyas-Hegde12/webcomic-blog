@@ -225,7 +225,7 @@
       </div>
 
       <!-- Search bar -->
-      <div class="search">
+      <div class="search flex liquid-mask">
         <input
           name="search input"
           class="search-input"
@@ -248,10 +248,9 @@
             height="197"
             viewBox="0 0 190 197"
           >
-            <circle cx="97" cy="98" r="88" fill="black"/><path
+            <circle cx="97" cy="98" r="88"/><path
             d="M78 81 L116 119
                M116 81 L78 119"
-            stroke="white"
             stroke-width="8"
             stroke-linecap="square"
             fill="none"/>
@@ -264,10 +263,11 @@
         class="search-results items-center"
         aria-live="polite"
       ></div>
-
+      <!-- Search Background -->
       <div
         class="search-background w-full h-full"
         aria-hidden="true"
+        data-action="close-search"
       ></div>
 
       <!-- Menu -->

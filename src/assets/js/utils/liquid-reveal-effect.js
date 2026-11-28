@@ -1,3 +1,16 @@
+/*
+Implementation guide
+
+to use liquid reveal on any html .element 
+
+- add class liquid-mask 
+- set pointer events none for .element
+- have .element.open class with pointer events auto 
+
+- use toggleReveal(params) to toggle the element into view [ open and close states managed automaically ]
+- use openReveal() and closeReveal() for control
+*/
+
 // Animation Liquid reveal
 const revealRegistry = new WeakMap();
 

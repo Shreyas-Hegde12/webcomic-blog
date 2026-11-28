@@ -173,27 +173,28 @@ const searchBackground = document.querySelector(".search-background");
 function openSearch() {
   document.body.classList.add("no-scroll");
 
-  searchBar.classList.add("active");
+  toggleReveal(".search", { originX: 50, originY: 50, speed: 1 });
+
   searchResults.style.display = "flex";
 
-  // Force browser to calculate initial styles
-  searchInput.offsetWidth;
-
   requestAnimationFrame(() => {
-    searchInput.classList.add("active");
     searchBackground.classList.add("active");
-    searchInput.focus();
+    setTimeout(() => {
+      searchInput.focus();
+    }, 400);
   });
 }
 
 function closeSearch() {
   document.body.classList.remove("no-scroll");
 
-  searchBar.classList.remove("active");
-  searchInput.classList.remove("active");
+  closeReveal(".search", { originX: 50, originY: 50, speed: 1 });
+
   searchResults.style.display = "none";
 
-  searchBackground.classList.remove("active");
+  requestAnimationFrame(() => {
+    searchBackground.classList.remove("active");
+  });
 }
 
 let searchData = [];
