@@ -15,19 +15,19 @@ The site contains webcomics, sketches, and other personal content.
     │   ├── _includes/                 # Liquid layouts and partials
     │   └── assets/
     │       ├── css/                   # CSS source
-    │       └── js/                    # JavaScript source
+    │       └── js/                    # JS source
     │           ├── layouts/
     │           ├── pages/
     │           └── utils/
     ├── public/                        # Static files and media
-    ├── scripts/
-    │   └── sync-assets.js             # Media synchronization and WebP conversion
+    ├── scripts/                       # Scripts for local development needs
+    │   └── sync-assets.js               # Media synchronization and WebP conversion on fly
     ├── .eleventy.js                  # Eleventy configuration
-    ├── vite.config.js                # Asset pipeline and build orchestration
+    ├── vite.config.js                # asset bundling, minification, static generation, and cleanup
     ├── package.json
     └── README.md
 
-All JavaScript uses ES modules (ESM) and is processed through Vite.
+The project uses ES modules (ESM) for JavaScript, processed through Vite.
 
 ## Development
 
@@ -35,7 +35,9 @@ All JavaScript uses ES modules (ESM) and is processed through Vite.
 
     npm install
 
-### `npm run dev`
+### Dev Server
+
+    npm run dev
 
 Starts the development server with hot reload for templates, content, CSS, JavaScript, and images.
 
@@ -43,24 +45,24 @@ Starts the development server with hot reload for templates, content, CSS, JavaS
 - Tailwind processes CSS during development.
 - All JavaScript is handled as ES modules by Vite.
 - Eleventy watches site templates and content and serves the site on port `3000`.
-- Eleventy Image generates optimized responsive image variants as images are used.
+- Eleventy Image generates on the fly optimized responsive images for development.
 
-Development does not apply production fingerprinting or production minification to CSS and JavaScript.
+Note: Development does not apply production fingerprinting or production minification to CSS and JavaScript.
 
-### `npm run sync-assets`
+### Syncing Media Files
 
-Synchronizes artwork and other media from the configured source folders into:
+    npm run sync-assets
 
-    public/media/
+Synchronize images, files and other media from the configured source folder into /public/media/ folder.
 
-- Supported images are also converted to WebP.
-- PDFs are linearized for fast web delivery
+- Images are converted to WebP on fly.
+- PDFs are linearized for fast web delivery.
 
-Run this after adding or updating media before a production build.
+### Build
 
-### `npm run build`
+    npm run build
 
-Builds the production site:
+Builds the production site.
 
 - Tailwind processes CSS.
 - CSS is minified with Lightning CSS and fingerprinted.
@@ -69,11 +71,15 @@ Builds the production site:
 - Eleventy generates the site and responsive image variants.
 - Generated HTML is minified, including inline CSS.
 
-### `npm run preview`
+### Build Preview
 
-Runs the production build and serves `_site/` locally on port `3000`.
+    npm run preview
 
-### `npm run lint`
+Builds the site and serves `_site/` locally on port `3000`.
+
+### Lint
+
+    npm run lint
 
 Runs ESLint against the project JavaScript.
 
@@ -81,13 +87,11 @@ Runs ESLint against the project JavaScript.
 
 [Eleventy Image](https://www.11ty.dev/docs/plugins/image/) performs on-the-fly image optimization for images referenced by the site.
 
-Configured widths are `360`, `600`, and `800`, with WebP output. Generated variants retain the original media directory structure.
-
 A symlink is currently used:
 
     src/media -> ../public/media
 
-This is required because Eleventy Image expects image inputs under `src/`, and the image input directory cannot currently be configured for this setup.
+This is required because Eleventy Image expects image inputs under `src/`, and the image input directory cannot currently be configured outside `src/`.
 
 ## Build Flow
 
@@ -137,5 +141,3 @@ This is required because Eleventy Image expects image inputs under `src/`, and t
      git config --global core.symlinks true
      ```
   3. clone the repo.
-
-- `npm run sync-assets` uses qpdf library. install and add to path before running the command.
