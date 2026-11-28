@@ -698,7 +698,7 @@ button {
 
 /* Site name image */
 
-.site-logo {
+.site-icon {
   width: auto;
   height: 75%;
   margin: 10% 0 0 15%;
@@ -751,8 +751,8 @@ button {
   left: 3%;
   z-index: 2;
 
-  width: 35vw;
-  height: 45vw;
+  width: min(35vw, 250px);
+  height: min(35vw, 250px);
 
   color: white;
 
@@ -760,6 +760,8 @@ button {
   font-weight: 400;
   font-size: min(14.8vw, 70px);
   text-align: center;
+
+  cursor: pointer;
 }
 
 .menu-nav .menu-nav__home-tick {
@@ -788,7 +790,7 @@ button {
   list-style: none;
 
   font-family: "Gloria Hallelujah", sans-serif;
-  font-size: min(9vw, 45px);
+  font-size: min(8vw, 45px);
   aspect-ratio: 30 / 9;
 }
 
@@ -820,6 +822,38 @@ button {
   aspect-ratio: 1 / 1;
 
   fill: white !important;
+}
+
+/* ==========================================================================
+     COFFEE CUP MENU
+     ========================================================================== */
+
+.coffee-cup-menu {
+  right: 20px;
+  bottom: 5vh;
+  z-index: 1005;
+
+  width: clamp(100px, 16.5vw, 260px);
+
+  cursor: pointer;
+
+  filter: contrast(1) saturate(0) brightness(1.1); /* contrast(0.99) saturate(0.45) brightness(1.1); */
+  opacity: 0.95; /* 0.95 */
+
+  transition: opacity 0.8s ease;
+}
+
+.coffee-cup-menu img {
+  aspect-ratio: 16 / 15.6;
+
+  transform: rotate(18deg);
+  transition:
+    transform 0.6s,
+    opacity 0.6s;
+}
+
+.coffee-cup-menu:hover > img {
+  transform: rotateZ(0deg) !important;
 }
 
 /* ==========================================================================
@@ -1005,7 +1039,24 @@ button {
 }
 
 /* > 1024px Responsive Row Layout */
-@media (min-width: 1025px) {
+@media (min-width: 1024px) {
+  /* ------------------------------------------------------------------------
+       COFFEE CUP
+       ------------------------------------------------------------------------ */
+
+  .coffee-cup-menu {
+    display: block;
+  }
+
+  .menu-nav .menu-nav__home {
+    top: 0px !important;
+    left: 0px !important;
+  }
+
+  .menu-nav .menu-nav__home-tick {
+    left: 25% !important;
+  }
+
   .site-footer {
     flex-direction: row;
     max-width: 1280px;
@@ -1119,7 +1170,7 @@ button {
     display: none !important;
   }
 
-  .site-logo {
+  .site-icon {
     filter: contrast(0.7); /* contrast(0.7) */
   }
 
@@ -1148,8 +1199,8 @@ button {
     display: none !important;
   }
 
-  .site-logo {
-    filter: invert(0.8); /* 0.6 */
+  .site-icon {
+    filter: invert(1); /* 0.6 */
   }
 
   .mobile-header {

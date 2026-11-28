@@ -3,7 +3,7 @@
    ========================================================= */
 
 .mobile-header,
-.desktop-menu {
+.coffee-cup-menu {
   display: none !important;
 }
 
@@ -212,7 +212,6 @@ ul li p {
 
   background: var(--color-bg-surface);
   border-radius: 999px;
-  filter: saturate(0.8);
 }
 
 .progress-bar span {
@@ -221,7 +220,7 @@ ul li p {
   width: 0%;
   height: 100%;
 
-  background: linear-gradient(90deg, #e8e6db, #bebcae, #878a7f);
+  background: linear-gradient(90deg, #e8e6dd, #bdbcb1, #878a81);
   border-radius: 999px;
 
   transition: width 0.3s ease;

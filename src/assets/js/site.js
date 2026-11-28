@@ -107,6 +107,8 @@ function updateMenuLayout() {
   const menu = document.querySelector(".menu-nav");
 
   if (menu?.checkVisibility()) {
+    if (screen.width >= 1024) return;
+
     if (screen.width / screen.height > 0.64) {
       document
         .querySelectorAll(".menu-nav__socials, .menu-nav__home")
@@ -124,6 +126,43 @@ function updateMenuLayout() {
 }
 updateMenuLayout();
 window.addEventListener("resize", updateMenuLayout, { passive: true });
+
+/* -------------------------------------------------------------------------- */
+/* Scroll & Menu Effects                                                      */
+/* -------------------------------------------------------------------------- */
+
+const COFFEE_CUP_HIDE_THRESHOLD = 0.7;
+const state = {
+  scrollAnimationFrame: null,
+};
+
+// Coffee Cup Menu
+const coffeeCup = document.querySelector(".coffee-cup-menu");
+coffeeCup?.addEventListener("click", () => {
+  toggleReveal(".menu-nav", { originX: 90, originY: 82 });
+  playAnimation(coffeeCup, "animate-soft-touch");
+});
+
+function updateScrollUi() {
+  if (state.scrollAnimationFrame) return;
+
+  state.scrollAnimationFrame = requestAnimationFrame(() => {
+    state.scrollAnimationFrame = null;
+
+    const scrollableHeight =
+      document.documentElement.scrollHeight - window.innerHeight;
+    const scrollProgress =
+      scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
+
+    const coffeeCup = document.querySelector(".coffee-cup-menu");
+    if (coffeeCup) {
+      const shouldHide = scrollProgress > COFFEE_CUP_HIDE_THRESHOLD;
+      coffeeCup.style.opacity = shouldHide ? "0" : "1";
+      coffeeCup.style.pointerEvents = shouldHide ? "none" : "auto";
+    }
+  });
+}
+window.addEventListener("scroll", updateScrollUi, { passive: true });
 
 // Search elements
 const searchBar = document.querySelector(".search");
@@ -465,7 +504,7 @@ document.querySelectorAll("[data-action]").forEach((element) => {
     case "menu-home":
       element.addEventListener("click", () => {
         if (window.location.pathname === "/") {
-          toggleReveal(".menu-nav", { originX: 50, originY: 100 }); // y - 90
+          toggleReveal(".menu-nav");
         } else {
           window.location.href = "/";
         }

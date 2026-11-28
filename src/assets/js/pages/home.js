@@ -31,7 +31,7 @@ const VIDEO_IDS = [
   "eRCSrBXMto0?rel=0",
 ];
 
-const COFFEE_CUP_HIDE_THRESHOLD = 0.7;
+
 
 const ICONS = {
   PLAY: `
@@ -189,29 +189,7 @@ function handleFrogClick() {
   }
 }
 
-/* -------------------------------------------------------------------------- */
-/* Scroll & Menu Effects                                                      */
-/* -------------------------------------------------------------------------- */
 
-function updateScrollUi() {
-  if (state.scrollAnimationFrame) return;
-
-  state.scrollAnimationFrame = requestAnimationFrame(() => {
-    state.scrollAnimationFrame = null;
-
-    const scrollableHeight =
-      document.documentElement.scrollHeight - window.innerHeight;
-    const scrollProgress =
-      scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
-
-    const coffeeCup = document.querySelector(".coffee-cup-menu");
-    if (coffeeCup) {
-      const shouldHide = scrollProgress > COFFEE_CUP_HIDE_THRESHOLD;
-      coffeeCup.style.opacity = shouldHide ? "0" : "1";
-      coffeeCup.style.pointerEvents = shouldHide ? "none" : "auto";
-    }
-  });
-}
 
 function initializeHoverBoxes() {
   if (screen.width < 1024) return;
@@ -405,7 +383,7 @@ function triggerVibration(pattern) {
 
 function bindGlobalEvents() {
   // Navigation / Scroll
-  window.addEventListener("scroll", updateScrollUi, { passive: true });
+
   initializeHoverBoxes();
 
   // Featured Comics
@@ -449,12 +427,7 @@ function bindGlobalEvents() {
       navigateTo(link.href, 500);
     });
 
-  // Coffee Cup Menu
-  const coffeeCup = document.querySelector(".coffee-cup-menu");
-  coffeeCup?.addEventListener("click", () => {
-    toggleReveal(".menu-nav", { originX: 90, originY: 82 });
-    playAnimation(coffeeCup, "animate-soft-touch");
-  });
+  
 }
 
 const heroes = [

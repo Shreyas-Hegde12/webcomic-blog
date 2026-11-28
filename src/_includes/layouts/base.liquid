@@ -314,7 +314,7 @@
         </ul>
 
         <!-- Social icons -->
-        <div class="menu-nav__socials flex justify-center items-center">
+        <div class="menu-nav__socials flex justify-center items-center hide-desktop">
           <a
             aria-label="Instagram"
             class="bubbly-touch flex items-center justify-center"
@@ -353,26 +353,38 @@
       </div>
 
       <!-- Desktop Menu -->
-      <div class="desktop-menu only-desktop">
-        <div class="desktop-menu__inner flex items-center justify-center">
-          <a href="/">
-            <img
-              alt="go to home page"
-              loading="lazy"
-              src="/media/images/profile-pic.webp"
-              class="desktop-menu__home-img w-auto aspect-square"
-            />
-          </a>
+      {% comment %}
+        <div class="desktop-menu hidden">
+          <div class="desktop-menu__inner flex items-center justify-center">
+            <a href="/">
+              <img
+                alt="go to home page"
+                loading="lazy"
+                src="/media/images/profile-pic.webp"
+                class="desktop-menu__home-img w-auto aspect-square"
+              />
+            </a>
 
-          <ul class="desktop-menu__list flex items-center justify-center w-full h-full">
-            <li><a href="/comics/">Comics</a></li>
-            <li><a href="/sketches/">Sketches</a></li>
-            <li><a href="/stories/">Stories</a></li>
-            <li><a href="/news/">News</a></li>
-          </ul>
+            <ul class="desktop-menu__list flex items-center justify-center w-full h-full">
+              <li><a href="/comics/">Comics</a></li>
+              <li><a href="/sketches/">Sketches</a></li>
+              <li><a href="/stories/">Stories</a></li>
+              <li><a href="/news/">News</a></li>
+            </ul>
+          </div>
+
+          <div class="desktop-menu__spacer"></div>
         </div>
+      {% endcomment %}
 
-        <div class="desktop-menu__spacer"></div>
+      <!-- Coffee Cup Menu -->
+      <div class="only-desktop coffee-cup-menu fixed overflow-hidden">
+        <img
+          alt="Click to see Menu"
+          src="/media/images/coffee-cup.webp"
+          class="h-auto w-full"
+          draggable="false"
+        />
       </div>
 
       <img

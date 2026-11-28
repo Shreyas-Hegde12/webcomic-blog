@@ -52,16 +52,6 @@ eleventyExcludeFromCollections: true
   <!-- <p>ShortComix</p> -->
 </a>
 
-<!-- Coffee Cup Menu -->
-<div class="only-desktop coffee-cup-menu fixed overflow-hidden">
-  <img
-    alt="Click to see Menu"
-    src="/media/images/coffee-cup.webp"
-    class="h-auto w-full"
-    draggable="false"
-  />
-</div>
-
 <div id="comics"></div>
 
 <!-- <div class="only-desktop"><br /><br/><br /></div> -->
@@ -449,31 +439,3 @@ eleventyExcludeFromCollections: true
     </div>
   </div>
 </div>
-
-<svg class="svg-filters" aria-hidden="true" focusable="false">
-  <defs>
-    <filter id="squigglevision">
-      <feTurbulence
-        type="fractalNoise"
-        baseFrequency="0.01"
-        numOctaves="3"
-        result="noise"
-      >
-        <animate
-          attributeName="seed"
-          values="0;1;2;3;4"
-          dur="0.4s"
-          repeatCount="indefinite"
-        />
-      </feTurbulence>
-
-      <feDisplacementMap
-        in="SourceGraphic"
-        in2="noise"
-        scale="7"
-        xChannelSelector="R"
-        yChannelSelector="G"
-      />
-    </filter>
-  </defs>
-</svg>
