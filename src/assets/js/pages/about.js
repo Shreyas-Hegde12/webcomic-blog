@@ -848,7 +848,7 @@ function renderCollector() {
   const g = collector.layout.gallery;
   drawBlanket(g);
   drawImage();
-  drawName(g);
+  // drawName(g);
 }
 
 /* ---------- animation loop ---------- */
