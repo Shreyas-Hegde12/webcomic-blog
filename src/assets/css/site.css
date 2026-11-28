@@ -191,7 +191,7 @@ button {
 .content {
   position: relative;
 
-  margin-top: clamp(5px, 13%, 75px); /* clamp(5px, 10%, 75px);  */
+  margin-top: clamp(5px, 8%, 75px); /* 8%, 13%  */
 }
 
 .image-background {
@@ -674,8 +674,12 @@ button {
 
 .mobile-header__name {
   font-family: "Indie Flower", sans-serif;
-  font-size: clamp(10px, 6vw, 30px);
+  font-size: clamp(10px, 5.5vw, 25px);
   font-weight: bold;
+  padding: 0 0 0 20%;
+  filter: url("#squigglevision");
+
+  user-select: none;
 }
 
 .mobile-header__actions {

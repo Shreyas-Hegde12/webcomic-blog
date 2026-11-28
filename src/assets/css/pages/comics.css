@@ -18,7 +18,7 @@
   max-width: 200px;
   border-radius: clamp(10px, 11vw, 45px);
   height: auto;
-  filter: saturate(0.8);
+  filter: saturate(0.75);
 }
 
 .comic-card:hover .comic-thumb,
@@ -45,4 +45,15 @@
   line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+
+@media(min-width: 1024px){
+  .content {
+    width: 60%;
+  }
+  .comic-card {
+    width: 23%;
+
+  }
 }

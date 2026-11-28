@@ -580,7 +580,7 @@ img {
 
   opacity: 0;
   transition: opacity 500ms ease;
-  /* filter: url(#squigglevision2); */
+  filter: url(#squigglevision2);
 }
 
 #throw-canvas.is-visible {
@@ -948,10 +948,10 @@ img {
 
 /* =========================================================
    DESKTOP
-   1025px AND ABOVE
+   1024px AND ABOVE
    ========================================================= */
 
-@media (min-width: 1025px) {
+@media (min-width: 1024px) {
   /* -------------------------------------------------------
      HEADER
      ------------------------------------------------------- */

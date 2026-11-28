@@ -7,9 +7,9 @@
   background-image: none;
 } */
 
-/* .sky-background {
+.sky-background {
   display: none !important;
-} */
+}
 
 /* .mobile-header {
   display: none;
@@ -93,7 +93,7 @@
 .links-blob {
   width: clamp(80px, 35%, 170px);
   height: auto;
-  margin: min(15%, 150px) 0 max(-5%, -20px) 0; /* 25%, 300px top*/
+  margin: min(15%, 150px) 0 max(-5%, -20px) 0; /* 25%, 250px top*/
   aspect-ratio: 1 / 1;
   transform: rotate(-5deg);
 }
@@ -198,7 +198,7 @@
     0 12px 30px rgba(0, 0, 0, 0.1);
 
   font: inherit;
-  font-size: 13px;
+  font-size: clamp(8px, 0.9rem, 18px);
   font-weight: 500;
   line-height: 1.2;
   text-decoration: none;
@@ -327,18 +327,19 @@
      ========================================================================== */
 
 .kiddo-peek {
-  width: 0vw; /* 48.5, 50, 51vw */
+  width: 48vw; /* 48.5, 50, 51vw */
   max-width: 220px;
 
-  aspect-ratio: 16 / 15.6; /* 16 / 15.8 */
-
+  aspect-ratio: 16 / 15.7; /* 16 / 15.8 */
+  /* margin-top: -5%; */
   margin-bottom: 3%; /* 4% */
 
   border-radius: 100%;
 
-  filter: contrast(0.97) brightness(1);
-  opacity: 0.9;
-  transform: translateX(3px); /* empty */
+  filter: contrast(0.99) brightness(1);
+  opacity: 0.95;
+  transform: translateX(3px) rotate(-0deg);
+  /* empty */
 }
 
 /* ==========================================================================
@@ -398,7 +399,7 @@
   height: auto;
   aspect-ratio: 320 / 186;
   overflow: hidden;
-  margin-top: -3%; /* -6, -5, -7 */
+  margin-top: -3%; /* -3, -6, -5, -7 */
 
   /* z-index: 51; */
 }
@@ -417,7 +418,7 @@
   background-repeat: repeat-x;
 
   border-bottom: 22px solid rgb(53, 63, 71);
-  filter: saturate(0.8);
+  filter: saturate(0.75);
 
   will-change: transform;
   transform: translate3d(0, 0, 0);
@@ -901,7 +902,7 @@
 
 .hover-box:hover::after,
 .hover-box .cell {
-  filter: saturate(0.7) url(#squigglevision);
+  filter: saturate(0.6) url(#squigglevision);
 }
 
 .cell:last-child {
@@ -981,7 +982,7 @@
   background-size: contain;
   background-repeat: no-repeat;
 
-  filter: saturate(0.7);
+  filter: saturate(0.6);
 
   pointer-events: none;
 
@@ -1275,12 +1276,12 @@
     max-width: 400px !important;
   }
 
-  .site-logo.squiggle {
+  .site-icon.squiggle {
     position: absolute;
-    top: 4%;
-    left: 2%;
+    top: 5%;
+    left: 3%;
 
-    width: clamp(50px, 5.5vw, 90px);
+    width: clamp(50px, 6vw, 150px);
     height: auto;
     margin: 0;
 
@@ -1294,9 +1295,9 @@
 
   .kiddo-peek {
     width: 16.5vw !important;
-    max-width: 245px !important; /* 252, 257, 260px */
+    max-width: 247px !important; /* 252, 257, 260px */
 
-    margin-top: min(4%, 45px) !important;
+    margin-top: 40px !important;
   }
 
   /* ------------------------------------------------------------------------
@@ -1324,12 +1325,12 @@
 }
 
 @media (prefers-color-scheme: light) {
-  .site-logo.squiggle {
+  .site-icon.squiggle {
     filter: contrast(0.7) url("#squigglevision");
   }
 
   .small-gap {
-    margin-bottom: 2% !important;
+    margin-bottom: 3% !important;
   }
 }
 /* ==========================================================================
@@ -1338,8 +1339,8 @@
 
 @media (prefers-color-scheme: dark) {
   .kiddo-peek {
-    filter: contrast(0.88) brightness(1) !important; /* contrast(0.92) */
-    opacity: 0.9 !important;
+    filter: contrast(0.9) brightness(1) !important; /* contrast 0.88, 0.92 */
+    opacity: 0.99 !important; /* 0.9 */
   }
   .hero-background {
     filter: saturate(0) contrast(0.7) brightness(0.25);
@@ -1349,15 +1350,15 @@
     opacity: 0.95;
   }
 
-  .site-logo.squiggle {
+  .site-icon.squiggle {
     filter: invert(0.8) url("#squigglevision");
   }
 }
 
 @media (prefers-color-scheme: dark) and (min-width: 640px) {
   .kiddo-peek {
-    filter: contrast(0.99) brightness(0.9) !important; /* contrast(0.99) */
-    opacity: 0.9 !important;
+    filter: contrast(0.99) brightness(1) !important; /* brightness 0.9 */
+    opacity: 0.99 !important;
   }
 
   .bottom-fade-overlay {

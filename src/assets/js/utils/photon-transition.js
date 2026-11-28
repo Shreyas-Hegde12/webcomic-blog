@@ -204,7 +204,7 @@ void main() {
 
     float chromaStrength =
         bellCurve *
-        0.065 *
+        0.05 *
         (1.0 - easedProgress * 0.6);
         // bellCurve * 0.025 * (1.0 - easedProgress * 0.6);
 

@@ -19,6 +19,11 @@ const FEATURED_COMICS = [
     image: "021-puppy-tale.webp",
     title: "Puppy Tale",
   },
+  {
+    url: "/comics/draw-my-nose",
+    image: "017-draw-my-nose.webp",
+    title: "Draw My Nose",
+  },
 ];
 
 const FROG_IMAGES = ["/media/images/frog2.webp", "/media/images/frog1.webp"];
@@ -138,7 +143,7 @@ function handleFrogClick() {
 
   if (state.frogTapCount === 0) {
     state.isFrogAnimating = true;
-    triggerVibration([4, 500, 3, 70, 3, 90, 3]); // [4, 80, 3, 100, 2, 70, 2]
+    triggerVibration([4, 80, 4, 100, 4, 90, 4]); // [4, 80, 3, 100, 2, 70, 2]
 
     if (frogImg) {
       frogBtn.classList.add("frog-die");
@@ -149,19 +154,23 @@ function handleFrogClick() {
       frogImg.src = "/media/images/frog1.webp";
 
       if (frogImg) {
-        frogBtn.classList.remove("frog-die");
-        frogBtn.classList.add("animate-fade-in");
+        setTimeout(() => {
+          frogBtn.classList.remove("frog-die");
+          frogBtn.classList.add("animate-fade-in");
+        }, 500);
       }
 
       if (frogText) {
         setTimeout(() => {
           frogText.classList.add("animate-fade-in");
-          frogText.innerText = "You killed me";
+          frogText.innerText = "You used my heart to like"; // You killed me
         }, 800);
       }
 
       state.isFrogAnimating = false;
-      playTears();
+      setTimeout(() => {
+        playTears();
+      }, 0);
     }, 2200);
   } else {
     triggerVibration(3);
@@ -503,7 +512,7 @@ bindGlobalEvents();
       a.className = "radial-bubble";
       a.textContent = label;
       a.href = href;
-      a.style.setProperty("--delay", `${i * 160}ms`); // 85
+      a.style.setProperty("--delay", `${i * 85}ms`); // 85
       a.draggable = false;
       overlay.appendChild(a);
       return a;
@@ -537,7 +546,7 @@ bindGlobalEvents();
       const radius = Math.max(
         0,
         Math.min(
-          Math.max(rect.width, rect.height) / 2 + 32,
+          Math.max(rect.width, rect.height) / 2 + 45, // + 32
           vw * 0.4,
           cx - maxW / 2 - gap,
           vw - cx - maxW / 2 - gap,

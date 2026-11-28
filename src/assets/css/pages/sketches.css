@@ -26,13 +26,12 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  transition:
-    all 1s ease;
+  transition: all 1s ease;
 }
 
 .sketch-viewer.active {
   width: 78vw;
-  max-width: 380px; 
+  max-width: 380px;
 }
 
 .sketch-cover {

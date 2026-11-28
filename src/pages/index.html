@@ -27,9 +27,6 @@ eleventyExcludeFromCollections: true
       class="hero-image w-full h-auto"
       src="/media/images/stickers/shy.webp"
       draggable="false"
-      fetchpriority="high"
-      loading="eager"
-      decoding="async"
       eleventy:ignore
     />
   </div>
@@ -41,7 +38,7 @@ eleventyExcludeFromCollections: true
 </div>
 
 <!-- Top Site Name -->
-<a href="/" aria-label="Go to homepage" class="site-logo squiggle only-desktop">
+<a href="/" aria-label="Go to homepage" class="site-icon squiggle only-desktop">
   <img
     class=""
     src="/media/images/name.webp"
@@ -57,6 +54,8 @@ eleventyExcludeFromCollections: true
 <!-- <div class="only-desktop"><br /><br/><br /></div> -->
 
 <div class="content relative">
+  <div class="only-mobile small-gap"></div>
+
   <!--Kiddo Peek-->
   <img
     alt="Kiddo peeking outside"
@@ -65,7 +64,6 @@ eleventyExcludeFromCollections: true
     draggable="false"
   />
 
-  <div class="only-mobile small-gap"></div>
   <!-- Comics -->
   <div class="featured-comics flex justify-center items-center relative">
     <a
@@ -108,6 +106,9 @@ eleventyExcludeFromCollections: true
       class="animated-car absolute h-auto"
       src="/media/images/car-with-glow.webp"
       draggable="false"
+      fetchpriority="high"
+      loading="eager"
+      decoding="async"
     />
   </div>
 
@@ -355,8 +356,8 @@ eleventyExcludeFromCollections: true
         <p class="frog-text">
           <!-- Thanks for visiting !<br> -->
           <!-- If you enjoyed,<br />Tap the frog to like -->
-          <!-- Tap to leave a like! -->
-          Don't touch the frog!
+          Tap to leave a like!
+          <!-- Don't touch the frog! -->
           <!-- How dare you visit this website ! -->
         </p>
 
@@ -372,7 +373,7 @@ eleventyExcludeFromCollections: true
 
   <!-- More Button -->
   <div
-    class="bg-(--color-bg-surface) more-section-button h-auto justify-center items-center hidden"
+    class="bg-(--color-bg-surface) more-section-button h-auto justify-center items-center hidden hide-tablet hide-desktop"
   >
     <svg
       xmlns="http://www.w3.org/2000/svg"
