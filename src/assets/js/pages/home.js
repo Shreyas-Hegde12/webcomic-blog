@@ -1,3 +1,4 @@
+import { doc } from "prettier";
 import { navigateTo, playAnimation, preloadImage } from "../utils/helpers.js";
 
 import { toggleReveal } from "../utils/liquid-reveal-effect.js";
@@ -35,8 +36,6 @@ const VIDEO_IDS = [
   "TZPtvqgbAHs?si=BdRteomzXNK6PaHq",
   "eRCSrBXMto0?rel=0",
 ];
-
-
 
 const ICONS = {
   PLAY: `
@@ -197,8 +196,6 @@ function handleFrogClick() {
     state.frogTapCount++;
   }
 }
-
-
 
 function initializeHoverBoxes() {
   if (screen.width < 1024) return;
@@ -435,8 +432,6 @@ function bindGlobalEvents() {
       event.preventDefault();
       navigateTo(link.href, 500);
     });
-
-  
 }
 
 const heroes = [
@@ -479,8 +474,12 @@ startFrogImageCycle();
 // });
 
 const animatedCar = document.querySelector(".animated-car");
+const animatedRoad = document.querySelector(".animated-road");
 if (animatedCar) {
   preloadImage(animatedCar.src);
+}
+if (animatedRoad) {
+  preloadImage(animatedRoad.getAttribute("data-bg-url"));
 }
 
 // initializeVideoLazyLoad();
