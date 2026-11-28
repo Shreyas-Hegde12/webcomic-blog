@@ -438,6 +438,8 @@ button {
   left: 0px;
   z-index: 1004;
 
+  gap: 2px;
+
   width: 100%;
   height: clamp(50px, 18vw, 90px);
 
@@ -795,7 +797,7 @@ button {
   list-style: none;
 
   font-family: "Gloria Hallelujah", sans-serif;
-  font-size: min(8vw, 45px);
+  font-size: min(8.3vw, 45px);
   aspect-ratio: 30 / 9;
 }
 
@@ -838,7 +840,7 @@ button {
   bottom: 5vh;
   z-index: 1005;
 
-  width: clamp(100px, 16.5vw, 260px);
+  width: clamp(100px, 16vw, 260px);
 
   cursor: pointer;
 
@@ -985,7 +987,8 @@ button {
 /* Enlarged Social Icons */
 .footer__social-icons {
   display: flex;
-  gap: 1.5em;
+  gap: 0px;
+  /* 1.5em; */
 }
 
 .footer__social-icons a {
@@ -994,6 +997,7 @@ button {
     transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
     opacity 0.2s;
   opacity: 0.7;
+  padding: 0.8rem;
 
   color: var(--color-text-primary);
   font-size: clamp(10px, 3.5vw, 14px);
@@ -1003,8 +1007,8 @@ button {
 }
 
 .footer__social-icons svg {
-  width: 26px;
-  height: 26px;
+  width: 24px;
+  height: 24px;
   fill: var(--color-text-primary);
 }
 

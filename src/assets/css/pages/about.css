@@ -580,7 +580,7 @@ img {
 
   opacity: 0;
   transition: opacity 500ms ease;
-  filter: url(#squigglevision2);
+  /* filter: url(#squigglevision2); */
 }
 
 #throw-canvas.is-visible {

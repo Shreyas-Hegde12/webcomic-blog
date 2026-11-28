@@ -1357,7 +1357,7 @@
 
 @media (prefers-color-scheme: dark) and (min-width: 640px) {
   .kiddo-peek {
-    filter: contrast(0.99) brightness(1) !important; /* brightness 0.9 */
+    filter: contrast(0.99) brightness(0.9) !important; /* brightness 0.9 */
     opacity: 0.99 !important;
   }
 
