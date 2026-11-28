@@ -1041,8 +1041,6 @@ button {
   z-index: -1;
 
   transform: translateY(-20%); /* empty*/
-
-  filter: saturate(0) contrast(1.03);
 }
 
 .settings-emoji {
