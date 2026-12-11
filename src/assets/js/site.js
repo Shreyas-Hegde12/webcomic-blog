@@ -173,7 +173,7 @@ const searchBackground = document.querySelector(".search-background");
 function openSearch() {
   document.body.classList.add("no-scroll");
 
-  toggleReveal(".search", { originX: 50, originY: 50, speed: 1 });
+  toggleReveal(".search", { originX: 50, originY: 50, speed: 0.5 });
 
   searchResults.style.display = "flex";
 
@@ -188,7 +188,7 @@ function openSearch() {
 function closeSearch() {
   document.body.classList.remove("no-scroll");
 
-  closeReveal(".search", { originX: 50, originY: 50, speed: 1 });
+  closeReveal(".search", { originX: 50, originY: 50, speed: 0.5 });
 
   searchResults.style.display = "none";
 

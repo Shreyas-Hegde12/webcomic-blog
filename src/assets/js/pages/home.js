@@ -142,7 +142,7 @@ function handleFrogClick() {
 
   if (state.frogTapCount === 0) {
     state.isFrogAnimating = true;
-    triggerVibration([4, 80, 4, 100, 4, 90, 4]); // [4, 80, 3, 100, 2, 70, 2]
+    triggerVibration([4, 500, 4]); // [4, 80, 4, 100, 4, 90, 4], [4, 80, 3, 100, 2, 70, 2]
 
     if (frogImg) {
       frogBtn.classList.add("frog-die");

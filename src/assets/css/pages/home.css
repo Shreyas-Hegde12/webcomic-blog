@@ -7,9 +7,9 @@
   background-image: none;
 } */
 
-.sky-background {
+/* .sky-background {
   display: none !important;
-}
+} */
 
 /* .mobile-header {
   display: none;
@@ -18,6 +18,13 @@
 .content {
   z-index: 2;
 } */
+
+.mobile-header__icon.site-icon {
+  display: block !important;
+}
+.mobile-header__name {
+  display: none !important;
+}
 
 .small-gap {
   width: 100%;
@@ -93,7 +100,7 @@
 .links-blob {
   width: clamp(80px, 35%, 170px);
   height: auto;
-  margin: min(15%, 150px) 0 max(-5%, -20px) 0; /* 25%, 250px top*/
+  margin: min(25%, 250px) 0 max(-5%, -20px) 0; /* 15%, 150px top*/
   aspect-ratio: 1 / 1;
   transform: rotate(-5deg);
 }
@@ -327,18 +334,18 @@
      ========================================================================== */
 
 .kiddo-peek {
-  width: 48vw; /* 48.5, 50, 51vw */
+  width: 47.5vw; /* 48, 48.5, 50vw */
   max-width: 220px;
 
-  aspect-ratio: 16 / 15.7; /* 16 / 15.8 */
+  aspect-ratio: 16 / 15.3; /*  16 / 15.7 , 16 / 15.8 */
   /* margin-top: -5%; */
   margin-bottom: 3%; /* 4% */
 
   border-radius: 100%;
 
-  filter: contrast(0.99) brightness(1);
+  filter: contrast(0.99) brightness(1); /* contrast(0.9) */
   opacity: 0.95;
-  transform: translateX(3px) rotate(-0deg);
+  transform: translateX(3px);
   /* empty */
 }
 
@@ -900,8 +907,8 @@
   font-size: min(4vw, 18px);
 }
 
-.hover-box:hover::after,
-.hover-box .cell {
+.hover-box:hover::after
+/* , .hover-box .cell */ {
   filter: saturate(0.6) url(#squigglevision);
 }
 
@@ -974,7 +981,7 @@
   z-index: 100;
 
   width: auto;
-  height: min(80%, 90px);
+  height: min(80%, 95px);
   aspect-ratio: 1 / 1;
 
   background-image: var(--img);
@@ -1042,7 +1049,7 @@
   .kiddo-peek {
     width: 30vw !important;
     max-width: 220px !important; /* 250px */
-    aspect-ratio: 16 / 15.5 !important; /* 16 / 15.8  */
+    aspect-ratio: 16 / 15.5 !important; /* 16 / 15.5 , 16 / 15.8  */
 
     margin-bottom: min(3%, 20px); /* 25px */
 
@@ -1295,7 +1302,7 @@
 
   .kiddo-peek {
     width: 16.5vw !important;
-    max-width: 247px !important; /* 252, 257, 260px */
+    max-width: 247px !important; /* 252, 257px */
 
     margin-top: 40px !important;
   }
@@ -1340,7 +1347,7 @@
 @media (prefers-color-scheme: dark) {
   .kiddo-peek {
     filter: contrast(0.9) brightness(1) !important; /* contrast 0.88, 0.92 */
-    opacity: 0.99 !important; /* 0.9 */
+    opacity: 0.9 !important; /* 0.99 */
   }
   .hero-background {
     filter: saturate(0) contrast(0.7) brightness(0.25);
@@ -1357,8 +1364,8 @@
 
 @media (prefers-color-scheme: dark) and (min-width: 640px) {
   .kiddo-peek {
-    filter: contrast(0.99) brightness(0.9) !important; /* brightness 0.9 */
-    opacity: 0.99 !important;
+    filter: contrast(0.99) brightness(0.9) !important;
+    opacity: 0.9 !important; /* 0.99 */
   }
 
   .bottom-fade-overlay {

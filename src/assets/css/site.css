@@ -708,7 +708,7 @@ button {
 .site-icon {
   width: auto;
   height: 75%;
-  margin: 10% 0 0 15%;
+  margin: 10% 0 0 10%; /* 10% 0 0 15%; */
 }
 
 /* ==========================================================================
@@ -1063,6 +1063,7 @@ button {
   }
 
   .menu-nav .menu-nav__home-tick {
+    top: 4% !important;
     left: 25% !important;
   }
 

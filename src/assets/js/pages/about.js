@@ -601,7 +601,7 @@ Promise.all(
           rect.top + rect.height / 2,
         );
 
-        const dur = isMobile() ? 1700 : 1600;
+        const dur = isMobile() ? 1700: 1600; // 1700 : 1600;
 
         requestAnimationFrame(() => {
           photon.setDuration(dur); // 1300

@@ -156,8 +156,8 @@ void main() {
 
     float ringWidth =
         0.24 +
-        0.15 * (1.0 - easedProgress);
-      // 0.12 + 0.08 * (1.0 - easedProgress);
+        0.38 * (1.0 - easedProgress);
+      // 0.24 + 0.45, 0.24 + 0.15, 0.12 + 0.08
 
     float ringOuter = radius;
 
@@ -186,7 +186,7 @@ void main() {
         bellCurve *
         0.18 *
         (1.0 - easedProgress * 0.7);
-      // bellCurve * 0.06 * (1.0 - easedProgress * 0.7);
+      // 0.25, 0.18, 0.06
 
 
     vec2 distortDir =
@@ -204,9 +204,9 @@ void main() {
 
     float chromaStrength =
         bellCurve *
-        0.05 *
+        0.03 *
         (1.0 - easedProgress * 0.6);
-        // bellCurve * 0.025 * (1.0 - easedProgress * 0.6);
+        // 0.04, 0.05, 0.025
 
 
     vec2 offsetR =
