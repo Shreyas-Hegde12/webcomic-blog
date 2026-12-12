@@ -7,9 +7,9 @@
   background-image: none;
 } */
 
-.sky-background {
+/* .sky-background {
   display: none !important;
-}
+} */
 
 /* .mobile-header {
   display: none;
@@ -22,7 +22,7 @@
 .small-gap {
   width: 100%;
   height: 1px;
-  margin-bottom: 4%;
+  margin-bottom: 2%; /* 4% */
   transition: all 1s ease;
 }
 
@@ -99,7 +99,7 @@
 }
 
 .links-blob img {
-  filter: url(#squigglevision) saturate(0);
+  filter: var(--squiggle) saturate(0);
   user-select: none;
 }
 
@@ -116,7 +116,7 @@
 
   text-wrap: wrap;
   font-family: "Acme", sans-serif;
-  font-size: min(8vw, 70px); /* 10vw, 80px */
+  font-size: min(8vw, 45px); /* 10vw, 80px */
   color: var(--color-text-primary);
   opacity: 0;
 
@@ -138,7 +138,7 @@
 
   white-space: pre;
   font-family: "Acme", sans-serif;
-  font-size: min(7.5vw, 70px); /* 10vw, 80px */
+  font-size: min(7.5vw, 40px); /* 10vw, 80px */
   color: var(--color-text-primary);
   opacity: 0;
 
@@ -204,7 +204,7 @@
   text-decoration: none;
   white-space: nowrap;
 
-  filter: url(#squigglevision);
+  filter: var(--squiggle);
 
   opacity: 0;
   visibility: hidden;
@@ -434,9 +434,9 @@
   bottom: 20%;
   left: 0;
 
-  transform: translate(15%, 15.8%); /* 13 */
+  transform: translate(24%, 15.8%); /* 24, 15, 13 */
 
-  animation: moving-car 3.7s ease 0s infinite normal none running;
+  animation: moving-car 3.7s ease 0.5s infinite normal none running;
 }
 
 /* ==========================================================================
@@ -741,7 +741,7 @@
 .frog-pic {
   bottom: -10px;
   aspect-ratio: 17 / 16.2;
-  filter: saturate(0);
+  filter: saturate(0) contrast(1.2); /* contrast 1 */
 }
 
 #rainbowTears {
@@ -902,7 +902,7 @@
 
 .hover-box:hover::after,
 .hover-box .cell {
-  filter: saturate(0.6) url(#squigglevision);
+  filter: saturate(0.6) var(--squiggle);
 }
 
 .cell:last-child {
@@ -995,7 +995,7 @@
 }
 
 .hover-box:hover::after {
-  transform: translate(var(--x, 26%), var(--y, 10%)) scale(var(--s, 1));
+  transform: translate(var(--x, 22%), var(--y, 10%)) scale(var(--s, 1)); /* --x 26% */
   opacity: 1;
 }
 
@@ -1330,9 +1330,15 @@
   }
 
   .small-gap {
+    margin-bottom: 0px !important; /* 3% */
+  }
+}
+@media (prefers-color-scheme: light) and (min-width: 640px) {
+  .small-gap {
     margin-bottom: 3% !important;
   }
 }
+
 /* ==========================================================================
      DARK MODE
      ========================================================================== */
@@ -1356,6 +1362,10 @@
 }
 
 @media (prefers-color-scheme: dark) and (min-width: 640px) {
+  .small-gap {
+    margin-bottom: 4% !important;
+  }
+
   .kiddo-peek {
     filter: contrast(0.99) brightness(0.9) !important;
     opacity: 0.99 !important; /* 0.9 */
@@ -1398,15 +1408,15 @@
 
 @keyframes moving-car {
   0% {
-    transform: translate(22%, 15.5%); /* 22 */
+    transform: translate(24%, 15.5%); /* 24, 22, 22 */
   }
 
   50% {
-    transform: translate(13%, 16%); /* 15 */
+    transform: translate(15%, 16%); /* 15, 13, 15 */
   }
 
   100% {
-    transform: translate(22%, 15.5%); /* 22 */
+    transform: translate(24%, 15.5%); /* 24, 22, 22 */
   }
 }
 

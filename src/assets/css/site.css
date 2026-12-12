@@ -84,6 +84,8 @@
 
 :root {
   color-scheme: light dark;
+
+  --squiggle: url(#squigglevision);
 }
 
 ::placeholder {
@@ -191,7 +193,7 @@ button {
 .content {
   position: relative;
 
-  margin-top: clamp(5px, 8%, 75px); /* 8%, 13%  */
+  margin-top: clamp(5px, 13%, 75px); /* 8%, 13%  */
 }
 
 .image-background {
@@ -321,6 +323,10 @@ button {
 
 .animate-soft-touch {
   animation: soft-touch 1.2s 1;
+}
+
+.animate-touch {
+  animation: squishy-touch 1.2s 1;
 }
 
 .animate-bubbly-touch {
@@ -708,7 +714,7 @@ button {
 .site-icon {
   width: auto;
   height: 75%;
-  margin: 10% 0 0 15%;
+  margin: 15% 0 0 10%; /* 10 0 0 15 */
 }
 
 /* ==========================================================================
@@ -797,7 +803,7 @@ button {
   list-style: none;
 
   font-family: "Gloria Hallelujah", sans-serif;
-  font-size: min(8.3vw, 45px);
+  font-size: min(8.1vw, 45px); /* 8.3 */
   aspect-ratio: 30 / 9;
 }
 
@@ -1101,7 +1107,7 @@ button {
   left: 0;
   z-index: -1;
 
-  transform: translateY(-20%); /* empty*/
+  transform: translateY(-35%); /* -20, empty*/
 }
 
 .settings-emoji {
@@ -1142,10 +1148,10 @@ button {
   }
 
   .menu-nav ul li {
-    font-size: min(3vw, 45px);
+    font-size: min(3vw, 41px); /* 45px */
   }
   .settings-emoji {
-    width: min(6.5vw, 90px);
+    width: min(6.5vw, 80px); /* 90px */
   }
 }
 @media (min-width: 768px) {
@@ -1243,49 +1249,49 @@ button {
 
 @keyframes soft-touch {
   13% {
-    transform: scale(0.9);
+    scale: 0.9;
   }
   40% {
-    transform: scale(1.06);
+    scale: 1.06;
   }
   70% {
-    transform: scale(1);
+    scale: 1;
   }
 }
 
 @keyframes squishy-touch {
   13% {
-    transform: scale(0.7);
+    scale: 0.7;
   }
   40% {
-    transform: scale(1.04);
+    scale: 1.04;
   }
   70% {
-    transform: scale(1);
+    scale: 1;
   }
 }
 
 @keyframes bubbly-touch {
   16% {
-    transform: scale(1.18);
+    scale: 1.18;
   }
   40% {
-    transform: scale(0.9);
+    scale: 0.9;
   }
   70% {
-    transform: scale(1.07);
+    scale: 1.07;
   }
 }
 
 @keyframes bubbly-touch-weak {
   18% {
-    transform: scale(1.1);
+    scale: 1.1;
   }
   45% {
-    transform: scale(0.92);
+    scale: 0.92;
   }
   80% {
-    transform: scale(1.03);
+    scale: 1.03;
   }
 }
 
@@ -1310,6 +1316,10 @@ button {
 /* Firefox rendering issues */
 
 @-moz-document url-prefix() {
+  :root {
+    --squiggle: ;
+  }
+
   body {
     background-image: none !important;
   }
@@ -1317,5 +1327,6 @@ button {
   .search-background.active {
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
+    background: color-mix(in srgb, var(--color-bg-surface) 40%, transparent);
   }
 }

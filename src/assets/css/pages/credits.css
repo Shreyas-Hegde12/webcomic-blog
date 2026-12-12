@@ -3,7 +3,7 @@
    ========================================================================== */
 
 .content {
-  width: 95%;
+  width: 92%;
   max-width: 800px;
   font-family: "Open Sans", sans-serif;
 }
@@ -50,7 +50,6 @@
   margin-bottom: clamp(16px, 8vw, 64px);
   padding: 0 clamp(12px, 2vw, 20px);
   text-align: left;
-  width: 95%;
 }
 
 .credits-title {
@@ -91,12 +90,12 @@
 .src-card:hover {
   background-color: color-mix(
     in srgb,
-    var(--color-bg-surface) 70%,
+    var(--color-bg-surface-two) 40%,
     transparent
   );
   transform: translateY(-2px);
-  box-shadow: 0 10px 20px -10px
-    color-mix(in srgb, var(--color-bg-surface-two) 40%, transparent);
+  /* box-shadow: 0 10px 20px -10px
+    color-mix(in srgb, var(--color-bg-surface-two) 40%, transparent); */
 }
 
 .credit-info {
@@ -111,7 +110,7 @@
 .credit-info p {
   margin: 0;
   font-size: clamp(0.85rem, 2.8vw, 1.05rem);
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--color-text-primary);
 }
 
@@ -120,7 +119,7 @@
   padding-top: 2px;
   font-size: clamp(0.7rem, 2vw, 0.85rem) !important;
   opacity: 0.75;
-  line-height: 1.4;
+  line-height: 1.5;
   color: var(--color-text-muted);
 }
 

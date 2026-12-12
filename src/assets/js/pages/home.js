@@ -79,7 +79,7 @@ function initializeFeaturedComics() {
   const comicElements = document.querySelectorAll(".featured-comic");
   if (comicElements.length < 2) return;
 
-  const firstIndex = Math.floor(Math.random() * FEATURED_COMICS.length);
+  const firstIndex = 0; // Math.floor(Math.random() * FEATURED_COMICS.length);
   const secondIndex = (firstIndex + 1) % FEATURED_COMICS.length;
 
   [firstIndex, secondIndex].forEach((comicIndex, position) => {
@@ -510,6 +510,14 @@ bindGlobalEvents();
       a.className = "radial-bubble";
       a.textContent = label;
       a.href = href;
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        playAnimation(a, "animate-soft-touch");
+        if (navigator.vibrate) {
+          navigator.vibrate(10);
+        }
+        navigateTo(href, 500);
+      });
       a.style.setProperty("--delay", `${i * 85}ms`); // 85
       a.draggable = false;
       overlay.appendChild(a);

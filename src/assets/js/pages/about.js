@@ -6,7 +6,7 @@ import { navigateTo } from "../utils/helpers.js";
    ======================================================= */
 
 const gallery = document.querySelector("#gallery");
-const touchArea = document.querySelector(".touch-area"); // gallery;
+const touchArea = gallery; // document.querySelector(".touch-area"); // gallery;
 const dynamicText = document.querySelector("#dynamic-text");
 const stickersContainer = document.querySelector("#stickers-container");
 const ropeContainer = document.querySelector(".rope-animation-container");
@@ -982,8 +982,8 @@ function throwCollector() {
   const b = collector.layout.button;
 
   const ratio = image.naturalWidth / image.naturalHeight;
-  const maxWidth = g.width * 0.58;
-  const maxHeight = g.height * 0.62;
+  const maxWidth = g.width * 0.65; /* 0.58 */
+  const maxHeight = g.height * 0.68; /* 0.62 */
 
   let width = maxWidth;
   let height = width / ratio;

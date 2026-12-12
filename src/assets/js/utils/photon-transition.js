@@ -156,7 +156,7 @@ void main() {
 
     float ringWidth =
         0.24 +
-        0.35 * (1.0 - easedProgress);
+        0.45 * (1.0 - easedProgress);
       // 0.24 + 0.45, 0.24 + 0.15, 0.12 + 0.08
 
     float ringOuter = radius;
@@ -184,7 +184,7 @@ void main() {
 
     float distortAmount =
         bellCurve *
-        0.2 *
+        0.25 *
         (1.0 - easedProgress * 0.7);
       // 0.25, 0.18, 0.06
 
@@ -204,7 +204,7 @@ void main() {
 
     float chromaStrength =
         bellCurve *
-        0.03 *
+        0.05 *
         (1.0 - easedProgress * 0.6);
         // 0.04, 0.05, 0.025
 

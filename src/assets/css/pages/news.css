@@ -91,11 +91,11 @@
   flex-direction: column;
   align-items: center;
 
-  padding-top: 100px;
+  padding-top: clamp(10px, 16vh, 160px);
 }
 
 .news-hero {
-  width: min(70%, 360px);
+  width: min(67%, 345px);
   height: auto;
   aspect-ratio: 1;
 }
@@ -106,7 +106,7 @@
   width: 95%;
   max-width: 750px;
   position: relative;
-  margin-top: min(10%, 10vh); /* empty */
+  margin-top: min(2%, 2vh); /* 10% 10vh , empty */
 
   display: flex;
   flex-direction: column;
@@ -295,5 +295,9 @@
   }
   .news-back-button {
     width: 60px !important; /* empty */
+  }
+
+  .news-content {
+    padding-top: clamp(10px, 16vh, 100px) !important;
   }
 }
