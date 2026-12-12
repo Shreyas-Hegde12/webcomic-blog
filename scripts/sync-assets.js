@@ -1,29 +1,31 @@
 /*
- * SYNC SOURCE FOLDER -> DESTINATION FOLDER (with png/jpg/jpeg/gif to .webp conversion of source folder images on fly)
+- SYNC SOURCE FOLDER -> DESTINATION FOLDER (with png/jpg/jpeg/gif to .webp conversion of source folder images on fly)
  *
- * Destination is an exact mirror of Source.
+- - Destination is an exact mirror of Source.
  *
- * Rules:
- * - New source file        -> COPY
- * - Changed source file    -> REPLACE
- * - Unchanged source      -> SKIP
- * - Unpublished comic      -> SKIP & PRUNE from destination
- * - Deleted source file   -> DELETE from destination
- * - Deleted source dir    -> DELETE from destination
+- - Rules:
+-   - New source file        -> COPY / PROCESS
+-   - Changed source file    -> REPLACE
+-   - Unchanged source      -> SKIP
+-   - Unpublished comic      -> SKIP & PRUNE from destination
+-   - Deleted source file    -> DELETE from destination
+-   - Deleted source dir     -> DELETE from destination
  *
- * Images:
- * JPG / JPEG / PNG -> WebP
- * Width max: 800px (comics) / 600px (others)
- * WebP quality: 85
+- - Images:
+-   - JPG / JPEG / PNG / GIF -> WebP
+-   - Width max: 800px (comics/comic) / 600px (others)
+-   - WebP quality: 85
  *
- * SEO naming:
- * comics/1.jpg       -> comics/001_life_with_cats.webp
- * thumbnails/1.jpg   -> thumbnails/001_life_with_cats.webp
+- - SEO naming:
+-   - comics/1.jpg       -> comics/001-life-with-cats.webp
+-   - thumbnails/1.jpg   -> thumbnails/001-life-with-cats.webp
  *
- * PDFs:
- * PDF -> Linearized PDF (via qpdf on the fly)
+- - PDFs:
+-   - PDF -> Linearized PDF (via qpdf on the fly, or copied as-is if qpdf is unavailable)
  *
- * The synchronization uses CONTENT comparison rather than filesystem modification metadata
+- - Change detection:
+-   - Uses manifest at _site/assets/.sync-assets/manifest.json when valid
+-   - Falls back to content/existence checks when manifest is missing or invalid
  */
 
 import "dotenv/config";
@@ -45,14 +47,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const SRC_DIR = process.env.SRC_DIR;
-const DEST_DIR = process.env.DEST_DIR;
+const DEST_DIR = "./public/media/";
+const MANIFEST_PATH = path.resolve("_site/assets/.sync-assets/manifest.json");
 
 if (!SRC_DIR) {
-  throw new Error("SRC_DIR is not configured");
-}
-
-if (!DEST_DIR) {
-  throw new Error("DEST_DIR is not configured");
+  console.error("[ERROR] SRC_DIR is not set in environment.");
+  process.exit(1);
 }
 
 const ENABLE_SEO_RENAMING = true;
@@ -66,6 +66,9 @@ const IMAGE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".gif"];
 const WEBP_OPTIONS = {
   quality: 85,
 };
+
+const MAX_WIDTH_COMIC = 800;
+const MAX_WIDTH_DEFAULT = 600;
 
 // ============================================================
 // LOAD COMIC DATA
@@ -101,9 +104,33 @@ function isGif(fileName) {
   return path.extname(fileName).toLowerCase() === ".gif";
 }
 
+function normalizeRelPath(filePath) {
+  return filePath.split(path.sep).join("/");
+}
+
+function getImageMaxWidth(currentSrcDir) {
+  const parentFolder = path.basename(currentSrcDir);
+  return parentFolder === "comics" || parentFolder === "comic"
+    ? MAX_WIDTH_COMIC
+    : MAX_WIDTH_DEFAULT;
+}
+
+function getProcessorId(fileName, currentSrcDir, qpdfAvailable) {
+  if (isImage(fileName)) {
+    const maxWidth = getImageMaxWidth(currentSrcDir);
+    return `sharp-webp:q=${WEBP_OPTIONS.quality}:w=${maxWidth}`;
+  }
+
+  if (isPdf(fileName)) {
+    return qpdfAvailable ? "qpdf-linearize:v1" : "pdf-copy-raw:v1";
+  }
+
+  return "file-copy:v1";
+}
+
 /**
- * Checks whether a file corresponds to a published comic.
- * Non-comic files or comics without `"published": false` return true.
+- Checks whether a file corresponds to a published comic.
+- Non-comic files or comics without `"published": false` return true.
  */
 function isComicPublished(fileName, currentDir) {
   const parentFolder = path.basename(currentDir);
@@ -122,7 +149,6 @@ function isComicPublished(fileName, currentDir) {
     (c) => parseInt(String(c.number), 10) === comicNo,
   );
 
-  // If entry is explicitly marked as unpublished, return false
   if (comicInfo && comicInfo.published === false) {
     return false;
   }
@@ -131,10 +157,7 @@ function isComicPublished(fileName, currentDir) {
 }
 
 /**
- * Get the SEO base filename for an image.
- *
- * Example:
- * 1.jpg -> 001_life_with_cats
+- Get the SEO base filename for an image.
  */
 function getSeoFileName(originalName, currentDir) {
   if (!ENABLE_SEO_RENAMING) {
@@ -205,13 +228,135 @@ function hashFile(filePath) {
 }
 
 // ============================================================
+// QPDF AVAILABILITY CHECK
+// ============================================================
+
+async function checkQpdfAvailable() {
+  try {
+    await execFileAsync("qpdf", ["--version"]);
+    return true;
+  } catch {
+    console.warn(
+      "[WARN] qpdf is not available. PDFs will be copied without linearization.",
+    );
+    return false;
+  }
+}
+
+// ============================================================
+// MANIFEST LOAD & ATOMIC SAVE
+// ============================================================
+
+function loadManifest(manifestPath) {
+  if (!fs.existsSync(manifestPath)) {
+    return { entries: {}, hasValidManifest: false };
+  }
+
+  try {
+    const raw = fs.readFileSync(manifestPath, "utf-8");
+    const parsed = JSON.parse(raw);
+
+    if (
+      !parsed ||
+      typeof parsed !== "object" ||
+      !parsed.files ||
+      typeof parsed.files !== "object"
+    ) {
+      console.warn(
+        `[WARN] Manifest at ${manifestPath} is invalid. Falling back to default comparison.`,
+      );
+      return { entries: {}, hasValidManifest: false };
+    }
+
+    return { entries: parsed.files, hasValidManifest: true };
+  } catch (err) {
+    console.warn(
+      `[WARN] Failed to parse manifest at ${manifestPath} (${err.message}). Falling back to default comparison.`,
+    );
+    return { entries: {}, hasValidManifest: false };
+  }
+}
+
+function writeManifestAtomic(manifestPath, filesMap) {
+  const dir = path.dirname(manifestPath);
+  fs.mkdirSync(dir, { recursive: true });
+
+  const tempPath = `${manifestPath}.tmp.${process.pid}`;
+  const payload = JSON.stringify(
+    {
+      version: 1,
+      updatedAt: new Date().toISOString(),
+      files: filesMap,
+    },
+    null,
+    2,
+  );
+
+  try {
+    fs.writeFileSync(tempPath, payload, "utf-8");
+    fs.renameSync(tempPath, manifestPath);
+  } catch (err) {
+    if (fs.existsSync(tempPath)) {
+      fs.rmSync(tempPath, { force: true });
+    }
+    throw err;
+  }
+}
+
+// ============================================================
 // IMAGE SYNC
 // ============================================================
 
-async function syncImage(srcPath, destPath, currentSrcDir) {
-  const parentFolder = path.basename(currentSrcDir);
-  const maxWidth =
-    parentFolder === "comics" || parentFolder === "comic" ? 800 : 600;
+async function writeImageToDest(srcPath, destPath, currentSrcDir) {
+  const maxWidth = getImageMaxWidth(currentSrcDir);
+
+  const outputBuffer = await sharp(srcPath, {
+    animated: isGif(srcPath),
+  })
+    .resize({
+      width: maxWidth,
+      withoutEnlargement: true,
+    })
+    .webp(WEBP_OPTIONS)
+    .toBuffer();
+
+  fs.mkdirSync(path.dirname(destPath), { recursive: true });
+  fs.writeFileSync(destPath, outputBuffer);
+  return outputBuffer;
+}
+
+async function syncImageWithManifest(
+  srcPath,
+  destPath,
+  currentSrcDir,
+  prevEntry,
+  sourceHash,
+  processorId,
+) {
+  const destExists = fs.existsSync(destPath);
+  const canSkip =
+    prevEntry &&
+    prevEntry.sourceHash === sourceHash &&
+    prevEntry.processor === processorId &&
+    destExists;
+
+  if (canSkip) {
+    console.log(`SKIP (Image)   ${srcPath}`);
+    return;
+  }
+
+  const actionLabel = !destExists
+    ? "ADD IMAGE"
+    : prevEntry && prevEntry.processor !== processorId
+      ? "REPROCESS IMAGE"
+      : "UPDATE IMAGE";
+
+  console.log(`${actionLabel.padEnd(15)} ${srcPath} -> ${destPath}`);
+  await writeImageToDest(srcPath, destPath, currentSrcDir);
+}
+
+async function syncImageFallback(srcPath, destPath, currentSrcDir) {
+  const maxWidth = getImageMaxWidth(currentSrcDir);
 
   const outputBuffer = await sharp(srcPath, {
     animated: isGif(srcPath),
@@ -225,11 +370,7 @@ async function syncImage(srcPath, destPath, currentSrcDir) {
 
   if (!fs.existsSync(destPath)) {
     console.log(`ADD IMAGE       ${srcPath} -> ${destPath}`);
-
-    fs.mkdirSync(path.dirname(destPath), {
-      recursive: true,
-    });
-
+    fs.mkdirSync(path.dirname(destPath), { recursive: true });
     fs.writeFileSync(destPath, outputBuffer);
     return;
   }
@@ -248,62 +389,95 @@ async function syncImage(srcPath, destPath, currentSrcDir) {
 }
 
 // ============================================================
-// PDF SYNC (LINEARIZATION)
+// PDF SYNC
 // ============================================================
 
-async function syncPdf(srcPath, destPath) {
-  // Use a temporary output file for qpdf linearize operation
-  const tempOutputPath = `${destPath}.tmp`;
+async function writePdfToDest(srcPath, destPath, qpdfAvailable, isUpdate) {
+  fs.mkdirSync(path.dirname(destPath), { recursive: true });
+
+  if (!qpdfAvailable) {
+    const label = isUpdate ? "UPDATE PDF" : "ADD PDF";
+    console.log(`${label.padEnd(15)} ${srcPath} -> ${destPath} (raw copy)`);
+    fs.copyFileSync(srcPath, destPath);
+    return;
+  }
+
+  const tempOutputPath = `${destPath}.tmp.${process.pid}`;
 
   try {
-    // Run qpdf to linearize the PDF for fast web viewing
     await execFileAsync("qpdf", ["--linearize", srcPath, tempOutputPath]);
-
-    const outputBuffer = fs.readFileSync(tempOutputPath);
-
-    if (!fs.existsSync(destPath)) {
-      console.log(`ADD PDF        ${srcPath} -> ${destPath}`);
-      fs.mkdirSync(path.dirname(destPath), { recursive: true });
-      fs.renameSync(tempOutputPath, destPath);
-      return;
-    }
-
-    const existingBuffer = fs.readFileSync(destPath);
-    const sourceOutputHash = hashBuffer(outputBuffer);
-    const destHash = hashBuffer(existingBuffer);
-
-    if (sourceOutputHash === destHash) {
-      console.log(`SKIP (PDF)     ${srcPath}`);
-      fs.rmSync(tempOutputPath, { force: true });
-      return;
-    }
-
-    console.log(`UPDATE PDF      ${srcPath} -> ${destPath}`);
+    const label = isUpdate ? "UPDATE PDF" : "ADD PDF";
+    console.log(`${label.padEnd(15)} ${srcPath} -> ${destPath}`);
     fs.renameSync(tempOutputPath, destPath);
   } catch (err) {
-    // Clean up temp file if it exists
     if (fs.existsSync(tempOutputPath)) {
       fs.rmSync(tempOutputPath, { force: true });
     }
-    // Pass the original error as the cause
     throw new Error(`Failed to linearize PDF (${srcPath}): ${err.message}`, {
       cause: err,
     });
   }
 }
 
+async function syncPdfWithManifest(
+  srcPath,
+  destPath,
+  prevEntry,
+  sourceHash,
+  processorId,
+  qpdfAvailable,
+) {
+  const destExists = fs.existsSync(destPath);
+  const hashMatches = prevEntry && prevEntry.sourceHash === sourceHash;
+  const processorMatches = prevEntry && prevEntry.processor === processorId;
+
+  if (hashMatches && processorMatches && destExists) {
+    console.log(`SKIP (PDF)     ${srcPath}`);
+    return;
+  }
+
+  const isUpdate = destExists;
+  await writePdfToDest(srcPath, destPath, qpdfAvailable, isUpdate);
+}
+
+async function syncPdfFallback(srcPath, destPath, qpdfAvailable) {
+  const isUpdate = fs.existsSync(destPath);
+  await writePdfToDest(srcPath, destPath, qpdfAvailable, isUpdate);
+}
+
 // ============================================================
 // NORMAL FILE SYNC
 // ============================================================
 
-async function syncFile(srcPath, destPath) {
+async function syncFileWithManifest(
+  srcPath,
+  destPath,
+  prevEntry,
+  sourceHash,
+  processorId,
+) {
+  const destExists = fs.existsSync(destPath);
+  const canSkip =
+    prevEntry &&
+    prevEntry.sourceHash === sourceHash &&
+    prevEntry.processor === processorId &&
+    destExists;
+
+  if (canSkip) {
+    console.log(`SKIP (File)    ${srcPath}`);
+    return;
+  }
+
+  const label = destExists ? "UPDATE FILE" : "ADD FILE";
+  console.log(`${label.padEnd(15)} ${srcPath} -> ${destPath}`);
+  fs.mkdirSync(path.dirname(destPath), { recursive: true });
+  fs.copyFileSync(srcPath, destPath);
+}
+
+async function syncFileFallback(srcPath, destPath) {
   if (!fs.existsSync(destPath)) {
     console.log(`ADD FILE       ${srcPath} -> ${destPath}`);
-
-    fs.mkdirSync(path.dirname(destPath), {
-      recursive: true,
-    });
-
+    fs.mkdirSync(path.dirname(destPath), { recursive: true });
     fs.copyFileSync(srcPath, destPath);
     return;
   }
@@ -340,7 +514,6 @@ function deleteExtraDestinationItems(currentSrcDir, currentDestDir) {
           return false;
         }
 
-        // Exclude unpublished comics so any existing destination copy gets deleted
         if (!isComicPublished(entry.name, currentSrcDir)) {
           return false;
         }
@@ -374,7 +547,7 @@ function deleteExtraDestinationItems(currentSrcDir, currentDestDir) {
 // DIRECTORY SYNC
 // ============================================================
 
-async function processDirectory(currentSrcDir, currentDestDir) {
+async function processDirectory(currentSrcDir, currentDestDir, ctx) {
   if (!fs.existsSync(currentDestDir)) {
     fs.mkdirSync(currentDestDir, {
       recursive: true,
@@ -399,7 +572,7 @@ async function processDirectory(currentSrcDir, currentDestDir) {
 
     if (entry.isDirectory()) {
       const destDirPath = path.join(currentDestDir, entry.name);
-      await processDirectory(srcPath, destDirPath);
+      await processDirectory(srcPath, destDirPath, ctx);
       continue;
     }
 
@@ -409,26 +582,62 @@ async function processDirectory(currentSrcDir, currentDestDir) {
       continue;
     }
 
-    // Image file processing
-    if (isImage(entry.name)) {
-      const destFileName = getDestinationFileName(entry.name, currentSrcDir);
-      const destWebpPath = path.join(currentDestDir, destFileName);
-      await syncImage(srcPath, destWebpPath, currentSrcDir);
-      continue;
-    }
-
-    // PDF file processing (Linearization via qpdf)
-    if (isPdf(entry.name)) {
-      const destFileName = getDestinationFileName(entry.name, currentSrcDir);
-      const destPdfPath = path.join(currentDestDir, destFileName);
-      await syncPdf(srcPath, destPdfPath);
-      continue;
-    }
-
-    // Non-image / Non-pdf regular file
     const destFileName = getDestinationFileName(entry.name, currentSrcDir);
     const destPath = path.join(currentDestDir, destFileName);
-    await syncFile(srcPath, destPath);
+
+    const srcRelPath = normalizeRelPath(path.relative(SRC_DIR, srcPath));
+    const destRelPath = normalizeRelPath(path.relative(DEST_DIR, destPath));
+    const processorId = getProcessorId(
+      entry.name,
+      currentSrcDir,
+      ctx.qpdfAvailable,
+    );
+    const prevEntry = ctx.prevManifestEntries[srcRelPath];
+
+    const sourceHash = await hashFile(srcPath);
+
+    if (ctx.hasValidManifest) {
+      if (isImage(entry.name)) {
+        await syncImageWithManifest(
+          srcPath,
+          destPath,
+          currentSrcDir,
+          prevEntry,
+          sourceHash,
+          processorId,
+        );
+      } else if (isPdf(entry.name)) {
+        await syncPdfWithManifest(
+          srcPath,
+          destPath,
+          prevEntry,
+          sourceHash,
+          processorId,
+          ctx.qpdfAvailable,
+        );
+      } else {
+        await syncFileWithManifest(
+          srcPath,
+          destPath,
+          prevEntry,
+          sourceHash,
+          processorId,
+        );
+      }
+    } else if (isImage(entry.name)) {
+      await syncImageFallback(srcPath, destPath, currentSrcDir);
+    } else if (isPdf(entry.name)) {
+      await syncPdfFallback(srcPath, destPath, ctx.qpdfAvailable);
+    } else {
+      await syncFileFallback(srcPath, destPath);
+    }
+
+    ctx.nextManifestEntries[srcRelPath] = {
+      srcPath: srcRelPath,
+      destPath: destRelPath,
+      sourceHash,
+      processor: processorId,
+    };
   }
 }
 
@@ -444,7 +653,20 @@ try {
 
   console.log("Starting asset processing...\n");
 
-  await processDirectory(SRC_DIR, DEST_DIR);
+  const qpdfAvailable = await checkQpdfAvailable();
+  const { entries: prevManifestEntries, hasValidManifest } =
+    loadManifest(MANIFEST_PATH);
+
+  const ctx = {
+    qpdfAvailable,
+    hasValidManifest,
+    prevManifestEntries,
+    nextManifestEntries: {},
+  };
+
+  await processDirectory(SRC_DIR, DEST_DIR, ctx);
+
+  writeManifestAtomic(MANIFEST_PATH, ctx.nextManifestEntries);
 
   console.log("\nAsset sync complete.");
 } catch (err) {
