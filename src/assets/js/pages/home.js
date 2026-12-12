@@ -473,8 +473,12 @@ startFrogImageCycle();
 // });
 
 const animatedCar = document.querySelector(".animated-car");
+const animatedRoad = document.querySelector(".animated-road");
 if (animatedCar) {
   preloadImage(animatedCar.src);
+}
+if (animatedRoad) {
+  preloadImage(animatedRoad.getAttribute("data-bg-url"));
 }
 
 // initializeVideoLazyLoad();
