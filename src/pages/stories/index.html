@@ -43,51 +43,64 @@ assets:
   class="content story-book flex flex-row gap-[5%] justify-center items-center"
 >
   <!-- Book -->
-  <div class="book-wrap overflow-hidden relative select-none">
-    <!-- PDF -->
+  <div class="book-wrap relative select-none">
+    <!-- stickers -->
     <!-- <img
+      src="/media/images/star.svg"
+      alt="star sticker"
+      class="lock-stickers stickers__star only-desktop"
+    />
+    <img
+      src="/media/images/frog1.webp"
+      alt="frog sticker"
+      class="lock-stickers stickers__frog"
+    /> -->
+
+    <div class="book-wrap__inner w-full h-full overflow-hidden">
+      <!-- PDF -->
+      <!-- <img
       src="/media/images/book-first-page.webp"
       class="image-background first-page hidden"
       alt="book first page" draggable="false" eleventy:ignore
     /> -->
-    <pdf-viewer class="w-full h-full"></pdf-viewer>
+      <pdf-viewer class="w-full h-full"></pdf-viewer>
 
-    <!-- Lock screen -->
-    <div
-      class="lock flex flex-col justify-center items-center w-full h-full cursor-pointer"
-    >
-      <div class="lock-background">
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          viewBox="0 0 800 600"
-          width="100%"
-          height="100%"
-          preserveAspectRatio="none"
-          style="
-            color: var(--color-text-primary);
-            opacity: 0.12;
-            display: block;
-          "
-        >
-          <defs>
-            <pattern
-              id="zigzag"
-              x="0"
-              y="0"
-              width="800"
-              height="120"
-              patternUnits="userSpaceOnUse"
-            >
-              <animateTransform
-                attributeName="patternTransform"
-                type="translate"
-                values="0 0; 0 120"
-                dur="8s"
-                repeatCount="indefinite"
-              />
+      <!-- Lock screen -->
+      <div
+        class="lock flex flex-col justify-center items-center w-full h-full cursor-pointer"
+      >
+        <div class="lock-pattern-background">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 800 600"
+            width="100%"
+            height="100%"
+            preserveAspectRatio="none"
+            style="
+              color: var(--color-text-primary);
+              opacity: 0.12;
+              display: block;
+            "
+          >
+            <defs>
+              <pattern
+                id="zigzag"
+                x="0"
+                y="0"
+                width="800"
+                height="120"
+                patternUnits="userSpaceOnUse"
+              >
+                <animateTransform
+                  attributeName="patternTransform"
+                  type="translate"
+                  values="0 0; 0 -120"
+                  dur="8s"
+                  repeatCount="indefinite"
+                />
 
-              <path
-                d="M-50 60
+                <path
+                  d="M-50 60
            L0 38 L50 60
            L100 82 L150 60
            L200 38 L250 60
@@ -97,56 +110,61 @@ assets:
            L600 38 L650 60
            L700 82 L750 60
            L800 38 L850 60"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.8"
-                stroke-linejoin="round"
-                stroke-linecap="round"
-              />
-            </pattern>
-          </defs>
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.8"
+                  stroke-linejoin="round"
+                  stroke-linecap="round"
+                />
+              </pattern>
+            </defs>
 
-          <rect width="100%" height="100%" fill="url(#zigzag)" />
-        </svg>
-      </div>
-      <div class="lock-thumbnail flex items-center justify-center">
-        <!-- <img src="/media/images/treasure-map.webp" alt="Open the Book!" draggable="false" /> -->
-      </div>
-
-      <span class="lock-title"> Start Reading </span>
-    </div>
-
-    <!-- Map -->
-    <div class="the-map w-full h-full flex-col justify-center items-center">
-      <div class="map-content w-full h-auto">
-        <!-- Zoom feature -->
-        <div
-          class="zoom-container w-full h-auto flex justify-center items-center relative"
-        >
+            <rect width="100%" height="100%" fill="url(#zigzag)" />
+          </svg>
+        </div>
+        <div class="lock-thumbnail flex items-center justify-center">
           <img
-            src="/media/images/map1.webp"
-            data-src="/media/images/map2.webp"
-            alt="map"
-            class="w-full h-auto image-background"
+            src="/media/images/infinity-sky.webp"
+            alt="Open the Book!"
             draggable="false"
           />
-
-          <!-- <div class="lens"></div> -->
         </div>
 
-        <!-- Code box -->
-        <form class="code-section w-full flex justify-center">
-          <input
-            class="code-input"
-            type="text"
-            placeholder="Code"
-            autocomplete="off"
-          />
+        <span class="lock-title">Tap to Read</span>
+      </div>
 
-          <button class="code-submit h-full cursor-pointer" type="submit">
-            Try
-          </button>
-        </form>
+      <!-- Map -->
+      <div class="the-map w-full h-full flex-col justify-center items-center">
+        <div class="map-content w-full h-auto">
+          <!-- Zoom feature -->
+          <div
+            class="zoom-container w-full h-auto flex justify-center items-center relative"
+          >
+            <img
+              src="/media/images/map1.webp"
+              data-src="/media/images/map2.webp"
+              alt="map"
+              class="w-full h-auto image-background"
+              draggable="false"
+            />
+
+            <!-- <div class="lens"></div> -->
+          </div>
+
+          <!-- Code box -->
+          <form class="code-section w-full flex justify-center">
+            <input
+              class="code-input"
+              type="text"
+              placeholder="Password"
+              autocomplete="off"
+            />
+
+            <button class="code-submit h-full cursor-pointer" type="submit">
+              Try
+            </button>
+          </form>
+        </div>
       </div>
     </div>
   </div>
@@ -154,13 +172,53 @@ assets:
   <!-- Text Info -->
   <div>
     <div class="field-description">
-      <h2 class="story-title md:font-bold">Story Book</h2>
+      <!-- <h2 class="story-title md:font-bold">
+        Story Book
+      </h2> -->
 
-      <p class="story-description text-center">
-        I was an idiot when I wrote them.
+      <h1 class="story-description text-center">
+        It is a story of a king who died in a pool with a twist.
+
+        <!-- I was an idiot when I wrote them.
         <br /><br />
-        Bear with me.
-      </p>
+        Bear with me. -->
+      </h1>
     </div>
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      class="lucide lucide-asterisk preview-icon"
+    >
+      <path d="M12 5v14" />
+      <path d="m18.065 8.496-12.125 7" />
+      <path d="m5.94 8.504 12.125 7" />
+    </svg>
   </div>
 </div>
+
+<svg width="0" height="0" style="position: absolute">
+  <filter id="sticker-outline">
+    <!-- Thickens the transparent edges (adjust radius for border thickness) -->
+    <feMorphology
+      in="SourceAlpha"
+      result="DILATED"
+      operator="dilate"
+      radius="2"
+    />
+
+    <!-- Fills the thickened outline with solid white -->
+    <feFlood flood-color="#ffffff" flood-opacity="1" result="WHITE" />
+    <feComposite in="WHITE" in2="DILATED" operator="in" result="OUTLINE" />
+
+    <!-- Places your original image on top of the white outline -->
+    <feMerge>
+      <feMergeNode in="OUTLINE" />
+      <feMergeNode in="SourceGraphic" />
+    </feMerge>
+  </filter>
+</svg>

@@ -206,10 +206,10 @@ function initializeHoverBoxes() {
       boxRect = hoverBox.getBoundingClientRect();
     };
 
-    const handleMouseMove = (event) => {
+    const handlePointerMove = (event) => {
       const offsetX = Math.max(
         Math.min(event.clientX - boxRect.left - boxRect.width / 2, 115),
-        -30,
+        60, // -30,
       );
       const offsetY = boxRect.height / 3;
 
@@ -223,8 +223,9 @@ function initializeHoverBoxes() {
     };
 
     window.addEventListener("resize", updateRect, { passive: true });
-    hoverBox.addEventListener("mousemove", handleMouseMove);
-    hoverBox.addEventListener("mouseleave", resetOffset);
+    hoverBox.addEventListener("pointerenter", handlePointerMove);
+    hoverBox.addEventListener("pointermove", handlePointerMove);
+    // hoverBox.addEventListener("pointerleave", resetOffset);
   });
 }
 

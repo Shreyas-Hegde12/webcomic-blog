@@ -184,7 +184,7 @@ void main() {
 
     float distortAmount =
         bellCurve *
-        0.25 *
+        0.2 *
         (1.0 - easedProgress * 0.7);
       // 0.25, 0.18, 0.06
 
@@ -204,7 +204,7 @@ void main() {
 
     float chromaStrength =
         bellCurve *
-        0.05 *
+        0.03 *
         (1.0 - easedProgress * 0.6);
         // 0.04, 0.05, 0.025
 

@@ -4,27 +4,31 @@ import { createMagnifier } from "../utils/magnifier.js";
 const config = {
   code: "brownie",
   pdfUrl: "/media/files/book.pdf",
-  mapZoom: 2, /* 1.8 */
+  mapZoom: 1.7 /* 1.8 */,
 };
 
 const elements = {};
 
 function cacheElements() {
   const q = (selector) => document.querySelector(selector);
+  const qa = (selector) => document.querySelectorAll(selector);
 
-  elements.lock = q(".story-book .lock");
-  elements.lockThumbnail = q(".story-book .lock-thumbnail");
-  elements.lockImage = q(".story-book .lock-thumbnail img");
-  elements.map = q(".story-book .the-map");
-  elements.mapContent = q(".story-book .map-content");
-  elements.mapImage = q(".story-book .zoom-container img");
-  elements.lens = q(".story-book .zoom-container > .lens");
-  elements.zoomContainer = q(".story-book .zoom-container");
-  elements.passInput = q(".story-book .code-input");
+  elements.lock = q(".lock");
+  elements.bookWrapInner = q(".book-wrap__inner");
+  elements.lockPatternBackground = q(".lock-pattern-background");
+  elements.lockThumbnail = q(".lock-thumbnail");
+  elements.lockImage = q(".lock-thumbnail img");
+  elements.lockStickers = qa(".lock-stickers");
+  elements.map = q(".the-map");
+  elements.mapContent = q(".map-content");
+  elements.mapImage = q(".zoom-container img");
+  elements.lens = q(".zoom-container > .lens");
+  elements.zoomContainer = q(".zoom-container");
+  elements.passInput = q(".code-input");
   elements.passSubmitButton = q(".code-submit");
-  elements.firstPage = q(".story-book .first-page");
-  elements.bookWrap = q(".story-book .book-wrap");
-  elements.pdfViewer = q(".story-book pdf-viewer");
+  elements.firstPage = q(".first-page");
+  elements.bookWrap = q(".book-wrap");
+  elements.pdfViewer = q(" pdf-viewer");
   elements.backButton = q(".back-button");
 }
 
@@ -39,9 +43,18 @@ function showLock() {
 }
 
 export function openMap() {
-  if (!elements.lockThumbnail || !elements.map) return;
+  if (!elements.map) return;
 
-  elements.lockThumbnail.style.opacity = "0";
+  // elements.lockThumbnail.style.opacity = "0";
+
+  elements.lockStickers.forEach((sticker) => {
+    sticker.classList.add("inactive");
+  });
+
+  elements.lockPatternBackground.classList.add("hidden");
+  // elements.bookWrapInner.classList.add("active");
+
+  // elements.bookWrap.style.aspectRatio = "4 / 5.5";
 
   if (elements.lockImage) {
     elements.lockImage.style.transition = "transform 1s ease";
@@ -59,15 +72,15 @@ export function openMap() {
     overflow: 30,
 
     lens: {
-      size: "40%", /* 38% */
-      posX: "67%",
-      posY: "55%",
-      outside: "var(--color-bg-surface)",
+      size: "50%" /* 38% */,
+      posX: "56%",
+      posY: "48%",
+      outside: "var(--color-bg-surface-two)",
     },
   });
 
-  if (elements.lock) {
-    elements.lock.style.background = getComputedStyle(
+  if (elements.bookWrapInner) {
+    elements.bookWrapInner.style.background = getComputedStyle(
       elements.map,
     ).getPropertyValue("--locked-background-focus");
   }
@@ -98,7 +111,9 @@ export function tryCode() {
         elements.lockThumbnail,
       ].forEach((el) => el && (el.style.display = "none"));
 
-      elements.bookWrap?.classList.add("book-opened");
+      // elements.bookWrap?.classList.add("book-opened");
+      elements.bookWrapInner.classList.add("active");
+
       elements.pdfViewer?.setAttribute("src", config.pdfUrl);
     } else {
       button.style.background = "var(--color-bg-surface-two)";

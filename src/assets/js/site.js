@@ -464,7 +464,13 @@ function showSearchResults(searchResults) {
 
     if (!searchResult) return;
 
-    playAnimation(searchResult, "animate-soft-touch");
+    const resultThumbnail = searchResult.querySelector(
+      ".search-result__thumbnail",
+    );
+
+    if (!resultThumbnail) return;
+
+    playAnimation(resultThumbnail, "animate-soft-touch");
   });
 }
 

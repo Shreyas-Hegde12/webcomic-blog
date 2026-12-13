@@ -91,7 +91,7 @@
   flex-direction: column;
   align-items: center;
 
-  padding-top: clamp(10px, 16vh, 160px);
+  padding-top: clamp(10px, 13vh, 130px); /* 16vh, 160px */
 }
 
 .news-hero {

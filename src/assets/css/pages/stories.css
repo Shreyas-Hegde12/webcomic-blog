@@ -10,13 +10,21 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --locked-background: #202020; /* 1a1a1a; */
-    --locked-background-focus: #181818; /* 151515; */
+    --locked-background: #181818; /* 1a1a1a; */
+    --locked-background-focus: #151515; /* 151515; */
     --submit-code-button-color: #333;
   }
 
-  .story-book .first-page {
+  .lock-pattern-background {
+    opacity: 0 !important; /* 0.2 */
+  }
+
+  .first-page {
     filter: invert(0.95) contrast(0.9);
+  }
+
+  .lock-thumbnail {
+    filter: saturate(0.5) contrast(1.6) !important;
   }
 }
 
@@ -31,21 +39,23 @@
 .story-book {
   display: flex;
   flex-direction: column;
+  gap: min(12vw, 120px); /* 15vw 150px */
+  min-height: 80vh;
+  min-height: 80svh;
 }
 
-.story-book .book-wrap {
+.book-wrap {
   width: 80%;
   height: auto;
   max-width: 400px;
-  aspect-ratio: 4 / 5.9;
+  aspect-ratio: 4 / 5.6;
+  /* 4 / 3; */
   filter: contrast(0.95);
-  transition: all 0.4s ease;
-  border-radius: 40px;
+  transition: all 1.4s ease;
 }
 
-.story-book .book-wrap.book-opened {
-  width: 85%;
-  border-radius: 0px;
+.book-wrap.book-opened {
+  width: 80%;
   max-width: 400px;
 }
 
@@ -61,75 +71,119 @@
 }
 
 .story-description {
-  width: 75%;
-  max-width: 400px;
-  font-size: min(4vw, 22px);
-  font-family: "Open Sans", sans-serif;
-  margin: clamp(20px, 5%, 100px) 0 clamp(20px, 25%, 100px) 0;
+  width: 57%; /* 60% */
+  max-width: 500px;
+  font-weight: normal;
+  line-height: 1.8;
+  font-size: min(4.2vw, 25px); /* 4.5vw */
+  font-family: "gloria hallelujah", sans-serif;
+  opacity: 0.4;
+}
+
+.lucide-asterisk {
+  opacity: 0.3;
+  stroke: var(--color-text-primary);
+  width: clamp(20px, 10vw, 75px); /* 50px 10vw 75px */
+  animation: rotate-z 10s linear infinite forwards;
+
+  margin-top: 8%;
 }
 
 /* ==========================================================================
    Lock Screen
    ========================================================================== */
 
-.story-book .lock {
-  gap: 15%;
+.lock {
+  gap: 10%;
   opacity: 0.001;
   position: absolute;
   z-index: 100;
   top: 0;
   left: 0;
   transition: 0.6s linear;
+}
+
+.book-wrap__inner {
+  aspect-ratio: 4 / 5.6;
+
+  transition: all 0.6s ease;
+  border-radius: 40px;
   background: var(--locked-background);
 }
 
-.lock-background {
+.book-wrap__inner.active {
+  border-radius: 0px;
+}
+
+.lock-pattern-background {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.2;
+  opacity: 0; /* 0.2; */
 }
 
-.story-book .lock-thumbnail {
-  display: none;
-  width: 45%;
+.lock-thumbnail {
+  width: 85%;
   height: auto;
   max-width: 400px;
-  aspect-ratio: 1 / 1;
-  filter: hue-rotate(100deg);
+  /* aspect-ratio: 1 / 1; */
+  /* filter: hue-rotate(100deg); */
+  filter: saturate(0.7) contrast(1.2);
   transition: opacity 0.5s linear;
 }
 
-.story-book .lock-thumbnail img {
+.lock-thumbnail img {
   width: 100%;
   height: auto;
-  box-shadow: 0 0 70px 2px black;
-  background: var(--color-bg-primary);
+  /* box-shadow: 0 0 70px 2px black; */
+  /* background: var(--color-bg-primary); */
 }
 
-.story-book .lock-title {
-  font-size: min(6.5vw, 34px);
-  font-family: "Indie Flower", sans-serif;
+.lock-title {
+  font-size: min(5vw, 26px);
+  font-family: "gloria hallelujah", sans-serif;
   color: #888;
-  font-weight: bold;
+  font-weight: normal;
 }
 
-.story-book .lock-thumbnail.see-saw-anim {
-  animation: 5s map-steer infinite;
+.lock-stickers {
+  position: absolute;
+  height: auto;
+
+  transition: all 0.4s linear;
+}
+.lock-stickers.inactive {
+  opacity: 0;
+  visibility: none;
 }
 
-.story-book .lock-thumbnail.closing-image {
-  transition: transform 1s ease !important;
-  transform: scale(0) rotate(80deg) !important;
+.stickers__star {
+  width: clamp(30px, 15vw, 80px);
+  filter: url(#sticker-outline) drop-shadow(4px 4px 2px rgba(0, 0, 0, 0.5))
+    saturate(0);
+
+  top: -5%;
+  left: -5%;
+  transform: rotate(-12deg);
+}
+
+.stickers__frog {
+  width: clamp(30px, 27vw, 140px);
+  filter: url(#sticker-outline) drop-shadow(8px 8px 2px rgba(0, 0, 0, 0.5))
+    saturate(0);
+
+  bottom: -5%;
+  right: -5%;
+  transform: rotate(12deg);
 }
 
 /* ==========================================================================
    Secret Map & Zoom
    ========================================================================== */
 
-.story-book .the-map {
+.the-map {
   z-index: 200;
   position: absolute;
   top: 0;
@@ -137,27 +191,27 @@
   display: none;
 }
 
-.story-book .map-content {
+.map-content {
   aspect-ratio: 4 / 6;
   opacity: 0;
   transform: scale(0);
-  filter: saturate(0.8);
+  filter: saturate(0);
   transition: transform 2s ease;
   cursor: grab;
 }
 
-.story-book .map-content.opening-map {
+.map-content.opening-map {
   animation: opening-map 2s 1;
   animation-fill-mode: forwards;
   transition: 2s ease-in-out 1;
 }
 
-.story-book .zoom-container {
+.zoom-container {
   aspect-ratio: 4 / 6;
   background: var(--color-bg-surface);
 }
 
-.story-book .zoom-container img {
+.zoom-container img {
   aspect-ratio: 4 / 6;
   filter: saturate(0.9);
 }
@@ -193,13 +247,13 @@
    Code Input Section
    ========================================================================== */
 
-.story-book .code-section {
+.code-section {
   margin-top: 8%;
   height: 60px;
   gap: min(5%, 10px);
 }
 
-.story-book .code-input {
+.code-input {
   background: var(--color-bg-primary);
   color: var(--color-text-primary);
   width: 70%;
@@ -213,16 +267,16 @@
   border-radius: 40px;
 }
 
-.story-book .code-submit {
+.code-submit {
   background: var(--submit-code-button-color);
   color: var(--color-text-primary);
   border-radius: 40px;
-  /* width: 30%; */
+  width: 30%;
   aspect-ratio: 1 / 0.7;
   border: none;
   font-family: "Open Sans", sans-serif;
-  font-size: min(5vw, 20px);
-  font-weight: bold;
+  font-size: min(5vw, 25px);
+  /* font-weight: bold; */
   padding: 0 5%;
   outline: none;
 }
@@ -273,20 +327,26 @@
 
 @keyframes opening-map {
   to {
-    transform: scale(0.76);
+    transform: scale(0.7);
     opacity: 1;
   }
 }
 
 @keyframes map-float {
   0% {
-    transform: rotateZ(4deg);
+    transform: translateY(0px);
   }
   50% {
-    transform: rotateZ(-4deg);
+    transform: translateY(-8%);
   }
   100% {
-    transform: rotateZ(4deg);
+    transform: translateY(0px);
+  }
+}
+
+@keyframes rotate-z {
+  100% {
+    transform: rotate(360deg);
   }
 }
 
@@ -299,11 +359,21 @@
   .story-title {
     font-size: min(7.5vw, 50px);
   }
+
+  .story-description {
+    width: 60%;
+    margin-top: 10%;
+  }
+
+  /* .book-wrap {
+    aspect-ratio: 4 / 4.5;
+  } */
 }
 
 /* Large Screens / Reset Layout Direction (>= 900px) */
 @media (min-width: 900px) {
   .story-book {
     flex-direction: row;
+    gap: min(5vw, 5px) !important;
   }
 }
