@@ -104,7 +104,7 @@ assets:
     </defs>
   </svg>
 
-  <div class="touch-area cursor-pointer">
+  <div class="touch-area">
     <svg
       class="memory-pond-svg"
       viewBox="0 0 250 200"
@@ -153,9 +153,10 @@ assets:
       </text>
     </svg>
 
-    <div class="image-wrapper vanilla-tilt">
+    <div class="image-wrapper">
       <div
         id="gallery"
+        class="vanilla-tilt cursor-pointer"
         aria-label="Portfolio image frame"
         role="button"
         tabindex="0"
@@ -221,20 +222,22 @@ assets:
 <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
 
 <script>
-  VanillaTilt.init(document.querySelectorAll(".vanilla-tilt"), {
-    max: 8,
-    perspective: 1000,
-    scale: 1,
-    speed: 450,
-    easing: "cubic-bezier(.03,.98,.52,.99)",
+  if (screen.width > 768) {
+    VanillaTilt.init(document.querySelectorAll(".vanilla-tilt"), {
+      max: 8,
+      perspective: 1000,
+      scale: 1,
+      speed: 450,
+      easing: "cubic-bezier(.03,.98,.52,.99)",
 
-    glare: false,
-    "max-glare": 0.14,
+      glare: false,
+      "max-glare": 0.14,
 
-    // keeps the card slightly tilted while the pointer moves
-    reset: true,
+      // keeps the card slightly tilted while the pointer moves
+      reset: true,
 
-    // better touch behavior
-    gyroscope: true,
-  });
+      // better touch behavior
+      gyroscope: true,
+    });
+  }
 </script>
