@@ -54,7 +54,7 @@ export function openMap() {
   elements.lockPatternBackground.classList.add("hidden");
   // elements.bookWrapInner.classList.add("active");
 
-  // elements.bookWrap.style.aspectRatio = "4 / 5.5";
+  elements.bookWrap.style.aspectRatio = "4 / 5.5";
 
   if (elements.lockImage) {
     elements.lockImage.style.transition = "transform 1s ease";
