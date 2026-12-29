@@ -1,4 +1,4 @@
-import { handleBackButtonClick, sleep } from "../utils/helpers.js";
+import { sleep } from "../utils/helpers.js";
 
 // --- Configuration ---
 const STACK_MEDIA_SOURCES = [
@@ -30,11 +30,6 @@ const modal = document.querySelector("#creditViewerModal");
 const openModalBtn = document.querySelector("#openModalBtn");
 const modalCloseBtn = document.querySelector("#modalCloseBtn");
 const modalContentBox = document.querySelector("#modalContentBox");
-const backButton = document.querySelector(".back-button");
-
-backButton?.addEventListener("click", () => {
-  handleBackButtonClick(backButton);
-});
 
 // --- UI Initialization ---
 

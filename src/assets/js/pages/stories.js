@@ -1,4 +1,3 @@
-import { handleBackButtonClick } from "../utils/helpers.js";
 import { createMagnifier } from "../utils/magnifier.js";
 
 const config = {
@@ -29,7 +28,6 @@ function cacheElements() {
   elements.firstPage = q(".first-page");
   elements.bookWrap = q(".book-wrap");
   elements.pdfViewer = q(" pdf-viewer");
-  elements.backButton = q(".back-button");
 }
 
 function showLock() {
@@ -140,10 +138,6 @@ function initialize() {
   elements.passSubmitButton?.addEventListener("click", (e) => {
     e.preventDefault();
     tryCode();
-  });
-
-  elements.backButton?.addEventListener("click", () => {
-    handleBackButtonClick(elements.backButton);
   });
 
   setTimeout(showLock, 100);

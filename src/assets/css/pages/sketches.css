@@ -190,34 +190,13 @@
 /* Back button */
 
 .back-button {
-  width: 18vw;
-  max-width: 90px;
-  aspect-ratio: 1 / 1;
+  width: clamp(40px, 18vw, 90px);
+  background: var(--color-bg-surface);
+
   position: absolute;
   top: 5%;
   left: 2%;
   z-index: 1001;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: none;
-  border-radius: 50%;
-  color: var(--color-text-primary);
-  font-size: min(5.5vw, 25px);
-  cursor: pointer;
-}
-
-.back-button:hover {
-  opacity: 0.8;
-  background: var(--color-bg-surface-two);
-}
-
-.back-button-icon {
-  width: 35%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  fill: var(--color-text-primary);
-  opacity: 0.65;
 }
 
 @media (min-width: 768px) {

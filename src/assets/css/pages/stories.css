@@ -286,33 +286,12 @@
    ========================================================================== */
 
 .back-button {
-  width: 18vw;
-  max-width: 90px;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  border: none;
-  background: var(--color-bg-surface);
-  color: var(--color-text-primary);
-  font-size: min(8vw, 28px);
-  transition: transform 1s ease;
+  width: clamp(40px, 18vw, 90px);
+
   position: absolute;
   z-index: 1001;
   top: 5%;
   left: 5%;
-}
-
-.back-button:hover {
-  opacity: 0.8;
-  background: var(--color-bg-surface-two);
-}
-
-.back-button svg {
-  width: 35%;
-}
-
-.back-button__path {
-  fill: var(--color-text-primary);
-  opacity: 0.65;
 }
 
 /* ==========================================================================

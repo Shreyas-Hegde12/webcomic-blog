@@ -1,4 +1,4 @@
-import { downloadFile, handleBackButtonClick } from "../utils/helpers.js";
+import { downloadFile } from "../utils/helpers.js";
 
 const TOTAL_CARDS = 8;
 const STORAGE_KEY = "easter_cards";
@@ -109,15 +109,6 @@ function renderCards() {
   updateProgress(discovered.length);
 }
 
-function initializeBackButton() {
-  const backButton = document.querySelector(".back-button");
-  if (backButton) {
-    backButton.addEventListener("click", () => {
-      handleBackButtonClick(backButton);
-    });
-  }
-}
-
 function initializeHintOverlay() {
   const hintOverlay = document.querySelector(".hint-overlay");
   if (hintOverlay) {
@@ -127,7 +118,6 @@ function initializeHintOverlay() {
   }
 }
 
-initializeBackButton();
 initializeHintOverlay();
 tabSwitch();
 renderCards();

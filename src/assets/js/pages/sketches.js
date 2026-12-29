@@ -1,4 +1,4 @@
-import { handleBackButtonClick, playAnimation } from "../utils/helpers.js";
+import { playAnimation } from "../utils/helpers.js";
 
 const sketches = [
   {
@@ -84,7 +84,6 @@ function stopScroll(scrollContainer) {
 
 function initSketchViewer() {
   const DOM = {
-    backButton: document.querySelector(".back-button"),
     sketchContainer: document.querySelector(".sketch-viewer"),
     pdfViewer: document.querySelector(".sketch-pdf"),
     sketchList: document.querySelector(".sketch-list"),
@@ -96,10 +95,6 @@ function initSketchViewer() {
   if (!DOM.sketchList) return;
 
   renderSketchList(DOM.sketchList);
-
-  DOM.backButton?.addEventListener("click", () => {
-    handleBackButtonClick(DOM.backButton);
-  });
 
   DOM.sketchList.addEventListener("click", (event) => {
     const tag = event.target.closest(".sketch-tag");

@@ -13,33 +13,12 @@
    ========================================================================== */
 
 .back-button {
+  width: clamp(40px, 16vw, 70px);
+
   position: relative;
   top: 5vw;
   left: -40%;
   z-index: 1001;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 16vw;
-  aspect-ratio: 1 / 1;
-  border: none;
-  border-radius: 50%;
-  color: var(--color-text-primary);
-  font-size: min(5.5vw, 25px);
-  cursor: pointer;
-}
-
-.back-button:hover {
-  opacity: 0.8;
-  background: var(--color-bg-surface-two);
-}
-
-.back-button-icon {
-  width: 35%;
-  height: auto;
-  aspect-ratio: 1 / 1;
-  fill: var(--color-text-primary);
-  opacity: 0.65;
 }
 
 /* ==========================================================================
@@ -409,9 +388,6 @@
 
 /* Large Screens */
 @media (min-width: 1024px) {
-  .back-button {
-    max-width: 70px;
-  }
   .header {
     display: none;
   }

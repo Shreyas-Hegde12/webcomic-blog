@@ -1,3 +1,9 @@
+import {
+  handleBackButtonClick,
+  playAnimation,
+  navigateTo,
+  copyToClipboard,
+} from "./utils/helpers.js";
 import { playAnimation, navigateTo, copyToClipboard } from "./utils/helpers.js";
 import { toggleReveal, closeReveal } from "./utils/liquid-reveal-effect.js";
 
@@ -518,6 +524,12 @@ document.querySelectorAll("[data-action]").forEach((element) => {
       });
       break;
   }
+});
+
+const backButton = document.querySelector(".back-button");
+
+backButton?.addEventListener("click", () => {
+  handleBackButtonClick(backButton);
 });
 
 document.body.addEventListener("click", (event) => {

@@ -1,13 +1,7 @@
-import { handleBackButtonClick } from "../utils/helpers.js";
-
-const backButton = document.querySelector(".news-back-button");
 const header = document.querySelector(".news-header");
 const topTracker = document.querySelector(".top-tracker");
 const instagramBlocks = document.querySelectorAll(".instagram-embed");
 
-backButton?.addEventListener("click", () => {
-  handleBackButtonClick(backButton);
-});
 
 if (header && topTracker) {
   new IntersectionObserver(([entry]) => {

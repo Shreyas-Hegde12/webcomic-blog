@@ -646,6 +646,14 @@ img {
   filter: drop-shadow(15px 15px 2px rgba(0, 0, 0, 0.1));
 }
 
+.back-button {
+  width: clamp(40px, 16vw, 70px);
+
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
 /* SVG stickers are CSS masks.
    The SVG defines the shape;
    this variable defines the visible color. */

@@ -58,30 +58,11 @@ body {
 }
 
 .back-button {
-  display: none;
+  width: clamp(40px, 16vw, 80px);
 
   position: absolute;
   top: 0;
   left: 5%;
-
-  width: 16vw;
-  max-width: 80px;
-  height: auto;
-  aspect-ratio: 1;
-
-  color: var(--color-text-primary);
-  background-color: var(--color-bg-surface);
-
-  transition: transform 1s ease;
-}
-
-.back-button svg {
-  width: 35%;
-}
-
-.back-button:hover {
-  background: var(--color-bg-surface-two);
-  opacity: 0.8;
 }
 
 /* =========================================================
@@ -352,8 +333,6 @@ ul li p {
   }
 
   .back-button {
-    display: block;
-
     position: relative;
     top: 5%;
     left: 2%;
