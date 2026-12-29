@@ -228,7 +228,7 @@ img {
    ABOUT ME HOVER / FOCUS
    --------------------------------------------------------- */
 
-.about-me-hit:hover .about-me-text,
+/* .about-me-hit:hover .about-me-text,
 .about-me-hit:focus-visible .about-me-text {
   left: min(15vw, 70px);
 }
@@ -245,7 +245,7 @@ img {
 
 .about-me-hit:hover .about-me-text svg {
   opacity: 0;
-}
+} */
 
 /* =========================================================
    MEMORY POND
@@ -426,7 +426,7 @@ img {
 
   z-index: 11;
 
-  width: 80px;
+  width: clamp(10px, 16vw, 70px);
   height: auto;
   aspect-ratio: 1 / 1;
 
@@ -508,7 +508,7 @@ img {
   color: var(--color-text-primary);
 
   font-family: inherit;
-  font-size: clamp(4px, 0.7rem, 9px);
+  font-size: clamp(4px, 0.7rem, 25px);
   font-weight: 500;
   line-height: 1;
 
@@ -522,10 +522,6 @@ img {
    COLLECTOR HOVER
    --------------------------------------------------------- */
 
-#throw-button:hover {
-  transform: translateY(-3px) scale(1.04);
-}
-
 /* #throw-button:hover::before {
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
 } */
@@ -535,7 +531,7 @@ img {
    --------------------------------------------------------- */
 
 #throw-button:active {
-  transform: scale(0.96);
+  transform: scale(0.9);
 }
 
 /* ---------------------------------------------------------
@@ -1160,7 +1156,7 @@ img {
   }
   #throw-button {
     position: absolute;
-    top: 0px;
+    top: clamp(50px, 50vw, 300px);
     right: 10%;
   }
 
@@ -1189,7 +1185,7 @@ img {
 
     pointer-events: auto !important;
 
-    margin: clamp(10px, 35%, 140px) 0 0 0;
+    /* margin: clamp(10px, 35%, 140px) 0 0 0; */
   }
 
   .sticker-wrapper {

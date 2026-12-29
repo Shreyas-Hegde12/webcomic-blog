@@ -13,8 +13,8 @@
 
 .nav-button--prev,
 .nav-button--next {
-  width: 18vw;
-  max-width: 5.9375rem; /* 95px */
+  width: 17vw;
+  max-width: 85px; /* 95px */
   aspect-ratio: 16 / 14;
   position: relative;
   top: 10px;
@@ -50,7 +50,7 @@
 
 .comments-wrapper {
   width: 90%;
-  max-width: 650px
+  max-width: 650px;
 }
 
 .loading-cat {

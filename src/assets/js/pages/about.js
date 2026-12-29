@@ -85,15 +85,15 @@ const states = [
         filter: "squigglevision",
         hide: ["mobile"],
       },
-      {
-        src: "/media/images/pixel-heart.svg",
-        top: "50%",
-        left: "15%",
-        size: "90px",
-        animation: "spring",
-        filter: "squigglevision",
-        hide: ["mobile", "tablet", "desktop"],
-      },
+      // {
+      //   src: "/media/images/pixel-heart.svg",
+      //   top: "50%",
+      //   left: "15%",
+      //   size: "90px",
+      //   animation: "spring",
+      //   filter: "squigglevision",
+      //   hide: ["mobile", "tablet", "desktop"],
+      // },
       {
         src: "/media/images/pencil.svg",
         top: "14%" /* 10% */,
@@ -147,7 +147,7 @@ const states = [
       { name: "Shinchan", url: "/media/images/stickers/shinchan-1.webp" },
       { name: "Shinchan", url: "/media/images/stickers/shinchan-2.webp" },
       // { name: "Shinchan", url: "/media/images/stickers/shinchan-3.webp" },
-      { name: "Courage", url: "/media/images/stickers/courage-dog-1.webp" },
+      // { name: "Courage", url: "/media/images/stickers/courage-dog-1.webp" },
       { name: "Courage", url: "/media/images/stickers/courage-dog-2.webp" },
       // { name: "Courage", url: "/media/images/stickers/courage-dog-3.webp" },
       { name: "We Bare Bears", url: "/media/images/stickers/webarebears.webp" },
@@ -982,8 +982,8 @@ function throwCollector() {
   const b = collector.layout.button;
 
   const ratio = image.naturalWidth / image.naturalHeight;
-  const maxWidth = g.width * 0.65; /* 0.58 */
-  const maxHeight = g.height * 0.68; /* 0.62 */
+  const maxWidth = g.width * 0.58;
+  const maxHeight = g.height * 0.62;
 
   let width = maxWidth;
   let height = width / ratio;

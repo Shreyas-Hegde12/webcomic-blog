@@ -4,8 +4,7 @@ import {
   navigateTo,
   copyToClipboard,
 } from "./utils/helpers.js";
-import { playAnimation, navigateTo, copyToClipboard } from "./utils/helpers.js";
-import { toggleReveal, closeReveal } from "./utils/liquid-reveal-effect.js";
+import { toggleReveal, openReveal, closeReveal } from "./utils/liquid-reveal-effect.js";
 
 export const CUSTOM_EMOJIS = {
   shy: {
@@ -179,7 +178,7 @@ const searchBackground = document.querySelector(".search-background");
 function openSearch() {
   document.body.classList.add("no-scroll");
 
-  toggleReveal(".search", { originX: 50, originY: 50, speed: 0.5 });
+  openReveal(".search", { originX: 50, originY: 50, speed: 0.5 });
 
   searchResults.style.display = "flex";
 
@@ -187,7 +186,7 @@ function openSearch() {
     searchBackground.classList.add("active");
     setTimeout(() => {
       searchInput.focus();
-    }, 400);
+    }, 800);
   });
 }
 

@@ -475,7 +475,7 @@ button {
   width: 100%;
   height: clamp(50px, 18vw, 90px);
 
-  padding: 2% 5%;
+  padding: 2% 3%;
 
   pointer-events: none;
   transition: all 1s ease;
@@ -512,7 +512,7 @@ button {
   aspect-ratio: 1 / 1;
 }
 .search__close-icon circle {
-  fill: var(--color-bg-surface-two);
+  fill: var(--color-bg-surface-three);
 }
 .search__close-icon path {
   stroke: var(--color-text-primary);
@@ -528,7 +528,7 @@ button {
   font-size: min(4vw, 20px);
   font-family: "Open Sans", sans-serif;
   color: var(--color-text-primary);
-  background: var(--color-bg-surface-two);
+  background: var(--color-bg-surface-three);
   outline: none;
 
   transition: all 0.6s ease;
@@ -711,7 +711,6 @@ button {
   font-size: clamp(10px, 5.5vw, 25px);
   font-weight: bold;
   padding: 0 0 0 20%;
-  filter: url("#squigglevision");
 
   user-select: none;
 }
@@ -850,10 +849,10 @@ button {
 
 .menu-nav .menu-nav__socials {
   position: absolute;
-  bottom: min(6%, 60px);
+  bottom: min(10%, 100px);
   z-index: 2;
 
-  width: 48%;
+  width: 40%;
 }
 
 .menu-nav__socials > a {
@@ -1039,8 +1038,10 @@ button {
 }
 
 .footer__social-icons svg {
-  width: 24px;
-  height: 24px;
+  width: clamp(5px, 7vw, 24px);
+  height: auto;
+
+  aspect-ratio: 1;
   fill: var(--color-text-primary);
 }
 
@@ -1200,6 +1201,7 @@ button {
     --color-bg-primary: var(--color-white);
     --color-bg-surface: var(--color-neutral-50);
     --color-bg-surface-two: var(--color-neutral-200);
+    --color-bg-surface-three: var(--color-neutral-50);
 
     --color-text-primary: var(--color-black);
     --color-text-muted: var(--color-neutral-800);
@@ -1213,7 +1215,7 @@ button {
   }
 
   .site-icon {
-    filter: contrast(0.7); /* contrast(0.7) */
+    filter: contrast(0.7) url("#squigglevision"); /* contrast(0.7) */
   }
 
   @media (min-width: 640px) {
@@ -1229,6 +1231,7 @@ button {
     --color-bg-primary: var(--color-neutral-925); /* 950 */
     --color-bg-surface: var(--color-neutral-950); /* 980 */
     --color-bg-surface-two: var(--color-neutral-850); /* 925 */
+    --color-bg-surface-three: var(--color-neutral-850);
 
     --color-text-primary: var(--color-white);
     --color-text-muted: var(--color-neutral-400); /* 700 */
@@ -1242,7 +1245,7 @@ button {
   }
 
   .site-icon {
-    filter: invert(1); /* 0.6 */
+    filter: invert(1) url("#squigglevision"); /* 0.6 */
   }
 
   .mobile-header {
