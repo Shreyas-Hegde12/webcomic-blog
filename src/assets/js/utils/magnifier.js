@@ -296,7 +296,7 @@ export function createMagnifier({
 
     startLensY = parseFloat(lens.style.top) || 0;
 
-    touchContainer.style.cursor = "grabbing";
+    // touchContainer.style.cursor = "grabbing";
 
     document.body.style.cursor = "grabbing";
 
@@ -320,7 +320,7 @@ export function createMagnifier({
   }
 
   function end(event) {
-    touchContainer.style.cursor = "grab";
+    // touchContainer.style.cursor = "grab";
 
     document.body.style.cursor = "default";
 
@@ -339,14 +339,15 @@ export function createMagnifier({
    * --------------------------------------------------
    */
 
-  touchContainer.style.cursor = "grab";
+  // touchContainer.style.cursor = "grab";
+  lens.style.cursor = "grab";
 
   /*
    * Important for touch dragging.
    */
-  touchContainer.style.touchAction = "none";
+  // touchContainer.style.touchAction = "none";
 
-  touchContainer.addEventListener("pointerdown", start);
+  lens.addEventListener("pointerdown", start);
 
   window.addEventListener("resize", updateDimensions);
 
@@ -400,7 +401,7 @@ export function createMagnifier({
         imageContainer.style.position = "";
       }
 
-      touchContainer.style.cursor = "";
+      // touchContainer.style.cursor = "";
       touchContainer.style.touchAction = "";
     },
   };

@@ -197,7 +197,7 @@
   transform: scale(0);
   filter: saturate(0);
   transition: transform 2s ease;
-  cursor: grab;
+  /* cursor: grab; */
 }
 
 .map-content.opening-map {
@@ -228,6 +228,20 @@
   transform-style: preserve-3d;
 }
 
+.lens::before {
+  content: "";
+  position: absolute;
+
+  top: -30%;
+  left: -30%;
+  right: -30%;
+  bottom: -70%;
+
+  background: transparent;
+  pointer-events: auto;
+  touch-action: none;
+}
+
 .lens::after {
   content: "";
   width: 16%; /* 17% */
@@ -236,8 +250,8 @@
   position: absolute;
 
   bottom: -50%; /* -55% */
-  right: 20%;
-  transform: rotate(-15deg) translateZ(-1px);
+  right: 22%;
+  transform: rotate(-14deg) translateZ(-1px);
 
   border-radius: 0 0 30px 30px;
   background: black;

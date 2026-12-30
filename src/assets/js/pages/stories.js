@@ -126,11 +126,11 @@ function initialize() {
 
   elements.lock?.addEventListener("click", openMap);
 
-  elements.passInput?.addEventListener("touchstart", (e) =>
+  elements.passInput?.addEventListener("pointerstart", (e) =>
     e.stopPropagation(),
   );
 
-  elements.passSubmitButton?.addEventListener("touchstart", (e) => {
+  elements.passSubmitButton?.addEventListener("pointerstart", (e) => {
     e.stopPropagation();
     tryCode();
   });
