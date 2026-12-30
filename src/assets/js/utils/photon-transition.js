@@ -184,7 +184,7 @@ void main() {
 
     float distortAmount =
         bellCurve *
-        0.2 *
+        0.23 *
         (1.0 - easedProgress * 0.7);
       // 0.25, 0.18, 0.06
 

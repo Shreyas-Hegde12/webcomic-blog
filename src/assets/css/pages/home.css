@@ -384,12 +384,12 @@
 }
 
 .featured-comic > p {
-  padding-top: 5%; /* 5 */
+  padding-top: 8%; /* 5 */
 
   opacity: 0.85;
 
   font-family: "Indie Flower", sans-serif;
-  font-size: min(5.7vw, 26px); /* 6, 6.3vw */
+  font-size: min(4.5vw, 26px); /* 5.7vw */
   font-weight: bold;
 }
 
@@ -903,8 +903,8 @@
 }
 
 .hover-box:hover::after,
-.hover-box .cell {
-  filter: saturate(0.5) var(--squiggle);
+.links-table {
+  filter: saturate(0.75) var(--squiggle);
 }
 
 .cell:last-child {
@@ -1076,9 +1076,9 @@
   }
 
   .featured-comic > p {
-    padding: 5%;
+    padding: 10%; /* 5 */
 
-    font-size: min(4vw, 26px);
+    font-size: min(3.5vw, 26px); /* 4vw */
     opacity: 0.8;
   }
 
@@ -1319,7 +1319,7 @@
   }
 
   .featured-comic > p {
-    font-size: min(2vw, 28px);
+    font-size: min(2vw, 20px); /* 28px */
   }
 
   /* ------------------------------------------------------------------------
