@@ -449,15 +449,24 @@ button {
 }
 
 .back-button:hover {
-  opacity: 0.8;
+  background: var(--color-bg-surface-two);
 }
 
 .back-button-icon {
-  width: 35%;
+  width: 30%;
   height: auto;
   aspect-ratio: 1 / 1;
-  fill: var(--color-text-primary);
+  fill: none;
   opacity: 0.65;
+  stroke: var(--color-text-primary);
+}
+
+.back-button.active .back-button-icon {
+  animation: animate-left 0.5s ease 1;
+}
+
+.back-button:hover .back-button-icon {
+  opacity: 1;
 }
 
 /* ==========================================================================
@@ -828,7 +837,7 @@ button {
   list-style: none;
 
   font-family: "Gloria Hallelujah", sans-serif;
-  font-size: min(8.1vw, 45px); /* 8.3 */
+  font-size: min(7.8vw, 45px); /* 8.3 */
   aspect-ratio: 30 / 9;
 }
 
@@ -1215,7 +1224,7 @@ button {
   }
 
   .site-icon {
-    filter: contrast(0.7) url("#squigglevision"); /* contrast(0.7) */
+    filter: contrast(0.7) var(--squiggle); /* contrast(0.7) */
   }
 
   @media (min-width: 640px) {
@@ -1245,7 +1254,7 @@ button {
   }
 
   .site-icon {
-    filter: invert(1) url("#squigglevision"); /* 0.6 */
+    filter: invert(1) var(--squiggle); /* 0.6 */
   }
 
   .mobile-header {
@@ -1266,6 +1275,12 @@ button {
 /* ==========================================================================
    Keyframes
    ========================================================================== */
+
+@keyframes animate-left {
+  50% {
+    transform: translateX(-4px);
+  }
+}
 
 @keyframes tick-tick {
   from {
@@ -1347,6 +1362,10 @@ button {
 @-moz-document url-prefix() {
   :root {
     --squiggle: ;
+  }
+
+  .site-icon {
+    --squiggle: url("#squigglevision");
   }
 
   body {

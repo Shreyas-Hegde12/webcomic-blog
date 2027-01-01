@@ -429,16 +429,16 @@
 }
 
 .animated-car {
-  width: 68%; /* 70, 72 */
+  width: 66%; /* 68, 70, 72 */
   aspect-ratio: 200 / 104; /* 200 / 103 */
   max-width: 300px;
   position: absolute;
-  bottom: 18%; /* 20 */
+  bottom: 19%; /* 20 */
   left: 0;
 
   transform: translate(27%, 15.8%); /* 24, 15, 13 */
 
-  animation: moving-car 3.7s ease 0.5s infinite normal none running;
+  animation: moving-car 3.7s ease 0.9s infinite normal none running;
 }
 
 /* ==========================================================================
@@ -1561,5 +1561,15 @@
       filter: grayscale(1);
       opacity: 0;
     }
+  }
+}
+
+@-moz-document url-prefix() {
+  .links-blob img {
+    --squiggle: url("#squigglevision");
+  }
+
+  .hover-box:hover::after {
+    filter: url("#squigglevision") saturate(0.7);
   }
 }

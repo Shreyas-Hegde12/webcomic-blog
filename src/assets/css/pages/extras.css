@@ -58,7 +58,7 @@ body {
 }
 
 .back-button {
-  width: clamp(40px, 16vw, 80px);
+  width: clamp(40px, 16vw, 70px);
 
   position: absolute;
   top: 0;

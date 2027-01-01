@@ -124,7 +124,7 @@ function initSketchViewer() {
     setTimeout(() => {
       DOM.pdfViewer?.setAttribute("src", url);
       DOM.sketchContainer?.classList.add("active");
-    }, 1000);
+    }, 200);
   });
 
   if (DOM.sketchTags) {

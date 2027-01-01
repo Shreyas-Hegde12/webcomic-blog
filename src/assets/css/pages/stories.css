@@ -300,7 +300,7 @@
    ========================================================================== */
 
 .back-button {
-  width: clamp(40px, 18vw, 90px);
+  width: clamp(40px, 16vw, 70px);
 
   position: absolute;
   z-index: 1001;

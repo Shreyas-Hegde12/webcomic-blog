@@ -77,11 +77,8 @@ export async function navigateToPreviousPage() {
 
 export function handleBackButtonClick(button) {
   navigator.vibrate?.(15);
-  button.classList.add("hide-tooltip");
   playAnimation(button, "animate-soft-touch");
-  setTimeout(() => {
-    button.classList.remove("hide-tooltip");
-  }, 1000);
+  playAnimation(button, "active");
 
   return navigateToPreviousPage();
 }
