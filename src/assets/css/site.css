@@ -663,15 +663,10 @@ button {
   transition: all 0.3s ease;
 }
 
-/* .search-background.active {
+.search-background.active {
   visibility: visible;
   -webkit-backdrop-filter: blur(3px);
   backdrop-filter: blur(3px);
-} */
-.search-background.active {
-  -webkit-backdrop-filter: none !important;
-  backdrop-filter: none !important;
-  background: color-mix(in srgb, var(--color-bg-surface) 40%, transparent);
 }
 
 /* ==========================================================================
@@ -1350,11 +1345,17 @@ button {
 /* Firefox rendering issues */
 
 @-moz-document url-prefix() {
-  /* :root {
+  :root {
     --squiggle: ;
-  } */
+  }
 
   body {
     background-image: none !important;
+  }
+
+  .search-background.active {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    background: color-mix(in srgb, var(--color-bg-surface) 40%, transparent);
   }
 }
